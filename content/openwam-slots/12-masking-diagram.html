@@ -197,9 +197,9 @@
 <text lang="zh-CN" x="418" y="755" font-size="16" fill="#273b43" font-weight="550" text-anchor="middle">动作层后处理</text>
 <text lang="en" x="418" y="755" font-size="16" fill="#273b43" font-weight="550" text-anchor="middle">Action block suffix</text>
 <text lang="zh-CN" x="148" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">残差 · Cross-attn · FFN</text>
-<text lang="en" x="148" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">Residual · X-attn · FFN</text>
+<text lang="en" x="148" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">Residual · Cross-attn · FFN</text>
 <text lang="zh-CN" x="418" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">残差 · Cross-attn · FFN</text>
-<text lang="en" x="418" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">Residual · X-attn · FFN</text>
+<text lang="en" x="418" y="777" font-size="12.5" fill="#61747b" font-weight="400" text-anchor="middle">Residual · Cross-attn · FFN</text>
 <g class="sv-svg-tip" tabindex="0" data-tip-zh="文本（umT5，512 位置）与状态 token（1×4096）经独立交叉注意力输入，不经过 392×392 联合注意力掩码。" data-tip-en="Text (umT5, 512 positions) and the single state token (1×4096) enter via separate cross-attention, outside the 392×392 joint mask.">
 <rect x="64" y="814" width="438" height="42" rx="8" fill="#eff4f4" stroke="#c5d4d7" stroke-width="1.4"/>
 <text lang="zh-CN" x="283" y="840" font-size="14.8" fill="#273b43" font-weight="400" text-anchor="middle">文本 + 状态 token（独立条件注意力，保持不变）</text>
@@ -282,8 +282,8 @@
 </svg>
 <div class="sv-live-bars" data-mask-readout>
   <div class="sv-live-head">
-    <strong><span lang="zh-CN" data-mask-title-zh>切断第 25–29 层视频→动作</span><span lang="en" data-mask-title-en>Cut video→action at layers 25–29</span></strong>
-    <span><span lang="zh-CN" data-mask-note-zh>末段输出前峰值 · 紧邻动作读出，冲击最大</span><span lang="en" data-mask-note-en>Pre-readout peak · directly precedes velocity head</span></span>
+    <strong><span lang="zh-CN" data-mask-title-zh>屏蔽第 25–29 层视频→动作</span><span lang="en" data-mask-title-en>Mask video→action at layers 25–29</span></strong>
+    <span><span lang="zh-CN" data-mask-note-zh>输出前峰值 · 紧邻速度场读出，偏离最大</span><span lang="en" data-mask-note-en>Pre-readout peak · directly precedes velocity head</span></span>
   </div>
   <div class="sv-live-grid">
     <div class="sv-live-item"><div class="sv-live-item-top"><span><span lang="zh-CN">原 115ep</span><span lang="en">Orig 115ep</span></span><b data-mask-val="old">33.0%</b></div><div class="sv-live-track"><div class="sv-live-fill" data-mask-bar="old" style="width:82.5%;background:#95a8ae"></div></div></div>
