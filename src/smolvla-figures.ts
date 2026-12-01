@@ -297,7 +297,7 @@ export function renderSmolFigure(id:string):string{
   const counts=[1,0,14,91,14];
   body=svg(id,280,counts.map((n,i)=>{const h=n/100*180,x=115+i*172;return `<rect x="${x}" y="${215-h}" width="115" height="${h}" rx="3" class="sv-hist-bar"/>${text(x+44,203-h,String(n),undefined,20)}${text(x+10,246,`${i*10}–${(i+1)*10} s`,undefined,17)}`;}).join('')+text(25,28,'Episodes','轨迹数',17));
  }else if(id==='fastweights'){
-  en='Switching one 305-wide observation MLP across Full, Route, Compress, and MiTA';zh='同一 305 宽观测网络在全量、路由、压缩与 MiTA 间的状态切换';
+  en='State switching across Full, Route, Compress, and MiTA on one 305-unit observation MLP';zh='同一 305 单元观测 MLP 在全量、路由、压缩与 MiTA 间的状态切换';
   body=fastWeightsSVG(0);
   const steps:[string,string][]=[
    ['Full 305','全量 305'],
@@ -305,11 +305,11 @@ export function renderSmolFigure(id:string):string{
    ['Compress m=4','纯压缩 m=4'],
    ['MiTA 4+12','MiTA 4+12'],
   ];
-  controls=`<div class="sv-fw-controls" data-fw-controls><button type="button" data-fw-play aria-pressed="false">${bi('Play','播放')}</button>${steps.map(([e,z],i)=>`<button type="button" data-fw-step="${i}" aria-pressed="${i===0?'true':'false'}">${bi(e,z)}</button>`).join('')}</div><p class="sv-readout" data-fw-readout aria-live="polite">${bi('Full CA keeps all 280 valid observation units active across 10 Euler steps (state 20%, wrist_right 25%).','全量 CA 在 10 步去噪中激活全部 280 个有效观测单元（单 1 位 state 占 20%，wrist_right 占 25%）。')}</p>`;
+  controls=`<div class="sv-fw-controls" data-fw-controls><button type="button" data-fw-play aria-pressed="false">${bi('Play','播放')}</button>${steps.map(([e,z],i)=>`<button type="button" data-fw-step="${i}" aria-pressed="${i===0?'true':'false'}">${bi(e,z)}</button>`).join('')}</div><p class="sv-readout" data-fw-readout aria-live="polite">${bi('Full cross-attention keeps all 280 valid observation tokens active across 10 Euler steps (state receives 20.4% of attention mass; wrist_right receives 25.2%).','全量交叉注意力在 10 步 Euler 去噪中保持全部 280 个有效观测 token 激活（state 占 20.4% 注意力权重，wrist_right 占 25.2%）。')}</p>`;
  }else if(id==='handoff'){
-  en='Why 25-step synchronous chunk switching creates a sawtooth drop';zh='为什么 25 步同步硬切块会产生周期锯齿骤降';
+  en='Synchronous 25-step chunk switching versus overlap and RTC conditioning';zh='25 步同步硬切块与重叠聚合 / RTC 条件衔接的对比';
   body=handoffSVG('sync');
-  controls=`<div class="sv-fw-controls" data-ho-controls><button type="button" data-ho-mode="sync" aria-pressed="true">${bi('Sync 25-step switch (observed)','同步 25 步硬切（实测）')}</button><button type="button" data-ho-mode="blend" aria-pressed="false">${bi('Overlap / RTC conditioning','重叠聚合 / RTC 衔接')}</button></div><p class="sv-readout" data-ho-readout aria-live="polite">${bi('Executing the old chunk to step 24 (−11) then hard-switching to a freshly replanned chunk (−79) produces the ~0.9 s sawtooth while the arm lags out of phase.','旧块执行到第 24 步（−11）后硬切入按现场视角重规划的新块起点（−79），造成每 ~0.9 s 的锯齿骤降与物理臂反相滞后。')}</p>`;
+  controls=`<div class="sv-fw-controls" data-ho-controls><button type="button" data-ho-mode="sync" aria-pressed="true">${bi('Sync 25-step switch (observed)','同步 25 步硬切（实测）')}</button><button type="button" data-ho-mode="blend" aria-pressed="false">${bi('Overlap / RTC conditioning','重叠聚合 / RTC 衔接')}</button></div><p class="sv-readout" data-ho-readout aria-live="polite">${bi('Executing steps 0-24 of the previous chunk (reaching -11) and then switching abruptly to a newly replanned chunk starting near -79 produces the ~0.9 s sawtooth drop while the physical arm lags out of phase.','执行旧动作块第 0–24 步（升至 −11）后硬切入起点约 −79 的新规划动作块，产生约 0.9 s 周期的锯齿骤降，并使物理臂滞后于指令反相摆动。')}</p>`;
  }else throw Error(`Unknown SmolVLA figure: ${id}`);
  return `<figure class="sv-figure" data-sv-figure="${id}">${frame(body)}${controls}${cap(en,zh)}</figure>`;
 }

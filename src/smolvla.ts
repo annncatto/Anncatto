@@ -35,10 +35,10 @@ if(root){
  if(fw){
   let fwStep=0,fwTimer=0;
   const fwNotes:[string,string][]=[
-   ['Full CA keeps all 280 valid observation units active across 10 Euler steps (state 20%, wrist_right 25%).','全量 CA 在 10 步去噪中激活全部 280 个有效观测单元（单 1 位 state 占 20%，wrist_right 占 25%）。'],
-   ['Hard Top-16 drops over 94% of prefix units, hurting deep layer L15 (effective width 53.7) and raising loss +18%.','硬 Top-16 剪掉超 94% 前缀单元，伤及宽背景末层 L15（有效宽度 53.7），loss 升 18%。'],
-   ['4 temporal landmarks compress the full 305-wide strip into 4 summaries, retaining 98% accuracy (+1.5% loss).','4 个时序地标把整条 305 宽前缀压成 4 个摘要，免重训即可保住 98% 精度（loss 仅 +1.5%）。'],
-   ['MiTA combines 4 shared summaries with 12 routed raw units (budget 16), beating full 305 CA (loss 0.0126).','MiTA 把 4 个共享摘要与 12 个路由原始单元拼在同一 softmax 下（预算 16），loss 降至 0.0126。'],
+   ['Full cross-attention keeps all 280 valid observation tokens active across 10 Euler steps (state receives 20.4% of attention mass; wrist_right receives 25.2%).','全量交叉注意力在 10 步 Euler 去噪中保持全部 280 个有效观测 token 激活（state 占 20.4% 注意力权重，wrist_right 占 25.2%）。'],
+   ['Hard Top-16 routing discards over 94% of prefix tokens, truncating broad deep-layer context at L15 (effective width 53.7) and raising flow loss by 18.4%.','硬 Top-16 路由丢弃超过 94% 的前缀 token，截断深层 L15 的宽背景信息（有效宽度 53.7），使 flow loss 上升 18.4%。'],
+   ['Four temporal landmarks compress the 305-token prefix into four summaries, retaining 98.5% of full-attention accuracy without retraining (+1.5% flow loss).','四个时序地标将 305 个前缀 token 压缩为四个摘要，免重训即可保留全量注意力 98.5% 的精度（flow loss 仅上升 1.5%）。'],
+   ['MiTA combines four shared summaries with twelve routed raw key-value pairs within one softmax (budget 16), reducing flow loss to 0.0126 (-0.9% vs. full attention).','MiTA 在同一 softmax 内组合四个共享摘要与十二个路由原始键值对（总预算 16），将 flow loss 降至 0.0126（较全量注意力低 0.9%）。'],
   ];
   const playBtn=fw.querySelector<HTMLButtonElement>('[data-fw-play]')!;
   const stepBtns=[...fw.querySelectorAll<HTMLButtonElement>('[data-fw-step]')];
@@ -69,11 +69,11 @@ if(root){
    ho.querySelector('.sv-diagram-scroll')!.innerHTML=handoffSVG(hoMode);
    hoBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.getAttribute('data-ho-mode')===hoMode)));
    const en=hoMode==='sync'
-    ?'Executing the old chunk to step 24 (−11) then hard-switching to a freshly replanned chunk (−79) produces the ~0.9 s sawtooth while the arm lags out of phase.'
-    :'Conditioning the new chunk on the committed prefix (RTC) or blending overlapping steps removes the abrupt step-25 drop and lets the arm track smoothly.';
+    ?'Executing steps 0-24 of the previous chunk (reaching -11) and then switching abruptly to a newly replanned chunk starting near -79 produces the ~0.9 s sawtooth drop while the physical arm lags out of phase.'
+    :'Conditioning the new chunk on the committed prefix (RTC) or blending overlapping timesteps removes the step-25 discontinuity and enables continuous physical tracking.';
    const z=hoMode==='sync'
-    ?'旧块执行到第 24 步（−11）后硬切入按现场视角重规划的新块起点（−79），造成每 ~0.9 s 的锯齿骤降与物理臂反相滞后。'
-    :'将旧块已确定前缀作为新块条件（RTC）或对重叠步平滑聚合，可消除第 25 步的阶跃断层，使物理臂连续跟踪。';
+    ?'执行旧动作块第 0–24 步（升至 −11）后硬切入起点约 −79 的新规划动作块，产生约 0.9 s 周期的锯齿骤降，并使物理臂滞后于指令反相摆动。'
+    :'将旧块已确定前缀作为新块条件（RTC）或对重叠步进行平滑融合，可消除第 25 步的阶跃断层，使物理臂实现连续跟踪。';
    ho.querySelector('[data-ho-readout]')!.textContent=zh()?z:en;
   };
   hoBtns.forEach(b=>b.addEventListener('click',()=>renderHo(b.getAttribute('data-ho-mode') as 'sync'|'blend')));

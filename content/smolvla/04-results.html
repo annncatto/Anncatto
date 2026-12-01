@@ -1,5 +1,5 @@
 <h3 id="task-observations"><span lang="en">Task behavior and changed conditions</span><span lang="zh-CN">任务表现与条件变化</span></h3>
-<h4 id="baseline-rollouts"><span lang="en">SmolVLA (120 demonstrations)</span><span lang="zh-CN">SmolVLA（120 条）</span></h4>
+<h4 id="baseline-rollouts"><span lang="en">SmolVLA (120 demonstrations)</span><span lang="zh-CN">SmolVLA（120 条示教）</span></h4>
 
 <p class="sv-record-label"><strong><span lang="en">Successful rollouts:</span><span lang="zh-CN">成功记录：</span></strong></p>
 
@@ -9,15 +9,15 @@
 
 {{svmedia:failure-grasp|failure-base}}
 
-<div class="bilingual"><p lang="en">Successful clips complete approach–grasp–deposit when starting poses align with training. Failures concentrate at approach endpoints—closing without lifting (left) or advancing too close to the toy (right).</p><p lang="zh-CN">起点与示教一致时，120 条模型可完成接近—抓取—投放；失败集中在接近终点，表现为闭合漏抓（左）或底盘前进过头（右）。</p></div>
+<div class="bilingual"><p lang="en">When the initial robot pose matches the demonstration distribution, the 120-demonstration policy completes approach, grasping, and placement. Failures concentrate at the end of approach, manifesting either as closing the gripper without lifting the toy (left) or as advancing the base too close to the target (right).</p><p lang="zh-CN">当初始机器人位姿与示教分布一致时，120 条示教训练的策略能够完成接近、抓取与投放。失败集中在接近阶段末端，表现为闭合夹爪但未能抬起玩偶（左），或底盘前进距离过近（右）。</p></div>
 
-<p class="sv-record-label" id="initial-pose"><strong><span lang="en">Failures with mismatched initial poses:</span><span lang="zh-CN">因初始位姿不一致失败：</span></strong></p>
+<p class="sv-record-label" id="initial-pose"><strong><span lang="en">Failures with mismatched initial poses:</span><span lang="zh-CN">因初始位姿不一致导致的失败：</span></strong></p>
 
 {{svmedia:initial-pose-a|initial-pose-b}}
 
-<div class="bilingual"><p lang="en">Altering the starting pose shifts camera viewpoints and joint states simultaneously, pushing both trials outside demonstrated approach trajectories.</p><p lang="zh-CN">改变初始姿态会同时改变视角与关节读数，两次试验均在进入抓取前偏离示教覆盖范围而失败。</p></div>
+<div class="bilingual"><p lang="en">Changing the initial pose shifts both camera viewpoints and proprioceptive joint readings simultaneously, causing both trials to depart from the demonstrated approach distribution prior to grasping.</p><p lang="zh-CN">改变初始位姿会同时改变相机视角与本体关节读数，使两次试验在进入抓取前即偏离示教覆盖的接近分布。</p></div>
 
-<h4 id="continued-training"><span lang="en">Continued training (150 demonstrations)</span><span lang="zh-CN">继续训练（150 条）</span></h4>
+<h4 id="continued-training"><span lang="en">Continued training (150 demonstrations)</span><span lang="zh-CN">继续训练（150 条示教）</span></h4>
 
 <p class="sv-record-label"><strong><span lang="en">Successful rollout:</span><span lang="zh-CN">成功记录：</span></strong></p>
 
@@ -27,21 +27,21 @@
 
 {{svmedia:continued-missed-grasp|continued-retreat}}
 
-<div class="bilingual"><p lang="en">Continuing onto 150 demonstrations for 100k steps still left missed grasps and failed retreats, and training loss plateaued near 0.026 (above stage one’s 0.018). Three conditions changed together: 30 added demonstrations with a lower peak lr ($2\times10^{-5}\to5\times10^{-7}$), recomputed normalization statistics (shifting old stop/forward predictions to <span class="sv-tip" tabindex="0" data-tip="Exact restored values under 150-demo stats: stop −0.00221, forward 0.14874">−0.002 / 0.149</span>), and a reset AdamW optimizer.</p><p lang="zh-CN">扩至 150 条续训 100k 步后仍出现漏抓与未能后退，且末端训练 loss 停在 0.026（高于第一阶段的 0.018）。这轮同时改变了三项条件：新增 30 条示教并将峰值学习率降至 $2\times10^{-5}\to5\times10^{-7}$、按 150 条重算归一化统计（固定旧标准化输出会落到 <span class="sv-tip" tabindex="0" data-tip="换用 150 条统计量还原：原停止值 −0.00221、原前进值 0.14874">−0.002 / 0.149</span>），以及重建 AdamW 矩估计。</p></div>
+<div class="bilingual"><p lang="en">Continuing training on 150 demonstrations for 100k additional steps still produced missed grasps and failures to retreat, and the training loss plateaued near 0.026 (above the 0.018 level of the first stage). Three experimental conditions changed concurrently in this stage: 30 additional demonstrations paired with a lower learning-rate schedule ($2\times10^{-5}\to5\times10^{-7}$), recomputed normalization statistics (restoring unchanged standardized stop and forward outputs to <span class="sv-tip" tabindex="0" data-tip="Exact restored values under 150-demonstration statistics: stop -0.00221, forward 0.14874">−0.002 and 0.149</span>), and reinitialized AdamW optimizer states.</p><p lang="zh-CN">在 150 条示教上继续训练 100k 步后，真机仍出现漏抓与未能后退的失败，且训练 loss 停滞在 0.026 附近（高于第一阶段的 0.018）。该阶段同时改变了三项条件：新增 30 条示教并降低学习率调度（$2\times10^{-5}\to5\times10^{-7}$）、按 150 条示教重新计算归一化统计量（将不变的旧标准化停止与前进输出还原为 <span class="sv-tip" tabindex="0" data-tip="按 150 条示教统计量还原的精确值：原停止值 −0.00221，原前进值 0.14874">−0.002 与 0.149</span>），以及重新初始化 AdamW 优化器状态。</p></div>
 <details class="sv-supplement"><summary><span lang="en">120 → 150 forward-base normalization statistics</span><span lang="zh-CN">120 → 150 条底盘前向速度统计量明细</span></summary>
 <div class="sv-table" tabindex="0"><table><caption><span lang="en">Forward-base action statistics</span><span lang="zh-CN">底盘前向速度的动作统计</span></caption><thead><tr><th><span lang="en">Statistic</span><span lang="zh-CN">统计量</span></th><th>120</th><th>150</th></tr></thead><tbody><tr><td>$\mu_x$</td><td>0.02427</td><td>0.02222</td></tr><tr><td>$\sigma_x$</td><td>0.05524</td><td>0.05559</td></tr><tr><td>$z_x(a=0)$</td><td>−0.43939</td><td>−0.39968</td></tr><tr><td>$z_x(a=0.15)$</td><td>2.27589</td><td>2.29847</td></tr></tbody></table></div>
 </details>
 
-<h4 id="pi05-rollout"><span lang="en">π0.5 (120 demonstrations)</span><span lang="zh-CN">π0.5（120 条）</span></h4>
+<h4 id="pi05-rollout"><span lang="en">π0.5 (120 demonstrations)</span><span lang="zh-CN">π0.5（120 条示教）</span></h4>
 
 <p class="sv-record-label"><strong><span lang="en">Successful rollout:</span><span lang="zh-CN">成功记录：</span></strong></p>
 
 {{svmedia:pi05-rollout}}
 
-<div class="bilingual"><p lang="en">As an architectural reference on the same 120 demonstrations, π0.5 completes alignment, grasping, lifting, and deposit smoothly with fewer alignment retries, aided by bidirectional within-chunk action attention.</p><p lang="zh-CN">同一批 120 条示教上，架构参照 π0.5 顺利完成对准、抓取、抬升与投放，反复微调更少，单块内的双向动作注意力有助于各步协同。</p></div>
+<div class="bilingual"><p lang="en">Evaluated as an architectural reference on the same 120 demonstrations, π0.5 completes alignment, grasping, lifting, and placement with fewer alignment retries, consistent with its bidirectional within-chunk action attention.</p><p lang="zh-CN">在同一批 120 条示教上作为架构参照进行评估时，π0.5 能够完成对准、抓取、抬升与投放且反复对准次数更少，这与其动作块内部的双向注意力机制相一致。</p></div>
 
 <details class="sv-supplement"><summary><span lang="en">Deployment timing results</span><span lang="zh-CN">部署计时结果</span></summary>
-<div class="bilingual"><p lang="en">Offline timing measures ~106 ms per prediction; executing 25 actions at 30 Hz with synchronous replanning yields an average loop rate matching the observed 26–27 Hz:</p><p lang="zh-CN">离线计时测得单次预测约 106 ms；按 30 Hz 同步执行 25 步计算平均控制频率，与实测 26–27 Hz 一致：</p></div>
+<div class="bilingual"><p lang="en">Offline timing measures approximately 106 ms per prediction. Executing 25 actions at 30 Hz with synchronous replanning yields an average control rate consistent with the observed 26–27 Hz:</p><p lang="zh-CN">离线计时测得单次预测约 106 ms。在 30 Hz 下同步执行 25 步后重规划，所得平均控制频率与实测 26–27 Hz 一致：</p></div>
 <div class="formula">$$f_{\mathrm{avg}} = \frac{25}{25 / 30 + 0.106} \approx 26.6\text{ Hz}.$$</div>
 </details>
 
@@ -53,4 +53,4 @@
 
 {{svmedia:two-toys-a|two-toys-b}}
 
-<div class="bilingual"><p lang="en">Adding 120 two-toy demonstrations across three layouts still failed to collect both toys and regressed single-toy success, consistent with the approach and transition failures already seen on single-toy trials.</p><p lang="zh-CN">补充 120 条三种摆放的双玩偶示教后，两段测试均未完成双玩偶收集且单玩偶表现回退，与单玩偶阶段在接近与交接处易失败的表现一致。</p></div>
+<div class="bilingual"><p lang="en">Adding 120 two-toy demonstrations across three spatial layouts did not yield successful collection of both toys and degraded single-toy reliability, mirroring the approach and transition failures observed on single-toy trials.</p><p lang="zh-CN">在三种空间布局下补充 120 条双玩偶示教后，策略仍未能完成双玩偶收集，且单玩偶成功率有所回退，与单玩偶试验中暴露出的接近与阶段衔接失败一致。</p></div>
