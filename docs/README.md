@@ -20,6 +20,8 @@
 
 - [SmolVLA 数值类型实验来源](smolvla-source-coverage.md)：精度训练、模块交换、动作边界、真机轨迹与图表复现。
 
+- [SmolVLA 抓取数据集实验来源](smolvla-pickup-source-coverage.md)：`pickup04`–`pickup_09` 十组训练曲线、越界消融、跨批次迁移与原生交互图复现。
+
 - [GR00T 2 网页 PPT 来源与编排](gr00t2-presentation.md) · [逐页演讲提示稿](gr00t2-speaker-notes.md)。
 
 - [轻量化设计实现记录](lightweight-design.md)、[材料选型与机构示意](lightweight-materials.md)、[渲染与运动学校核](lightweight-rendering.md)、[运动载荷与闭环验证](lightweight-control.md)、[开源模型来源核对](lightweight-model-sources.md)与[素材覆盖表](lightweight-source-coverage.md)。

@@ -1,5 +1,16 @@
 [
   {
+    "slug": "smolvla-pickup-datasets",
+    "title": "SmolVLA & 抓取数据集",
+    "titleEn": "SmolVLA & Pickup Datasets",
+    "description": "比较 pickup04–09 数据集与十组 SmolVLA 训练：按轮数对齐的验证曲线、拆分训练的损失高低、限位标签导致的动作越界，以及离线消融。",
+    "descriptionEn": "Pickup04–09 datasets and ten SmolVLA runs: epoch-aligned validation curves, loss levels of split sessions, out-of-range actions caused by limit-pinned labels, and an offline ablation.",
+    "date": "2026-12-03",
+    "source": "SmolVLA & 抓取数据集.html",
+    "module": "smolvla-pickup",
+    "sections": []
+  },
+  {
     "slug": "comp",
     "title": "CoMP · 预训练机器人策略的认知不确定性",
     "titleEn": "CoMP · Epistemic Uncertainty for Robot Policies",

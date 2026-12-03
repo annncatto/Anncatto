@@ -12,6 +12,7 @@ import { renderLightweightFigure } from '../.build/lightweight-diagrams.js';
 import { readArticleSource } from './content.mjs';
 import { articleSourceEdit, markSlideSources, addSlideEditLink } from './source-edit.mjs';
 import { renderSmolFigure, renderSmolMedia } from '../.build/smolvla-figures.js';
+import { renderPickupFigure } from '../.build/smolvla-pickup-figures.js';
 import { renderOpenwamDiagram } from '../.build/openwam-slide-diagrams.js';
 import { build as bundle } from 'esbuild';
 await bundle({entryPoints:['src/lightweight-lab.ts'],outfile:'.build/lightweight-lab.js',bundle:true,format:'esm',target:'es2022',minify:true,external:['./language.js'],legalComments:'eof',banner:{js:'/*! Includes Three.js (MIT). License: assets/licenses/three-LICENSE.txt */'}});
@@ -156,7 +157,7 @@ function readingMinutes(raw, language) {
   const words = (prose.match(/[A-Za-z0-9]+(?:['’−-][A-Za-z0-9]+)*/g) || []).length;
   const characters = (prose.match(/[\u3400-\u9fff]/g) || []).length;
   const formulas = [...raw.matchAll(/\$\$[\s\S]*?\$\$/g)].length;
-  const figures = [...raw.matchAll(/\{\{figure:|\{\{pi07:|\{\{lightweight:|\{\{course:|\{\{smolvla:|\{\{svmedia:|<figure\b/g)].length;
+  const figures = [...raw.matchAll(/\{\{figure:|\{\{pi07:|\{\{lightweight:|\{\{course:|\{\{smolvla:|\{\{pickup:|\{\{svmedia:|<figure\b/g)].length;
   const tableText = [...raw.matchAll(new RegExp(`<span lang="${language}">([\\s\\S]*?)<\\/span>`, "g"))]
     .filter(match => raw.lastIndexOf("<table", match.index) > raw.lastIndexOf("</table>", match.index))
     .map(match => match[1].replace(/<[^>]*>/g, " ")).join(" ");
@@ -193,6 +194,7 @@ for (const p of posts) {
       .replace(/\{\{lightweight:(\w+)\}\}/g, (_, id) => renderLightweightFigure(id))
       .replace(/\{\{course:(\w+)\}\}/g, (_, id) => renderCourseFigure(id))
       .replace(/\{\{smolvla:(\w+)\}\}/g, (_, id) => renderSmolFigure(id))
+      .replace(/\{\{pickup:(\w+)\}\}/g, (_, id) => renderPickupFigure(id))
       .replace(/\{\{svmedia:([\w|\-]+)\}\}/g, (_, ids) => renderSmolMedia(ids)));
   const header = `<header class="article-header"><h1>${p.titleEn?bilingual(esc(p.titleEn),esc(p.title)):esc(p.title)}</h1><div class="article-meta-row"><p class="meta"><time datetime="${p.date}">${p.date}</time>${p.presentation ? ` · <a href="/notes/${p.slug}/slides/">${bilingual('Presentation ↗','幻灯片 ↗')}</a>` : ''}</p>${articleSourceEdit(sources)}</div></header>`;
   const sidebar = readingSidebar(raw, p.title, p.titleEn, p.tocDepth ?? (p.module === "dit-heads" ? 4 : 3));
