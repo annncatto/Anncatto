@@ -21,6 +21,13 @@ test('pickup dataset summary preserves epoch scaling and rank-inversion invarian
  const cr=PK.cross;
  assert.ok(cr.pro.p09_200k.pickup_09_02.chunkOOR<cr.pro.p09_200k.pickup_09.chunkOOR);
  assert.ok(cr.pro.p09_merged_100k.pickup_09_02.maeLeft<cr.pro.p09_200k.pickup_09_02.maeLeft*0.5);
+ // lift sensitivity, camera visual grounding, Ep. 20 freeze, and soft-clamp invariants
+ assert.ok(PK.deep.lift.p06_full.shifts['0.05'].deltaArm>5.5);
+ assert.equal(PK.deep.lift.p08.shifts['0.05'].deltaArm,0);
+ assert.ok(PK.deep.cameras.p09_merged_100k.swap.forward.deltaArm>PK.deep.cameras.p09_200k.swap.forward.deltaArm*2);
+ assert.equal(PK.deep.start_stall.p08_200k.stallLt10,0);
+ assert.equal(PK.deep.start_stall.p08_200k_on_ep20.stallLt10,1);
+ assert.ok(PK.clamp.p09_200k_val.clampPass['3.0']>0.99);
 });
 
 test('all interactive pickup SVG renderers emit valid bilingual SVG without NaN',()=>{
@@ -41,13 +48,13 @@ test('all interactive pickup SVG renderers emit valid bilingual SVG without NaN'
     const s=boundSVG(r,j,n);
     assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined'));
    }
- for(const f of ['step','solver','noise','data','state'])
+ for(const f of ['step','clamp','solver','noise','data','state','lift'])
   for(const m of ['chunk','gripper','elbow','shoulder','mae'])
    for(const r of ['p08','p09']){
     const s=ablationSVG(f,m,r);
     assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined'));
    }
- for(const v of ['scatter','norm','phys','cross','horizon']){
+ for(const v of ['scatter','norm','phys','cross','cameras','horizon']){
   const s=levelsSVG(v);
   assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined'));
  }

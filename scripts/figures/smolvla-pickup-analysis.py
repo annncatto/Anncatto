@@ -204,10 +204,17 @@ def main():
     C = json.loads((a.source / 'curves.json').read_text()); D = json.loads((a.source / 'datasets.json').read_text())
     cross_path = a.source / 'cross_session.json'
     cross = json.loads(cross_path.read_text()) if cross_path.exists() else {}
+    deep_path = a.source / 'deep_ablations.json'
+    deep = json.loads(deep_path.read_text()) if deep_path.exists() else {}
+    clamp_path = a.source / 'clamp_horizon.json'
+    clamp = json.loads(clamp_path.read_text()) if clamp_path.exists() else {}
     rows, deltas, hist = ablations(a.source)
-    data = {'runs': curves(C, D), 'datasets': dataset_table(D), 'ablation': rows, 'deltas': deltas, 'hist': hist, 'cross': cross}
+    data = {
+        'runs': curves(C, D), 'datasets': dataset_table(D), 'ablation': rows,
+        'deltas': deltas, 'hist': hist, 'cross': cross, 'deep': deep, 'clamp': clamp,
+    }
     digest = hashlib.sha256()
-    extra = ['cross_session.json'] if cross_path.exists() else []
+    extra = [p.name for p in (cross_path, deep_path, clamp_path) if p.exists()]
     for f in ['curves.json', 'datasets.json'] + extra + sorted(os.path.relpath(p, a.source) for p in glob.glob(str(a.source / 'oor/*.npz'))):
         digest.update((a.source / f).read_bytes())
     data['sourceDigest'] = digest.hexdigest()[:16]

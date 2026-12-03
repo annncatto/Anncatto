@@ -166,11 +166,12 @@ export function boundSVG(runKey:string,joint:Joint,noise:'1'|'0'){
 }
 
 /* ---------- ablation ---------- */
-export type Factor='step'|'solver'|'noise'|'data'|'state';
+export type Factor='step'|'clamp'|'solver'|'noise'|'data'|'state'|'lift';
 export type AMetric='chunk'|'gripper'|'elbow'|'shoulder'|'mae';
 type Row={en:string;zh:string;val?:string;train?:string};
 export function ablationRows(f:Factor,runKey:'p08'|'p09'):Row[]{
  const R=runKey;
+ if(f==='clamp'||f==='lift')return [];
  if(f==='step')return [50,100,150,200].map(s=>({en:`${s}k steps`,zh:`${s}k 步`,val:`${R}_${s}k_val`,train:`${R}_${s}k_train`}));
  if(f==='solver')return [5,10,20,50].map(n=>({en:`${n} Euler steps`,zh:`${n} 步 Euler`,val:n===10?`${R}_200k_val_seed0`:`${R}_200k_val_n${n}`,train:n===10?`${R}_200k_train_seed0`:`${R}_200k_train_n${n}`}));
  if(f==='noise')return (['0.0','0.5','1.0'] as const).map(s=>({en:`initial noise σ = ${s}`,zh:`初始噪声 σ = ${s}`,val:s==='1.0'?`${R}_200k_val_seed0`:`${R}_200k_val_s${s}`,train:s==='1.0'?`${R}_200k_train_seed0`:`${R}_200k_train_s${s}`}));
@@ -192,6 +193,66 @@ export function ablationValue(key:string|undefined,m:AMetric):number|undefined{
  const j=a.joints[m==='gripper'?'gripper':m==='elbow'?'elbow_flex':'shoulder_lift'];return j?.oorGivenBound??undefined;
 }
 export function ablationSVG(f:Factor,m:AMetric,runKey:'p08'|'p09'){
+ if(f==='clamp'){
+  const cl=(PK as any).clamp as Record<string,any>;
+  const tols=['0.0','0.5','1.0','2.0','3.0','5.0'];
+  const items:[string,string,string,string,string?][]=[
+   ['p06_full_200k_val','pickup06 · 200k','pickup06 · 200k',MUTED,'5 4'],
+   ['p08_200k_val','pickup_08 · 200k','pickup_08 · 200k',BLUE],
+   ['p09_200k_val','pickup_09 · 200k','pickup_09 · 200k',GREEN],
+   ['p08_merged_100k_val','pickup_08 merged · 100k','pickup_08 合并 · 100k','#1b5a86','7 4'],
+   ['p09_merged_100k_val','pickup_09 merged · 100k','pickup_09 合并 · 100k','#2f6f59','7 4'],
+  ];
+  const H=420,L=74,R=258,T=48,B=340,W=1000-R;
+  const X=(i:number)=>L+i/(tols.length-1)*(W-L),Y=(v:number)=>B-v*(B-T);
+  let b=t(L,24,'Valid held-out chunk pass rate vs. soft-clamp margin (calibrated units)','留出动作块通过率随软限幅容差变化（标定单位）',{size:15.5,fill:MUTED});
+  for(const v of [0,0.25,0.5,0.75,1]){b+=`<path d="M${L} ${Y(v).toFixed(1)}H${W}" class="pk-grid"/>`+t(L-10,Y(v)+5,`${Math.round(v*100)}%`,undefined,{size:14,anchor:'end',fill:SOFT});}
+  tols.forEach((tol,i)=>{b+=t(X(i),B+26,tol==='0.0'?'0 (strict)':`±${tol}`,tol==='0.0'?'0（严拦）':`±${tol}`,{size:13.5,anchor:'middle',fill:SOFT});});
+  b+=`<path d="M${L} ${B}H${W}" class="pk-axis"/>`;
+  b+=t((L+W)/2,B+58,'Maximum allowed overshoot clamped to calibrated limits (larger excursions abort)','允许裁回标定限位的最大过冲幅度（超出则硬拦截）',{size:14.5,anchor:'middle',fill:MUTED});
+  const ends:{y:number;origY:number;en:string;zh:string;col:string;v:number}[]=[];
+  for(const [k,en,zh,col,dash] of items){
+   const d=cl[k];if(!d)continue;
+   const pts=tols.map((tol,i)=>[X(i),Y(d.clampPass[tol])] as [number,number]);
+   b+=`<path d="${pts.map(([x,y],i)=>`${i?'L':'M'}${x.toFixed(1)},${y.toFixed(1)}`).join('')}" class="pk-line" style="stroke:${col};stroke-width:2.6${dash?`;stroke-dasharray:${dash}`:''}"/>`;
+   pts.forEach(([x,y],i)=>{const tol=tols[i],p=d.clampPass[tol]*100;
+    b+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(`${en} @ ±${tol}: ${p.toFixed(1)}% pass (MAE ${d.maeLeft.toFixed(2)} → ${d.maeLeftClip.toFixed(2)} clipped, max overshoot ${d.overMaxAll.toFixed(2)})`)}" data-tip-zh="${esc(`${zh} @ ±${tol}：通过率 ${p.toFixed(1)}%（MAE ${d.maeLeft.toFixed(2)} → 裁剪后 ${d.maeLeftClip.toFixed(2)}，最大过冲 ${d.overMaxAll.toFixed(2)}）`)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" style="fill:${col};stroke:#fff;stroke-width:1.4"/></g>`;});
+   const lastV=d.clampPass['5.0'];
+   ends.push({y:Y(lastV),origY:Y(lastV),en,zh,col,v:lastV});
+  }
+  ends.sort((a,c)=>a.y-c.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<22)ends[i].y=ends[i-1].y+22;
+  for(const e of ends){
+   b+=`<path d="M${W+4} ${e.origY.toFixed(1)} L${W+12} ${e.y.toFixed(1)}" class="pk-leader"/>`;
+   b+=t(W+16,e.y+5,`${e.en} (${(e.v*100).toFixed(1)}%)`,`${e.zh}（${(e.v*100).toFixed(1)}%）`,{size:13.5,fill:e.col,weight:500});
+  }
+  return svg('ablation',H,'Soft boundary clamp pass rate',b);
+ }
+ if(f==='lift'){
+  const lf=(PK as any).deep?.lift as Record<string,any>;
+  const rows:[string,string,string][]=[
+   ['p06_full','pickup06 · 18-D (σ = 0.005 mm)','pickup06 · 18 维（σ = 0.005 mm）'],
+   ['p07_full','pickup07 · 18-D (σ = 0.0006 mm)','pickup07 · 18 维（σ = 0.0006 mm）'],
+   ['p06_trim','pickup06 left-only (excluded)','pickup06 仅左臂（已剔除）'],
+   ['p08','pickup_08 (excluded)','pickup_08（已剔除）'],
+  ];
+  const L=295,R=145,T=58,rowH=56,H=T+rows.length*rowH+32,W=1000-R,max=9.5;
+  let b=t(L,22,'Mean left-arm action shift Δ under +0.05 mm and +0.25 mm lift-height offsets (200k)','升降高度读数偏移 +0.05 mm 与 +0.25 mm 引起的左臂动作偏移 Δ（200k）',{size:15,fill:MUTED});
+  b+=`<rect x="${L}" y="33" width="14" height="10" rx="2" style="fill:${ALERT}"/>`+t(L+20,42,'+0.05 mm lift shift','+0.05 mm 高度偏移',{size:13.5,fill:SOFT});
+  b+=`<rect x="${L+195}" y="33" width="14" height="10" rx="2" style="fill:#8e3c2f"/>`+t(L+215,42,'+0.25 mm lift shift','+0.25 mm 高度偏移',{size:13.5,fill:SOFT});
+  rows.forEach(([k,en,zh],i)=>{
+   const d=lf?.[k];if(!d)return;
+   const y=T+i*rowH;
+   b+=t(L-14,y+rowH/2+4,en,zh,{size:14,anchor:'end'});
+   (['0.05','0.25'] as const).forEach((sh,j)=>{
+    const s=d.shifts[sh],v=s.deltaArm as number,yy=y+9+j*19,w=(W-L)*v/max;
+    const col=v===0?GREEN:(j===0?ALERT:'#8e3c2f');
+    b+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(`${en} (+${sh} mm): Δ arm ${v.toFixed(2)}, MAE ${d.base.maeLeft.toFixed(2)} → ${s.maeLeft.toFixed(2)}, chunk OOR ${(d.base.chunkOOR*100).toFixed(1)}% → ${(s.chunkOOR*100).toFixed(1)}%`)}" data-tip-zh="${esc(`${zh}（+${sh} mm）：左臂偏移 ${v.toFixed(2)}，MAE ${d.base.maeLeft.toFixed(2)} → ${s.maeLeft.toFixed(2)}，越界块 ${(d.base.chunkOOR*100).toFixed(1)}% → ${(s.chunkOOR*100).toFixed(1)}%`)}"><rect x="${L}" y="${yy}" width="${Math.max(3,w).toFixed(1)}" height="15" rx="3" style="fill:${col}" class="pk-abar"/></g>`;
+    b+=t(L+Math.max(3,w)+8,yy+12.5,v===0?'0.00 (immune)':`Δ ${v.toFixed(2)} · MAE ${s.maeLeft.toFixed(2)}`,v===0?'0.00（免疫）':`Δ ${v.toFixed(2)} · MAE ${s.maeLeft.toFixed(2)}`,{size:13,fill:v===0?GREEN:INK});
+   });
+  });
+  b+=`<path d="M${L} ${T-4}V${T+rows.length*rowH}" class="pk-axis"/>`;
+  return svg('ablation',H,'Lift-axis sensitivity ablation',b);
+ }
  const rows=ablationRows(f,runKey),L=295,R=88,T=56,rowH=48,H=T+rows.length*rowH+32,W=1000-R,pct=A_METRICS[m][2];
  const hasTrain=rows.some(r=>ablationValue(r.train,m)!=null);
  const vals=rows.flatMap(r=>[ablationValue(r.val,m),ablationValue(r.train,m)]).filter((v):v is number=>v!=null);
@@ -216,7 +277,7 @@ export function ablationSVG(f:Factor,m:AMetric,runKey:'p08'|'p09'){
 }
 
 /* ---------- loss level versus physical error & cross-session transfer ---------- */
-export type LevelView='scatter'|'norm'|'phys'|'cross'|'horizon';
+export type LevelView='scatter'|'norm'|'phys'|'cross'|'cameras'|'horizon';
 export function levelsSVG(view:LevelView){
  const keys=['p06_full','p07_full','p08','p08_02','p09','p09_02'],H=480,L=80,R=200,T=42,B=400,W=1000-R;
  let b='';
@@ -280,6 +341,36 @@ export function levelsSVG(view:LevelView){
   o+=`<path d="M${L2} ${T2-4}V${T2+rows.length*rowH+10}" class="pk-axis"/>`;
   return svg('levels',H2+12,'Cross-session transfer comparison',o);
  }
+ if(view==='cameras'){
+  const cams=(PK as any).deep?.cameras as Record<string,any>;
+  const models:[string,string,string,string[]][]=[
+   ['p06_full_200k','pickup06 · EDU 4-cam','pickup06 · EDU 4 相机',['chest','wrist_left','forward_left','forward_right']],
+   ['p08_200k','pickup_08 · EDU 3-cam','pickup_08 · EDU 3 相机',['forward_left','wrist_left','forward_right']],
+   ['p08_merged_100k','pickup_08 merged · EDU 3-cam','pickup_08 合并 · EDU 3 相机',['forward_left','wrist_left','forward_right']],
+   ['p09_200k','pickup_09 · Pro 2-cam','pickup_09 · Pro 2 相机',['forward','wrist_left']],
+   ['p09_merged_100k','pickup_09 merged · Pro 2-cam','pickup_09 合并 · Pro 2 相机',['forward','wrist_left']],
+  ];
+  const camCol=(c:string)=>c==='wrist_left'?GREEN:(c==='forward_right'?MUTED:(c==='chest'?'#1b5a86':BLUE));
+  const L2=255,R2=155,T2=66,W2=1000-R2,max=13.4,bh=13,gap=4;
+  let curY=T2,o=t(L2,22,'Left-arm action shift Δ under cross-episode camera swap (calibrated units)','跨回合替换单路相机画面引起的左臂动作偏移 Δ（标定单位）',{size:15,fill:MUTED});
+  o+=`<rect x="${L2}" y="35" width="14" height="10" rx="2" style="fill:${BLUE}"/>`+t(L2+20,44,'primary front / chest','主前视 / 胸部',{size:13,fill:SOFT});
+  o+=`<rect x="${L2+180}" y="35" width="14" height="10" rx="2" style="fill:${GREEN}"/>`+t(L2+200,44,'wrist_left','左腕',{size:13,fill:SOFT});
+  o+=`<rect x="${L2+295}" y="35" width="14" height="10" rx="2" style="fill:${MUTED}"/>`+t(L2+315,44,'forward_right (off-side)','右前视（非主侧）',{size:13,fill:SOFT});
+  models.forEach(([mk,en,zh,list],mi)=>{
+   const d=cams?.[mk];if(!d)return;
+   const blockH=list.length*(bh+gap)+12;
+   if(mi>0)o+=`<path d="M24 ${curY-6}H960" class="pk-grid"/>`;
+   o+=t(L2-14,curY+blockH/2-1,en,zh,{size:14,anchor:'end',weight:mk.includes('merged')?600:400});
+   list.forEach((c,ci)=>{
+    const sw=d.swap[c],bl=d.blank[c],v=sw.deltaArm as number,w=(W2-L2)*v/max,yy=curY+ci*(bh+gap);
+    o+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(`${en} · swap ${c}: Δ arm ${v.toFixed(2)}, Δ grip ${sw.deltaGrip.toFixed(2)}, MAE ${d.base.maeLeft.toFixed(2)} → ${sw.maeLeft.toFixed(2)} (+${sw.maeGain.toFixed(2)}); gray blank Δ ${bl.deltaArm.toFixed(2)}`)}" data-tip-zh="${esc(`${zh} · 替换 ${c}：左臂偏移 ${v.toFixed(2)}，夹爪偏移 ${sw.deltaGrip.toFixed(2)}，MAE ${d.base.maeLeft.toFixed(2)} → ${sw.maeLeft.toFixed(2)}（+${sw.maeGain.toFixed(2)}）；灰帧屏蔽偏移 ${bl.deltaArm.toFixed(2)}`)}"><rect x="${L2}" y="${yy}" width="${Math.max(2,w).toFixed(1)}" height="${bh}" rx="2.5" style="fill:${camCol(c)}" class="pk-abar"/></g>`;
+    o+=t(L2+w+7,yy+bh-1.5,`${c} · ${v.toFixed(2)} (+${sw.maeGain.toFixed(2)} MAE)`,undefined,{size:12.5,fill:c==='forward_right'?SOFT:INK});
+   });
+   curY+=blockH+8;
+  });
+  o+=`<path d="M${L2} ${T2-4}V${curY-8}" class="pk-axis"/>`;
+  return svg('levels',curY+12,'Camera view causal ablation',o);
+ }
  const ser=keys.map(k=>({k,r:run(k),h:run(k).horizon as number[]}));
  const y1=Math.max(...ser.flatMap(s=>s.h))*1.08;
  const X=(i:number)=>L+i/49*(W-L),Y=(v:number)=>B-v/y1*(B-T);
@@ -332,20 +423,20 @@ ${cap('Predicted targets around the calibrated joint limit','标定限位附近�
  '合并 200k 检查点在 4 个留出回合与 4 个训练回合上的预测（每 5 帧取一次观测，每块 50 步，两组噪声种子）。仅统计记录标签距标定限位 0.5 单位以内的时间步。')}</figure>`;
  }
  if(id==='ablation')return `<figure class="sv-figure pk-figure" data-pk-figure="ablation">
-<div class="pk-toolbar">${seg('pk-factor',[['step','Checkpoint','检查点'],['solver','Euler steps','积分步数'],['noise','Noise scale','噪声尺度'],['data','Dataset','数据集'],['state','State input','状态输入']],'step')}
+<div class="pk-toolbar">${seg('pk-factor',[['step','Checkpoint','检查点'],['clamp','Soft clamp','软限幅'],['solver','Euler steps','积分步数'],['noise','Noise scale','噪声尺度'],['data','Dataset','数据集'],['state','State input','状态输入'],['lift','Lift drift','升降偏移']],'step')}
 ${seg('pk-amet',[['chunk','Chunk','动作块'],['gripper','Gripper','夹爪'],['elbow','Elbow','肘关节'],['shoulder','Shoulder','肩关节'],['mae','MAE','MAE']],'chunk')}
 ${seg('pk-arun',[['p08','pickup_08','pickup_08'],['p09','pickup_09','pickup_09']],'p08')}</div>
 <div class="sv-diagram-scroll" tabindex="0">${ablationSVG('step','chunk','p08')}</div>
 <p class="sv-readout" data-pk-readout="ablation" aria-live="polite">${bi('Later checkpoints fit training episodes more closely, raising the out-of-range share of chunks from 46.3% to 80.7% on held-out episodes and 73.9% to 96.2% on training episodes.','越靠后的检查点越贴合训练回合，含越界动作块的占比在留出回合上从 46.3% 升至 80.7%，在训练回合上从 73.9% 升至 96.2%。')}</p>
-${cap('Offline ablation of out-of-range action chunks','动作块越界的离线消融实验',
- 'Each condition changes one factor while holding observations, noise seeds, and the remaining inference settings fixed. A chunk counts as out of range if any of its 50 left-arm or gripper targets leaves the calibrated range.',
- '每组条件仅改变一个因素，观测、噪声种子与其余推理设置保持一致。动作块中 50 步左臂或夹爪目标只要有一处超出标定范围，即计为越界。')}</figure>`;
+${cap('Controlled offline ablations of out-of-range outputs, soft clamping, and lift sensitivity','越界输出、软限幅与升降敏感性的离线消融',
+ 'Each panel changes one factor while holding observations and noise seeds fixed. Soft clamp measures held-out chunk acceptance as a function of clamped overshoot margin; lift drift adds +0.05 mm or +0.25 mm solely to the lift state.',
+ '各面板固定观测与噪声种子仅改变单一因素。软限幅统计不同允许过冲容差下的动作块通过率；升降偏移仅向高度状态叠加 +0.05 mm 或 +0.25 mm。')}</figure>`;
  if(id==='levels')return `<figure class="sv-figure pk-figure" data-pk-figure="levels">
-<div class="pk-toolbar">${seg('pk-lview',[['scatter','Loss vs MAE','损失与 MAE'],['norm','Normalized error','归一化误差'],['phys','Calibrated error','标定单位误差'],['cross','Cross-session','跨批次迁移'],['horizon','MAE by horizon','按预测步的 MAE']],'scatter')}</div>
+<div class="pk-toolbar">${seg('pk-lview',[['scatter','Loss vs MAE','损失与 MAE'],['norm','Normalized error','归一化误差'],['phys','Calibrated error','标定单位误差'],['cross','Cross-session','跨批次迁移'],['cameras','Camera views','相机视角'],['horizon','MAE by horizon','按预测步的 MAE']],'scatter')}</div>
 <div class="sv-diagram-scroll" tabindex="0">${levelsSVG('scatter')}</div>
 <p class="sv-readout" data-pk-readout="levels" aria-live="polite">${bi('pickup_09 ends at 37% higher validation flow loss than pickup_09_02 (0.638 vs. 0.467) yet achieves 12% lower physical joint MAE (4.85 vs. 5.52). Hover points or bars for exact statistics.','pickup_09 最终验证损失比 pickup_09_02 高 37%（0.638 对比 0.467），物理关节 MAE 却低 12%（4.85 对比 5.52）。悬停圆点或柱条可查看精确数值。')}</p>
-${cap('Validation loss, per-joint scaling, and cross-session transfer','验证损失、分关节归一化缩放与跨批次迁移',
- 'Scatter, normalized/calibrated per-joint errors, and horizon curves come from each run’s final offline evaluation on held-out episodes; σ is the training-split standard deviation used by MEAN_STD normalization. Cross-session bars evaluate single-session 200k and merged 100k checkpoints on both session-1 (S1) and session-2 (S2) held-out splits.',
- '散点图、分关节归一化/标定误差与预测步曲线均取自各训练最终离线评估；σ 为 MEAN_STD 归一化使用的训练集标准差。跨批次迁移图将单批 200k 与合并 100k 检查点分别评测至第一批（S1）与第二批（S2）留出回合。')}</figure>`;
+${cap('Validation loss, per-joint scaling, cross-session transfer, and camera reliance','验证损失、分关节缩放、跨批次迁移与相机视角依赖',
+ 'Scatter, per-joint errors, and horizon curves use each run’s final held-out evaluation (σ is training-split standard deviation). Cross-session bars test single-session 200k and merged 100k checkpoints on both splits; Camera views replaces one camera stream with another held-out episode while holding all other inputs fixed.',
+ '散点、分关节误差与预测步曲线取自各训练最终留出评估（σ 为训练集标准差）。跨批次柱图将单批 200k 与合并 100k 检查点评测至两批留出集；相机视角图在保持其余输入不变时跨回合替换单路相机画面。')}</figure>`;
  return '';
 }

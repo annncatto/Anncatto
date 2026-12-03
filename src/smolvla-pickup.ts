@@ -133,21 +133,28 @@ if(root){
  const af=root.querySelector<HTMLElement>('[data-pk-figure="ablation"]');
  if(af){
   const host=af.querySelector('.sv-diagram-scroll')!,readout=af.querySelector<HTMLElement>('[data-pk-readout="ablation"]')!;
+  const ametGrp=af.querySelector<HTMLElement>('[data-pk-amet]'),arunGrp=af.querySelector<HTMLElement>('[data-pk-arun]');
   const notes:Record<Factor,[string,string]>={
-   step:['Later checkpoints fit training episodes more closely, centering predictions on the limit and raising the share of out-of-range chunks while shrinking overshoot amplitude.','越靠后的检查点越贴合训练回合，预测更紧贴限位，从而提高越界块占比、缩小单步越界幅度。'],
-   solver:['Varying Euler integration from 5 to 50 steps leaves chunk out-of-range rates near 80%–97%, confirming discretization error is not the cause.','将 Euler 积分步数从 5 步调整到 50 步，越界块占比仍维持在 80%–97%，说明积分步长误差并非主因。'],
-   noise:['Setting initial noise σ = 0 removes sampling spread; 73%–96% of chunks still cross the limit due to the systematic offset of the learned velocity field.','将初始噪声设为 σ = 0 消除采样分散后，仍有 73%–96% 的动作块越界，源于速度场在限位处的系统偏移。'],
-   data:['Every dataset with limit-pinned labels produces 61%–96% out-of-range chunks, with training episodes exceeding limits more often than held-out episodes.','所有含贴限位标签的数据集都会产生 61%–96% 的越界块，且训练回合越界率高于留出回合。'],
-   state:['Bars show held-out out-of-range rates at 200k; the readout compares mean left-arm target shifts against sampling a fresh noise seed.','柱形为 200k 留出回合越界率；读数将状态扰动引起的左臂目标变化量与换噪声种子直接对比。'],
+   step:['Later checkpoints fit training episodes more closely, raising out-of-range chunk frequency while narrowing overshoot amplitude.','越靠后的检查点越贴合训练回合，提高越界块占比同时缩小单步越界幅度。'],
+   clamp:['Allowing logged soft clamping up to ±2–3 units lifts valid 200k chunk acceptance from 13%–25% to 99.7%–100% (±5 reaches 99.5%–99.6% on merged 100k) while lowering physical MAE.','允许 ±2–3 单位内的有记录软限幅，可将 200k 有效块通过率从 13%–25% 提至 99.7%–100%（合并 100k 在 ±5 达 99.5%–99.6%），同时降低物理 MAE。'],
+   solver:['Varying Euler integration from 5 to 50 steps leaves chunk out-of-range rates near 80%–97%, ruling out solver discretization error.','将 Euler 积分从 5 步调至 50 步，越界块占比仍维持在 80%–97%，排除了离散积分误差。'],
+   noise:['Setting initial noise σ = 0 removes sampling spread, yet 73%–96% of chunks still cross a limit due to a small systematic offset at the boundary.','将初始噪声设为 σ = 0 消除采样分散后，仍有 73%–96% 的动作块越界，源于速度场在限位处的微小系统偏移。'],
+   data:['Every dataset with limit-pinned labels yields 61%–96% out-of-range chunks, with training episodes exceeding limits more often than held-out episodes.','所有含贴限位标签的数据集均产生 61%–96% 的越界块，且训练回合越界率高于留出回合。'],
+   state:['Zeroing or shuffling residual base-velocity channels shifts 200k left-arm targets by 0.09–0.22 units—less than drawing a fresh noise seed (0.34).','将残留底盘速度置 0 或打乱仅令 200k 左臂目标偏移 0.09–0.22 单位，小于更换噪声种子的 0.34。'],
+   lift:['On pickup06 and pickup07 (where lift state was kept with σ = 0.005–0.0006 mm), a +0.05 mm offset deflects left-arm targets by 6.0–8.1 units and doubles MAE; lift-excluded models shift by 0.00.','在保留极窄方差升降状态的 pickup06 与 pickup07 上，仅 +0.05 mm 偏移便使左臂偏转 6.0–8.1 单位且 MAE 翻倍；剔除升降的模型偏移为 0.00。'],
   };
   const fmtV=(v:number,m:AMetric)=>m==='mae'?v.toFixed(2):`${(v*100).toFixed(1)}%`;
   const stateDelta=(r:string)=>{const d=PK.deltas as Record<string,number>;const g=(k:string)=>d[`${r}_200k_val_${k}`];
    const s=g('seed'),b0=g('base0'),bp=g('baseperm'),gs=g('grip_shift');if(s==null)return '';
-   return zh()?` 左臂目标平均变化：换噪声种子 ${s.toFixed(2)}，底盘速度置 0 ${b0?.toFixed(2)}，打乱 ${bp?.toFixed(2)}，夹爪 +1 ${gs?.toFixed(2)}（标定单位）。`
-    :` Mean left-arm target change: new noise seed ${s.toFixed(2)}, base velocity 0 ${b0?.toFixed(2)}, shuffled ${bp?.toFixed(2)}, gripper +1 ${gs?.toFixed(2)} (calibrated units).`;};
-  const draw=()=>{const f=gf() as Factor,m=gm() as AMetric,r=gr() as 'p08'|'p09';host.innerHTML=ablationSVG(f,m,r);
+   return zh()?` 左臂均值变化：换种子 ${s.toFixed(2)}，底盘置 0 ${b0?.toFixed(2)}，打乱 ${bp?.toFixed(2)}，夹爪 +1 ${gs?.toFixed(2)}。`
+    :` Mean left-arm shift: new seed ${s.toFixed(2)}, base 0 ${b0?.toFixed(2)}, shuffled ${bp?.toFixed(2)}, gripper +1 ${gs?.toFixed(2)}.`;};
+  const draw=()=>{const f=gf() as Factor,m=gm() as AMetric,r=gr() as 'p08'|'p09';
+   const special=f==='clamp'||f==='lift';
+   if(ametGrp)ametGrp.hidden=special;
+   if(arunGrp)arunGrp.hidden=special||f==='data';
+   host.innerHTML=ablationSVG(f,m,r);
    const rows=ablationRows(f,r);const vals=rows.map(x=>ablationValue(x.val,m)).filter((v):v is number=>v!=null);
-   const extra=vals.length?(zh()?` 留出回合范围 ${fmtV(Math.min(...vals),m)}–${fmtV(Math.max(...vals),m)}。`:` Held-out range ${fmtV(Math.min(...vals),m)}–${fmtV(Math.max(...vals),m)}.`):'';
+   const extra=vals.length?(zh()?` 留出范围 ${fmtV(Math.min(...vals),m)}–${fmtV(Math.max(...vals),m)}。`:` Held-out range ${fmtV(Math.min(...vals),m)}–${fmtV(Math.max(...vals),m)}.`):'';
    readout.textContent=(zh()?notes[f][1]:notes[f][0])+extra+(f==='state'?stateDelta(r):'');};
   const gf=segment(af,'pk-factor',draw),gm=segment(af,'pk-amet',draw),gr=segment(af,'pk-arun',draw);
   draw();onLanguageChange(draw);
@@ -158,11 +165,12 @@ if(root){
  if(lf){
   const host=lf.querySelector('.sv-diagram-scroll')!,readout=lf.querySelector<HTMLElement>('[data-pk-readout="levels"]');
   const notes:Record<LevelView,[string,string]>={
-   scatter:['pickup_09 ends at 37% higher validation flow loss than pickup_09_02 (0.638 vs. 0.467) yet achieves 12% lower physical joint MAE (4.85 vs. 5.52). Hover markers for exact statistics.','pickup_09 最终验证损失比 pickup_09_02 高 37%（0.638 对比 0.467），物理关节 MAE 却低 12%（4.85 对比 5.52）。悬停圆点可查看精确数值。'],
-   norm:['In normalized coordinates (RMSE ÷ σ)², low-variance wrist joints dominate: pickup_09 wrist_roll reaches 0.79 (σ = 2.9) vs. 0.35 on pickup_09_02 (σ = 3.9).','在归一化平方误差 (RMSE ÷ σ)² 中，小方差腕部关节占主导：pickup_09 的 wrist_roll 达 0.79（σ = 2.9），而 pickup_09_02 仅 0.35（σ = 3.9）。'],
+   scatter:['pickup_09 ends 37% higher in validation flow loss than pickup_09_02 (0.638 vs. 0.467) yet achieves 12% lower physical joint MAE (4.85 vs. 5.52). Hover markers for exact statistics.','pickup_09 最终验证损失比 pickup_09_02 高 37%（0.638 对比 0.467），物理关节 MAE 却低 12%（4.85 对比 5.52）。悬停圆点可查看精确数值。'],
+   norm:['In normalized coordinates (RMSE ÷ σ)², low-variance wrist channels dominate: pickup_09 wrist_roll reaches 0.79 (σ = 2.9) vs. 0.35 on pickup_09_02 (σ = 3.9).','在归一化平方误差 (RMSE ÷ σ)² 中，小方差腕部关节占主导：pickup_09 的 wrist_roll 达 0.79（σ = 2.9），而 pickup_09_02 仅 0.35（σ = 3.9）。'],
    phys:['In calibrated physical units, shoulder_lift and elbow_flex carry 4–6× larger RMSE (13–19 units) than wrist_roll (2.3–2.7 units), inverting the normalized ranking.','在标定物理单位下，shoulder_lift 与 elbow_flex 的 RMSE（13–19 单位）比 wrist_roll（2.3–2.7 单位）大 4–6 倍，与归一化排序相反。'],
-   cross:['Single-session models lose 84%–169% MAE on the other session while their out-of-range chunk rate drops (89% → 51% on pickup_09). Merging cuts cross-session MAE by 34%–58% with no in-session penalty on Pro.','单批模型评测到另一批次时 MAE 上升 84%–169%，但越界块占比反而下降（pickup_09 由 89% 降至 51%）。合并两批后跨批次 MAE 降低 34%–58%，且 Pro 平台同批误差不升反降。'],
-   horizon:['Error grows smoothly across the 50-step (1.67 s) chunk horizon; executing shorter windows before replanning stays in the lower-error prefix of every predicted chunk.','误差在 50 步（1.67 s）预测时域内平滑增长；缩短重规划间隔可让执行停留在每个动作块的低误差前段。'],
+   cross:['Single-session models lose 84%–169% MAE on the unseen session while their out-of-range chunk rate drops. Merging cuts cross-session MAE by 34%–58%.','单批模型评测到未见批次时 MAE 上升 84%–169%，但越界块占比反而下降。合并两批后跨批次 MAE 降低 34%–58%。'],
+   cameras:['Across EDU 3- and 4-camera runs, swapping forward_right barely moves left-arm commands (+0.19 to +0.42 MAE). Merging two sessions doubles to triples visual grounding on primary front and wrist views.','在 EDU 三相机与四相机模型中，替换右前视几乎不改变左臂输出（+0.19 至 +0.42 MAE）。合并两批数据将主前视与腕部画面的视觉依赖强度提升 2–3 倍。'],
+   horizon:['Replanning every 15 steps (0.50 s) instead of executing all 50 steps (1.67 s) lowers open-loop left-arm MAE by 27%–33% across every evaluated checkpoint.','将执行窗口从 50 步（1.67 s）缩至 15 步（0.50 s）再重规划，可在所有评测检查点上将开环左臂 MAE 降低 27%–33%。'],
   };
   const draw=()=>{const v=get() as LevelView;host.innerHTML=levelsSVG(v);if(readout)readout.textContent=zh()?notes[v][1]:notes[v][0];};
   const get=segment(lf,'pk-lview',draw);
