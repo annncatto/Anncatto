@@ -111,11 +111,11 @@
   {
     "slug": "act-with-crossentropyloss",
     "title": "ACT with CrossEntropyLoss",
-    "description": "从底盘离散速度出发，理解交叉熵、L1 与 KL，以及视觉输入、潜变量和时序融合对 ACT 控制行为的影响。",
+    "description": "从具身模仿学习基础与底盘离散速度出发，梳理交叉熵、L1、KL、视觉特征、潜空间消融诊断与时序融合对 ACT 控制行为的影响。",
     "date": "2026-10-18",
     "source": "ACT with CrossEntropyLoss.html",
     "sourceCommit": "0db49e695147ddb7a48d11e3daf16d20114855dd",
     "sections": [],
-    "descriptionEn": "From discrete base velocities to cross-entropy, L1, KL, visual features, latent variables, and temporal ensembling in ACT."
+    "descriptionEn": "From embodied imitation learning fundamentals and discrete base velocities to cross-entropy, L1, KL, visual features, CVAE collapse ablations, and temporal ensembling in ACT."
   }
 ]

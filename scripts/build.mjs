@@ -79,6 +79,9 @@ function figure(id, number) {
     gaussian: ["Posterior and prior", "后验与先验", "Fixed posterior q: mean 1.4, standard deviation 0.7. Solid: prior. Dashed: posterior.", "固定后验 q：均值 1.4、标准差 0.7。实线为先验，虚线为后验。"],
     network: ["Training and rollout", "训练与推理", "Training uses posterior q; rollout uses prior p. ACT(I, z) receives image features and z in both paths.", "训练从后验 q 采样，推理从先验 p 取值。ACT(I, z) 表示两条路径都使用图像特征和 z。"],
     temporal: ["Temporal ensembling", "时序融合", "Each column is an execution time. The blue outline selects predictions for t; bars show their weights.", "每列对应同一执行时刻，蓝框选中对 t 的预测；下方为融合权重。"],
+    ablationArm: ["Held-out pre-lift arm selection", "留出集抬臂前选臂分布", "Single-arm accuracy, simultaneous both-arm hedging, and wrong-arm/stall rates on held-out pre-lift frames across 20k–100k steps.", "20k–100k 步留出集抬臂前窗口上的单臂正确、双臂折中与错臂/停滞占比。"],
+    ablationKl: ["Held-out KL trajectory", "评估 KL 演化", "Controlled 2.5k-step ablations on the same split (log vertical scale). Without free-bits, KL plunges within 100 steps under every prior.", "同划分 2.5k 步受控消融（对数纵轴）。不加 free-bits 时，不同先验的 KL 均在前 100 步骤降。"],
+    ablationStd: ["Prior and posterior standard deviation drift", "先验与后验标准差漂移", "Unconstrained conditional prior variance inflates prior and posterior std together from 0.99 to 2.33/2.34; fixing prior std to 1 removes this drift.", "无约束条件先验使先验与后验标准差从 0.99 同步膨胀至 2.33/2.34；固定先验标准差为 1 后漂移消失。"],
   };
   const c = captions[id];
   if (!c) throw Error(`Unknown figure: ${id}`);

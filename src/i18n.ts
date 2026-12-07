@@ -15,6 +15,16 @@ const labels: Record<string, string> = {
   "三类均匀": "Uniform", "偏向负向": "Favor negative", "匹配目标": "Match target",
   "均值不同": "Different means", "宽度不同": "Different widths", "完全匹配": "Exact match",
   "等权 · 0": "Equal · 0", "轻微偏旧 · 0.01": "Slightly older · 0.01", "明显偏旧 · 0.5": "Older · 0.5",
+  "单臂正确": "Correct single", "双臂折中": "Both-arm hedge", "错臂 / 停滞": "Wrong / stall",
+  "留出帧占比": "Held-out frames", "训练步数": "Training steps",
+  "20k 步": "20k steps", "50k 步": "50k steps", "100k 步": "100k steps", "全部步数": "All steps",
+  "固定 σ=1 + free-bits": "Fixed σ=1 + free-bits", "条件先验 β=1": "Cond. β=1",
+  "标准正态 β=0.005": "Std. β=0.005", "标准正态 β=1": "Std. β=1",
+  "评估 KL / nat（对数）": "Eval KL / nat (log)", "训练步数（对数压缩）": "Training steps (log)",
+  "前 100 步（对数压缩）": "First 100 steps (log)", "全段 2.5k 步": "Full 2.5k steps", "放大前 100 步": "Zoom first 100",
+  "无约束 σ(p)/σ(q)": "Unconstrained σ(p)/σ(q)", "固定 σ=1 后验": "Fixed σ=1 posterior", "free-bits 后验": "free-bits posterior",
+  "标准差 σ": "Std dev σ", "全部对比": "All curves", "无约束膨胀": "Unconstrained drift",
+  "固定 σ=1": "Fixed σ=1", "free-bits 收缩": "Free-bits",
 };
 const network: Record<string, string> = {
   "TRAIN · image and demonstration": "训练 · 图像与示范动作",
@@ -39,6 +49,9 @@ const descriptions: Record<string, [string, string, string, string]> = {
   network: ["Training and rollout", "训练与推理", "Training samples z from posterior q using images and demonstrations. Rollout samples z from the image-conditioned prior p. ACT also receives image features in both paths.", "训练从读取图像与示范的后验 q 采样 z；推理从图像条件先验 p 取 z。两条路径中 ACT 都同时读取图像特征。"],
   temporal: ["Predictions for the same execution time", "对齐同一执行时刻的预测", "The highlighted column selects predictions for time t. Bars below show their normalized ensemble weights, from oldest to newest.", "蓝框选中对 t 时刻的预测，下方条形图按从旧到新显示归一化融合权重。"],
   training: ["Action prediction and backpropagation", "动作预测与反向传播", "Images, state, and z enter ACT. Continuous actions are trained with L1; class logits are trained with cross-entropy. Dashed arrows trace action-loss gradients back through the network.", "图像、状态和 z 输入 ACT，连续动作用 L1、类别分数用交叉熵训练。虚线表示动作损失沿网络反传的梯度。"],
+  ablationArm: ["Held-out pre-lift arm selection", "留出集抬臂前选臂分布", "Single-arm accuracy, simultaneous both-arm hedging, and wrong-arm or stall rates on held-out pre-lift frames at 20k, 50k, and 100k steps.", "20k、50k 与 100k 步留出集抬臂前窗口上的单臂正确、双臂折中与错臂停滞占比。"],
+  ablationKl: ["Held-out KL trajectory", "受控消融下的评估 KL 演化", "Without free-bits, eval KL plunges within 100 steps under both conditional and standard-normal priors; free-bits floors KL and activates the latent.", "无 free-bits 时条件先验与标准正态先验的评估 KL 均在前 100 步骤降；加入 free-bits 后 KL 托底并激活潜空间。"],
+  ablationStd: ["Prior and posterior standard deviation drift", "先验与后验标准差漂移", "An unconstrained conditional prior inflates prior and posterior std together from 0.99 to 2.33/2.34; fixing prior std to 1 removes this drift.", "无约束条件先验使标准差从 0.99 同步膨胀至 2.33/2.34；固定先验标准差为 1 后漂移消失。"],
 };
 export function localizeSVG(svg: string, id: string, language: Language): string {
   const d = descriptions[id];
