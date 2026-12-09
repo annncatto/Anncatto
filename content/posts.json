@@ -1,11 +1,11 @@
 [
   {
     "slug": "smolvla-pickup-datasets",
-    "title": "SmolVLA & 抓取数据集",
-    "titleEn": "SmolVLA & Pickup Datasets",
-    "description": "比较 pickup04–09 数据集与十组 SmolVLA 训练：按轮数对齐的验证曲线、拆分训练的损失高低、限位标签导致的动作越界，以及离线消融。",
-    "descriptionEn": "Pickup04–09 datasets and ten SmolVLA runs: epoch-aligned validation curves, loss levels of split sessions, out-of-range actions caused by limit-pinned labels, and an offline ablation.",
-    "date": "2026-12-03",
+    "title": "Pickup",
+    "titleEn": "Pickup",
+    "description": "以 AlohaMini2 基础桌面抓取（Pickup）数据集为起点，沿“基础单卡算法对比（SmolVLA vs. AM-ACT）→ 训练与验证指标解读（损失走势、通道归一化、有效轮数与物理 MAE）→ 规范消融实验设计（竞争假设 → 单变量干预 → 判别标准 → 混杂剥离）”展开评测，建立可复用的具身策略分析与工程排查方法。",
+    "descriptionEn": "Starting from AlohaMini2's basic tabletop pickup dataset suite, following single-GPU policy comparison (SmolVLA vs. AM-ACT) → interpreting training metrics (loss dynamics, channel normalization, effective epochs, and physical MAE) → disciplined ablation design (competing hypotheses → single-variable interventions → diagnostic criteria → confounder isolation).",
+    "date": "2026-12-09",
     "source": "SmolVLA & 抓取数据集.html",
     "module": "smolvla-pickup",
     "sections": []
