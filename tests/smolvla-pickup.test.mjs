@@ -46,7 +46,7 @@ test('pickup dataset summary preserves 14-run invariants, rank inversion, and al
 
 test('all interactive pickup SVG renderers emit valid bilingual SVG without NaN or raw local names',()=>{
  for(const preset of ['merged','algo','views','precision'])
-  for(const metric of ['val','rel','train','gap'])
+  for(const metric of ['val','train','gap'])
    for(const x of ['steps','epochs']){
     const s=curvesSVG({preset,metric,x,log:metric==='train'});
     assert.ok(s.startsWith('<svg ')&&s.endsWith('</svg>'));

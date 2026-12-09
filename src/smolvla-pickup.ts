@@ -45,8 +45,7 @@ if(root){
   const getPreset=segment(cf,'pk-preset',()=>{
    stopPlay();state.solo=null;
    const pr=getPreset() as Preset;
-   if(pr==='algo'){setSegment(cf,'pk-metric','rel');setSegment(cf,'pk-x','epochs');logBox.checked=false;}
-   else if(pr==='views'||pr==='precision'){setSegment(cf,'pk-metric','val');setSegment(cf,'pk-x','epochs');logBox.checked=false;}
+   if(pr==='algo'||pr==='views'||pr==='precision'){setSegment(cf,'pk-metric','val');setSegment(cf,'pk-x','epochs');logBox.checked=false;}
    update();
   });
   const getMetric=segment(cf,'pk-metric',()=>{stopPlay();const m=getMetric() as Metric;logBox.checked=m==='train';logBox.disabled=m==='gap'||m==='clip';update();});
@@ -55,10 +54,8 @@ if(root){
 
   const summary=()=>{
    const keys=state.solo?[state.solo]:PRESETS[state.preset];
-   if(state.metric==='val'||state.metric==='rel'){
+   if(state.metric==='val'){
     const parts=keys.map(k=>{const r=run(k),v=r.val;let i=0;v.forEach((p,j)=>{if((p[1] as number)<(v[i][1] as number))i=j;});const last=v[v.length-1];
-     const ratio=(last[1] as number)/(v[i][1] as number);
-     if(state.metric==='rel')return zh()?`${r.zh}：终点 ${ratio.toFixed(2)}× 最低值`:`${r.en}: final ${ratio.toFixed(2)}× min`;
      return zh()?`${r.zh}：最低 ${(v[i][1] as number).toFixed(3)}（${epochOf(r,v[i][0]).toFixed(1)} 轮），终点 ${(last[1] as number).toFixed(3)}`
       :`${r.en}: min ${(v[i][1] as number).toFixed(3)} (${epochOf(r,v[i][0]).toFixed(1)} ep), final ${(last[1] as number).toFixed(3)}`;});
     return parts.join(zh()?'；':'; ')+(zh()?'。':'.');
@@ -87,7 +84,7 @@ if(root){
      const col=(STYLE[k]??{color:'#237ab2'}).color;
      html+=`<circle cx="${fx(f,best[0]).toFixed(1)}" cy="${fy(f,best[1]).toFixed(1)}" r="5" class="pk-dot" style="stroke:${col}"/>`;
      const r=run(k),xl=state.x==='epochs'?(zh()?`${best[0].toFixed(1)} 轮`:`${best[0].toFixed(1)} ep`):`${Math.round(best[0])}k`;
-     const val=state.metric==='clip'?`${(best[1]*100).toFixed(1)}%`:state.metric==='rel'?`${best[1].toFixed(2)}×`:best[1].toFixed(state.metric==='train'?4:3);
+     const val=state.metric==='clip'?`${(best[1]*100).toFixed(1)}%`:best[1].toFixed(state.metric==='train'?4:3);
      rows.push(`${zh()?r.zh:r.en} ${val} @ ${xl}`);
     }
     layer.innerHTML=html;if(rows.length)readout.textContent=rows.join(' · ');

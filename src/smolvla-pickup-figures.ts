@@ -3,7 +3,7 @@ import {PK} from './smolvla-pickup-data.js';
 /* Pure bilingual SVG renderers for the Pickup article. No DOM access: build.mjs
    renders default states server-side; smolvla-pickup.ts hydrates interactions. */
 
-export type Metric='val'|'rel'|'train'|'gap'|'clip';
+export type Metric='val'|'train'|'gap'|'clip';
 export type XMode='epochs'|'steps';
 export type Preset='merged'|'algo'|'views'|'precision'|'split'|'earlier';
 export interface CurveState{preset:Preset;metric:Metric;x:XMode;log:boolean;solo?:string|null;xMax?:number|null}
@@ -38,19 +38,12 @@ export const epochOf=(r:Run,step:number)=>step*r.batch/r.trainFrames;
 export function series(r:Run,m:Metric,x:XMode):Pt[]{
  const X=(s:number)=>x==='epochs'?epochOf(r,s):s/1000;
  if(m==='val')return r.val.map(v=>[X(v[0]),v[1] as number]);
- if(m==='rel'){
-  const raw=r.val.map(v=>[X(v[0]),v[1] as number] as Pt);
-  if(!raw.length)return [];
-  const vmin=Math.min(...raw.map(p=>p[1]));
-  return raw.map(([px,py])=>[px,py/vmin]);
- }
  if(m==='gap')return r.val.filter(v=>v[2]!=null).map(v=>[X(v[0]),(v[1] as number)-(v[2] as number)]);
  if(m==='train')return r.train.map(v=>[X(v[0]),v[1] as number]);
  return r.clip.map(v=>[X(v[0]),v[1] as number]);
 }
 const metricLabel:Record<Metric,[string,string]>={
  val:['Validation loss','验证损失'],
- rel:['Relative validation loss (val / val_min)','相对最低验证损失倍数 (val / val_min)'],
  train:['Training loss (1k-step mean)','训练损失（1k 步均值）'],
  gap:['Validation − training loss','验证损失 − 训练损失'],
  clip:['Share of clipped updates','梯度裁剪更新占比'],
@@ -78,7 +71,7 @@ export function curveFrame(s:CurveState):CurveFrame{
  const log=s.log&&s.metric!=='gap'&&s.metric!=='clip'&&ys.every(v=>v>0);
  let y0=Math.min(...ys),y1=Math.max(...ys);
  if(log){y0=Math.min(...ys)*0.85;y1=y1*1.15;}
- else{const pad=(y1-y0)*.09||0.05;y0=s.metric==='gap'?Math.min(0,y0)-pad:s.metric==='rel'?0.8:0;y1=y1+pad;}
+ else{const pad=(y1-y0)*.09||0.05;y0=s.metric==='gap'?Math.min(0,y0)-pad:0;y1=y1+pad;}
  const x1=autoCap??Math.max(...xs);
  return {L,R,T,B,H,x0:0,x1:x1>0?x1:1,y0,y1,log,keys};
 }
@@ -92,7 +85,7 @@ export function curvesSVG(s:CurveState){
  const yt=f.log?logTicks(f.y0,f.y1):niceTicks(f.y0,f.y1);
  for(const v of yt){
   const y=fy(f,v);if(y<T-2||y>B+2)continue;
-  const lbl=s.metric==='clip'?`${(v*100).toFixed(0)}%`:s.metric==='rel'?`${fmt(v)}×`:fmt(v);
+  const lbl=s.metric==='clip'?`${(v*100).toFixed(0)}%`:fmt(v);
   g+=`<path d="M${L} ${y.toFixed(1)}H${W}" class="pk-grid"/>`+t(L-10,y+5,lbl,lbl,{size:14.5,anchor:'end',fill:SOFT});
  }
  for(const v of niceTicks(f.x0,f.x1,6)){
@@ -104,7 +97,7 @@ export function curvesSVG(s:CurveState){
  g+=t((L+W)/2,B+56,s.x==='epochs'?'Effective epochs':'Optimizer steps',s.x==='epochs'?'有效训练轮数':'优化器步数',{size:15.5,anchor:'middle',fill:MUTED});
  const [ml,mz]=metricLabel[s.metric];
  g+=t(L,T-14,ml+(f.log?' · log scale':''),mz+(f.log?' · 对数坐标':''),{size:15.5,fill:MUTED});
- if((s.metric==='val'||s.metric==='rel')&&s.x==='epochs'&&s.preset!=='views'){
+ if(s.metric==='val'&&s.x==='epochs'&&s.preset!=='views'){
   const smolKeys=f.keys.filter(k=>run(k).policy==='smolvla');
   if(smolKeys.length){
    const best=smolKeys.map(k=>{const r=run(k),v=r.val;let i=0;v.forEach((p,j)=>{if((p[1] as number)<(v[i][1] as number))i=j;});return epochOf(r,v[i][0]);});
@@ -115,7 +108,6 @@ export function curvesSVG(s:CurveState){
   }
  }
  if(s.metric==='gap')g+=`<path d="M${L} ${fy(f,0).toFixed(1)}H${W}" class="pk-zero"/>`;
- if(s.metric==='rel')g+=`<path d="M${L} ${fy(f,1).toFixed(1)}H${W}" class="pk-zero"/>`;
  let lines='',ends:{y:number;origY:number;key:string;x:number}[]=[];
  for(const k of f.keys){
   const r=run(k),st=STYLE[k]??{color:BLUE};
@@ -125,11 +117,11 @@ export function curvesSVG(s:CurveState){
   const dim=solo!=null&&solo!==k;
   const op=dim?0.18:1;
   const d=p.map((q,i)=>`${i?'L':'M'}${fx(f,q[0]).toFixed(1)},${fy(f,q[1]).toFixed(1)}`).join('');
-  const isVal=s.metric==='val'||s.metric==='gap'||s.metric==='rel';
+  const isVal=s.metric==='val'||s.metric==='gap';
   lines+=`<g data-run-group="${k}" style="opacity:${op}">`;
   lines+=`<path d="${d}" class="pk-line" style="stroke:${st.color};stroke-width:${solo===k?(st.width??2.6)+1.1:(st.width??2.6)}${st.dash?`;stroke-dasharray:${st.dash}`:''}" data-run="${k}"/>`;
   if(isVal)lines+=p.map(q=>`<circle cx="${fx(f,q[0]).toFixed(1)}" cy="${fy(f,q[1]).toFixed(1)}" r="2.5" style="fill:${st.color}"/>`).join('');
-  if(s.metric==='val'||s.metric==='rel'){let i=0;p.forEach((q,j)=>{if(q[1]<p[i][1])i=j;});lines+=`<circle cx="${fx(f,p[i][0]).toFixed(1)}" cy="${fy(f,p[i][1]).toFixed(1)}" r="6.5" class="pk-min" style="stroke:${st.color}"/>`;}
+  if(s.metric==='val'){let i=0;p.forEach((q,j)=>{if(q[1]<p[i][1])i=j;});lines+=`<circle cx="${fx(f,p[i][0]).toFixed(1)}" cy="${fy(f,p[i][1]).toFixed(1)}" r="6.5" class="pk-min" style="stroke:${st.color}"/>`;}
   const last=p[p.length-1];
   lines+=`</g>`;
   ends.push({key:k,x:fx(f,last[0]),y:fy(f,last[1]),origY:fy(f,last[1])});
@@ -492,15 +484,15 @@ export const DEFAULT_CURVES:CurveState={preset:'merged',metric:'val',x:'epochs',
 export function renderPickupFigure(id:string){
  if(id==='curves'||id==='curves_merged')return `<figure class="sv-figure pk-figure" data-pk-figure="curves">
 <div class="pk-toolbar">${seg('pk-preset',[['merged','Single vs. Merged','单批与合并'],['algo','SmolVLA vs. AM-ACT','算法对照'],['views','Mono vs. Stereo','单双目对照'],['precision','BF16 vs. FP32','混合精度']],'merged')}
-${seg('pk-metric',[['val','Validation','验证损失'],['rel','Relative (val/min)','相对最低值'],['train','Training','训练损失'],['gap','Gap','差值']],'val')}
+${seg('pk-metric',[['val','Validation','验证损失'],['train','Training','训练损失'],['gap','Gap','差值']],'val')}
 ${seg('pk-x',[['epochs','Epochs','轮数'],['steps','Steps','步数']],'epochs')}<button type="button" class="pk-play" data-pk-play aria-pressed="false">${bi('Play','回放')}</button><label class="pk-check"><input type="checkbox" data-pk-log> ${bi('Log','对数')}</label></div>
 <div class="sv-diagram-scroll pk-plot" tabindex="0">${curvesSVG(DEFAULT_CURVES)}</div>
 <p class="sv-readout" data-pk-readout="curves" aria-live="polite">${bi('Toggle Epochs vs. Steps or switch presets above; hover to compare runs at the same point or click a label to solo.','切换“轮数 / 步数”或上方对照分组；悬停可同步对比数值，点击右侧标签可单条高亮。')}</p>
 ${cap('Fig. 1. Controlled training and validation curves (default: single-batch vs. merged-batch on epoch axis)','图 1. 受控对照训练与验证曲线（默认：单批与合并训练按轮数对齐）')}</figure>`;
 
  if(id==='curves_algo')return `<figure class="sv-figure pk-figure">
-<div class="sv-diagram-scroll" tabindex="0">${curvesSVG({preset:'algo',metric:'rel',x:'epochs',log:false})}</div>
-${cap('Fig. 2. Relative validation loss (val / val_min) on identical datasets: SmolVLA vs. AM-ACT','图 2. 同数据集上的相对最低验证损失倍数：SmolVLA 与 AM-ACT')}</figure>`;
+<div class="sv-diagram-scroll" tabindex="0">${curvesSVG({preset:'algo',metric:'val',x:'epochs',log:false})}</div>
+${cap('Fig. 2. Validation loss curves on identical datasets: SmolVLA (MSE) vs. AM-ACT (L1 + KL)','图 2. 同数据集上的验证损失曲线对照：SmolVLA（MSE）与 AM-ACT（L1 + KL）')}</figure>`;
 
  if(id==='curves_views')return `<figure class="sv-figure pk-figure">
 <div class="sv-diagram-scroll" tabindex="0">${curvesSVG({preset:'views',metric:'val',x:'epochs',log:false})}</div>
