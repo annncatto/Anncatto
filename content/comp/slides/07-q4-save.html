@@ -1,0 +1,42 @@
+<section aria-labelledby="c-q4-save-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" id="c-q4-save">
+<header class="slide-header">
+<h2 id="c-q4-save-title"><span lang="en">Choose what is worth learning from</span><span lang="zh-CN">微调数据筛选：挑出最值得学的示教</span></h2>
+<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">3 · Evaluation</span><span lang="zh-CN">3 · 实验与应用</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Method</span><span lang="zh-CN">方法</span></a><a class="section-path-stage" href="#c-aughead"><span lang="en">1 · Ambiguity</span><span lang="zh-CN">1 · 语义模糊</span></a><a class="section-path-stage" href="#c-q3-fiper"><span lang="en">2 · Failures</span><span lang="zh-CN">2 · 故障预警</span></a><a aria-current="step" class="section-path-stage" href="#c-q4-save"><span lang="en">3 · Curation</span><span lang="zh-CN">3 · 微调选数</span></a></div></nav>
+<span class="slide-kicker"><a data-open-figure="c-original-5" href="/assets/content/comp/figure-05.webp">Fig. 5 ↗</a> · <a data-open-figure="c-original-14" href="/assets/content/comp/figure-14.webp">Fig. 14 ↗</a></span>
+</header>
+<div class="brief-body c-body">
+<div class="c-split-right c-fill-grid">
+<div class="c-panel-card c-gain-hero">
+<div>
+<span class="c-stage-badge is-light"><span lang="en">SMOLVLA ADAPTATION · LIBERO-10 (5 SEEDS)</span><span lang="zh-CN">SMOLVLA 新任务微调 · LIBERO-10（5 组种子）</span></span>
+<h3 style="margin-top:10px"><span lang="en">Prioritize high-uncertainty demonstrations</span><span lang="zh-CN">优先挑选高认知不确定性的示教微调新任务</span></h3>
+<p style="margin-top:5px;color:#3d5b63;font-size:15.5px"><span lang="en">Score candidate episodes at initial observations ($p(j)\propto\bar U_j^{2.5}$) to adapt SmolVLA with fewer demonstrations.</span><span lang="zh-CN">按候选轨迹的认知不确定性加权采样（$p(j)\propto\bar U_j^{2.5}$），以更少示教预算适应新操作任务。</span></p>
+</div>
+<div class="c-big-stats">
+<div class="c-big-stat">
+<strong>+3.5<span>pp</span></strong>
+<p><span lang="en">mean success gain over random selection across budgets</span><span lang="zh-CN">跨采样预算相对随机选数的平均成功率提升</span></p>
+</div>
+<div class="c-big-stat is-blue">
+<strong>78<span>/ 250</span></strong>
+<p><span lang="en">demos needed to reach 90% of full 250-demo random performance</span><span lang="zh-CN">仅用 78 条优选示教即达 250 条随机微调的 90% 性能</span></p>
+</div>
+</div>
+<div class="c-finding"><span lang="en"><strong>1 policy + 75 MB beats a 2-policy ensemble:</strong> CoMP-UKF outperforms the 2-member VFD ensemble (+2.5 pp, which requires training and storing a second 1.2 GB SmolVLA model). Without the augmented head, plain-head baselines stay near random.</span><span lang="zh-CN"><strong>单模型 + 75 MB 胜过双模型集成：</strong>CoMP-UKF 超过了需额外训练并存储一整份 1.2 GB 模型的双成员 VFD 集成（+2.5 pp）；若去掉观测增强头，各单模型基线均退化至随机水平附近。</span></div>
+</div>
+
+<div class="c-panel-card" data-select-demo="">
+<div class="c-control-head">
+<strong><span lang="en">End-to-end solver ablation: refine $T$ from 10 → 50</span><span lang="zh-CN">端到端步数消融：当打分步数从 $T=10$ 加密到 $50$</span></strong>
+<div aria-label="Scoring Euler steps T" class="c-pills" role="group">
+<button aria-pressed="true" data-sel-t="10" type="button">T = 10</button>
+<button aria-pressed="false" data-sel-t="25" type="button">T = 25</button>
+<button aria-pressed="false" data-sel-t="50" type="button">T = 50</button>
+</div>
+</div>
+<svg aria-label="Interactive bar chart of fine-tuning success gain and required demonstrations as Euler steps increase from 10 to 50" class="c-sel-svg" data-sel-svg="" viewBox="0 0 580 250"></svg>
+<p class="c-sel-caption" data-sel-caption=""></p>
+</div>
+</div>
+</div>
+</section>

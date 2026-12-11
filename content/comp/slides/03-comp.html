@@ -1,0 +1,83 @@
+<section aria-labelledby="c-comp-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-setup" id="c-comp">
+<header class="slide-header">
+<h2 id="c-comp-title"><span lang="en">Propagate state-weight cross-covariance</span><span lang="zh-CN">传播状态—权重互协方差</span></h2>
+<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">2 · Method</span><span lang="zh-CN">2 · 核心方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">Collapse</span><span lang="zh-CN">坍缩</span></a><a aria-current="step" class="section-path-stage" href="#c-comp"><span lang="en">CoMP</span><span lang="zh-CN">递推</span></a><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF vs UKF</span><span lang="zh-CN">估计器</span></a><a class="section-path-stage" href="#c-aughead"><span lang="en">Aug. Head</span><span lang="zh-CN">增强头</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank">§3 · Eq. 10–13 · Thm. 2 ↗</a>
+</header>
+<div class="brief-body c-body">
+<p class="c-lead-single"><span lang="en">The same sampled weights shape every ODE step. CoMP tracks state mean $m_i$, state covariance $P_i$, and <strong>state–weight cross-covariance $C_i = \operatorname{Cov}(x_i, \theta)$</strong>—guaranteeing an <strong>$O(1)$ variance bound</strong> independent of $T$.</span><span lang="zh-CN">同一次权重抽样作用于每一步积分。CoMP 同步递推状态均值 $m_i$、状态协方差 $P_i$ 与<strong>状态—权重互协方差 $C_i = \operatorname{Cov}(x_i, \theta)$</strong>，使总方差具有与步数 $T$ 无关的 <strong>$O(1)$ 上界</strong>。</span></p>
+<div class="c-pipeline-box" data-method-box="">
+<div class="c-pipeline-head">
+<span class="c-stage-badge is-light"><span lang="en">HOW CoMP WORKS · CLICK ANY STEP</span><span lang="zh-CN">CoMP 四步流程 · 点击任意步骤查看递推</span></span>
+<button aria-pressed="false" class="c-mini-btn" data-method-cycle="" type="button"><span lang="en">▶ Cycle steps</span><span lang="zh-CN">▶ 轮播步骤</span></button>
+</div>
+<div aria-label="Four steps of CoMP" class="c-method-flow" role="group">
+<button aria-pressed="false" class="c-step-card" data-method-step="0" type="button">
+<span class="c-step-kicker"><span lang="en">1. Fit Laplace posterior</span><span lang="zh-CN">1. 拟合末层 Laplace 后验</span></span>
+<svg aria-hidden="true" viewBox="0 0 240 112">
+<path d="M26 92H214" stroke="#9db5ba" stroke-width="1.5"/>
+<path d="M26 91C60 91 70 89 84 64C98 37 106 20 120 20S142 37 156 64C170 89 180 91 214 91" fill="#397d6418" stroke="#2d7a5e" stroke-width="2.4"/>
+<path d="M120 20V92" stroke="#5f868f" stroke-dasharray="4 3" stroke-width="1.4"/>
+<circle cx="120" cy="91" fill="#1f4e5b" r="4.2"/>
+<text fill="#2d7a5e" font-size="15" font-weight="700" x="166" y="34">Σ<tspan baseline-shift="sub" font-size="11">θ</tspan></text>
+<text fill="#516b72" font-size="12" text-anchor="middle" x="120" y="108">θ ~ N(θ<tspan baseline-shift="sub" font-size="9.5">MAP</tspan>, Σ<tspan baseline-shift="sub" font-size="9.5">θ</tspan>)</text>
+</svg>
+<span class="c-step-desc"><span lang="en">Curvature on last linear layer; zero retraining.</span><span lang="zh-CN">仅在末层线性头求 KFAC 曲率，免重训。</span></span>
+</button>
+<span aria-hidden="true" class="c-flow-arr">→</span>
+<button aria-pressed="false" class="c-step-card" data-method-step="1" type="button">
+<span class="c-step-kicker"><span lang="en">2. Fix initial noise</span><span lang="zh-CN">2. 固定单一初始噪声</span></span>
+<svg aria-hidden="true" viewBox="0 0 240 112">
+<path d="M40 54H200" stroke="#c3d4d7" stroke-width="1.4"/>
+<path d="M120 18V90" stroke="#c3d4d7" stroke-dasharray="4 3" stroke-width="1.4"/>
+<circle cx="120" cy="54" fill="#237ab214" r="24" stroke="#237ab2" stroke-dasharray="4 3" stroke-width="1.8"/>
+<circle cx="120" cy="54" fill="#1d4d6b" r="6"/>
+<text fill="#516b72" font-size="12" text-anchor="middle" x="120" y="108">m₀ = x₀,  P₀ = 0,  C₀ = 0</text>
+</svg>
+<span class="c-step-desc"><span lang="en">Isolate weight uncertainty from sampling noise.</span><span lang="zh-CN">剥离采样随机性，纯粹度量模型权重不确定性。</span></span>
+</button>
+<span aria-hidden="true" class="c-flow-arr">→</span>
+<button aria-pressed="true" class="c-step-card" data-method-step="2" type="button">
+<span class="c-step-kicker"><span lang="en">3. Propagate moments</span><span lang="zh-CN">3. 联合传播互协方差</span></span>
+<svg aria-hidden="true" viewBox="0 0 240 112">
+<path d="M60 12H50V98H60M180 12H190V98H180" fill="none" stroke="#42666e" stroke-width="2"/>
+<rect fill="#eef5f8" height="36" rx="5" stroke="#9bbbc9" width="52" x="64" y="16"/>
+<rect fill="#dff1e9" height="36" rx="5" stroke="#397d64" stroke-width="1.8" width="52" x="124" y="16"/>
+<rect fill="#dff1e9" height="36" rx="5" stroke="#397d64" stroke-width="1.8" width="52" x="64" y="58"/>
+<rect fill="#f3f6f7" height="36" rx="5" stroke="#aebfc3" width="52" x="124" y="58"/>
+<text fill="#295366" font-size="16" font-weight="700" text-anchor="middle" x="90" y="40">P<tspan baseline-shift="sub" font-size="11">i</tspan></text>
+<text fill="#1a5b43" font-size="16" font-weight="700" text-anchor="middle" x="150" y="40">C<tspan baseline-shift="sub" font-size="11">i</tspan></text>
+<text fill="#1a5b43" font-size="16" font-weight="700" text-anchor="middle" x="90" y="82">C<tspan baseline-shift="sub" font-size="11">i</tspan>ᵀ</text>
+<text fill="#466067" font-size="15" font-weight="700" text-anchor="middle" x="150" y="82">Σ<tspan baseline-shift="sub" font-size="11">θ</tspan></text>
+</svg>
+<span class="c-step-desc"><span lang="en">Couple accumulated state spread to $\Sigma_\theta$.</span><span lang="zh-CN">每步将累积状态偏移与同一权重后验耦合。</span></span>
+</button>
+<span aria-hidden="true" class="c-flow-arr">→</span>
+<button aria-pressed="false" class="c-step-card" data-method-step="3" type="button">
+<span class="c-step-kicker"><span lang="en">4. Action covariance</span><span lang="zh-CN">4. 提取动作块协方差</span></span>
+<svg aria-hidden="true" viewBox="0 0 240 112">
+<g transform="translate(120 50) rotate(-21)">
+<ellipse cx="0" cy="0" fill="#397d6418" rx="58" ry="26" stroke="#2d7a5e" stroke-width="2.2"/>
+<ellipse cx="0" cy="0" fill="#397d6412" rx="33" ry="15" stroke="#5ca389" stroke-dasharray="4 3" stroke-width="1.4"/>
+<circle cx="-24" cy="-4" fill="#2d7a5e" r="2.8"/><circle cx="15" cy="-9" fill="#2d7a5e" r="2.8"/><circle cx="34" cy="4" fill="#2d7a5e" r="2.8"/>
+</g>
+<circle cx="120" cy="50" fill="#184736" r="4"/>
+<text fill="#516b72" font-size="12" text-anchor="middle" x="120" y="108">P<tspan baseline-shift="sub" font-size="9.5">T</tspan>  →  U(o)</text>
+</svg>
+<span class="c-step-desc"><span lang="en">Summarize chunk covariance $P_T$ into alarm/ranking score.</span><span lang="zh-CN">将终端协方差 $P_T$ 汇总为预警或选数分值。</span></span>
+</button>
+</div>
+<div aria-live="polite" class="c-method-spotlight">
+<div class="c-spot-copy">
+<span class="c-spot-tag" data-method-tag="">3 · Propagate</span>
+<h3 data-method-title="">Couple past state spread with the same uncertain weights</h3>
+<p data-method-copy="">At each Euler step, Aᵢ transports existing cross-covariance Cᵢ while Bᵢ Σ_θ adds the new step’s sensitivity. The highlighted cross-terms keep amplitudes coherent across all T steps.</p>
+</div>
+<div class="c-spot-eq">
+<div class="c-eq-main" data-method-eq="">C<sub>i+1</sub> = A<sub>i</sub> C<sub>i</sub> + B<sub>i</sub> Σ<sub>θ</sub><br/>P<sub>i+1</sub> = A<sub>i</sub> P<sub>i</sub> A<sub>i</sub><sup>⊤</sup> <mark>+ A<sub>i</sub> C<sub>i</sub> B<sub>i</sub><sup>⊤</sup> + B<sub>i</sub> C<sub>i</sub><sup>⊤</sup> A<sub>i</sub><sup>⊤</sup></mark> + B<sub>i</sub> Σ<sub>θ</sub> B<sub>i</sub><sup>⊤</sup></div>
+<small data-method-note="">Highlighted cross-terms vanish in BayesDiff (Cᵢ ≡ 0), causing O(1/T) collapse; retaining them yields O(1) invariance.</small>
+</div>
+</div>
+</div>
+</div>
+</section>

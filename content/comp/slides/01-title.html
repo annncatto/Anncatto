@@ -1,22 +1,41 @@
 <section aria-labelledby="c-title-title" class="slide brief-slide paper-slide c-slide c-cover" data-slide="" id="c-title">
-<div class="brief-body c-body c-cover-body">
-<div class="c-cover-head">
-<div class="c-cover-main">
-<p class="c-cover-eyebrow"><span lang="en">PAPER READING · ARXIV:2611.26855V1 · NOV 2026</span><span lang="zh-CN">论文精读 · ARXIV:2611.26855V1 · 2026 年 11 月</span></p>
+<div class="brief-body c-body c-hero-grid">
+<div class="c-hero-copy">
+<p class="c-cover-eyebrow"><span lang="en">TECHNICAL BRIEF · ARXIV:2611.26855V1</span><span lang="zh-CN">技术报告导读 · ARXIV:2611.26855V1</span></p>
 <h1 id="c-title-title"><span lang="en">Coherent Moment Propagation</span><span lang="zh-CN">Coherent Moment Propagation</span></h1>
-<p class="c-cover-subtitle"><span lang="en">Epistemic Uncertainty for Pre-trained Robot Policies</span><span lang="zh-CN">面向预训练流匹配机器人策略的认知不确定性估计</span></p>
-<p class="c-cover-authors"><span lang="en">Miguel Saavedra-Ruiz, Anqi Li, Claudia D’Arpino, Alperen Degirmenci, Tucker Hermans, Fabio Ramos · NVIDIA · UdeM / Mila · Utah · Sydney</span><span lang="zh-CN">Miguel Saavedra-Ruiz, Anqi Li, Claudia D’Arpino, Alperen Degirmenci, Tucker Hermans, Fabio Ramos · NVIDIA · 蒙特利尔大学 / Mila · 犹他大学 · 悉尼大学</span></p>
-<p class="c-cover-links"><a href="https://arxiv.org/abs/2611.26855" rel="noopener" target="_blank">arXiv ↗</a> · <a href="https://arxiv.org/pdf/2611.26855" rel="noopener" target="_blank"><span lang="en">Paper PDF ↗</span><span lang="zh-CN">论文 PDF ↗</span></a> · <a href="https://comp-uq.github.io/comp-uq/" rel="noopener" target="_blank"><span lang="en">Project page ↗</span><span lang="zh-CN">项目页 ↗</span></a></p>
+<p class="c-cover-subtitle"><span lang="en">Epistemic Uncertainty for Pre-trained Robot Policies</span><span lang="zh-CN">预训练流匹配机器人策略的认知不确定性</span></p>
+<p class="c-hero-lead"><span lang="en">Extract calibrated epistemic uncertainty from a <strong>single pre-trained flow-matching policy</strong> via linearized ODE moment recursions—with zero retraining and zero ensemble copies.</span><span lang="zh-CN">无需重训或训练多模型集成，通过线性化 ODE 相干矩递推，直接从<strong>单个预训练流匹配策略</strong>提取校准的认知不确定性。</span></p>
+<div aria-label="CoMP at a glance" class="c-glance-grid" role="group">
+<div class="c-glance-item"><strong><span lang="en">One Pre-trained Policy</span><span lang="zh-CN">单个预训练策略</span></strong><span><span lang="en">Works directly on $\pi_{0.5}$, SmolVLA, Diffusion Policy</span><span lang="zh-CN">直接适配 $\pi_{0.5}$、SmolVLA 等流匹配模型</span></span></div>
+<div class="c-glance-item"><strong><span lang="en">Zero Policy Retraining</span><span lang="zh-CN">零策略重训</span></strong><span><span lang="en">Bit-identical MAP action outputs</span><span lang="zh-CN">保持原模型动作预测逐比特不变</span></span></div>
+<div class="c-glance-item"><strong><span lang="en">Step-Invariant $O(1)$</span><span lang="zh-CN">跨积分步长稳定</span></strong><span><span lang="en">Eliminates BayesDiff’s $O(1/T)$ variance collapse</span><span lang="zh-CN">消除 BayesDiff 的 $O(1/T)$ 方差坍缩</span></span></div>
+<div class="c-glance-item"><strong><span lang="en">Three Benchmarks</span><span lang="zh-CN">三项操作基准验证</span></strong><span><span lang="en">robomimic · RoboLab · LIBERO-90 / 10</span><span lang="zh-CN">语义模糊、故障提前预警与高效选数</span></span></div>
 </div>
-<ol aria-label="Presentation outline" class="c-cover-agenda">
-<li><span class="c-agenda-num">01</span><div><strong><span lang="en">Problem &amp; Theorem 1</span><span lang="zh-CN">问题与定理 1</span></strong><p><span lang="en">Why BayesDiff collapses at $O(1/T)$ as ODE steps refine</span><span lang="zh-CN">揭示 BayesDiff 随欧拉步数按 $O(1/T)$ 坍缩的根因</span></p></div></li>
-<li><span class="c-agenda-num">02</span><div><strong><span lang="en">CoMP &amp; Augmented Head</span><span lang="zh-CN">CoMP 递推与增强头</span></strong><p><span lang="en">Carry cross-covariance $C_i$ (EKF/UKF) &amp; reuse VLM $c(o)$</span><span lang="zh-CN">携带互协方差 $C_i$（EKF/UKF）并零重训复用 $c(o)$</span></p></div></li>
-<li><span class="c-agenda-num">03</span><div><strong><span lang="en">Benchmarks &amp; Scope</span><span lang="zh-CN">四项实证与工程边界</span></strong><p><span lang="en">Calibration, language shift, FIPER alarms, data curation &amp; cost</span><span lang="zh-CN">校准、语义模糊、故障报警、微调选数与推理代价</span></p></div></li>
-</ol>
+<div class="c-hero-meta">
+<span>Saavedra-Ruiz, Li, D’Arpino, Degirmenci, Hermans, Ramos · NVIDIA · Mila · Utah · Sydney</span>
+<span class="c-cover-links"><a href="https://arxiv.org/abs/2611.26855" rel="noopener" target="_blank">arXiv ↗</a> · <a href="https://arxiv.org/pdf/2611.26855" rel="noopener" target="_blank">PDF ↗</a> · <a href="https://comp-uq.github.io/comp-uq/" rel="noopener" target="_blank"><span lang="en">Project page ↗</span><span lang="zh-CN">官方项目页 ↗</span></a> · <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp">Fig. 1 ↗</a></span>
 </div>
-<figure class="brief-figure c-figure c-cover-figure">
-<img alt="CoMP Figure 1: BayesDiff variance collapse vs CoMP-EKF/UKF recovery across Euler steps T" decoding="async" height="525" loading="eager" src="/assets/content/comp/figure-01.webp" width="1760"/>
-<figcaption><span lang="en">Figure 1 · 2D flow-matching mixture ($T=100$ in a–c; $T=10..400$ in d): BayesDiff shrinks to 1/46 while CoMP-EKF/UKF recover 99%–100% independent of $T$.</span><span lang="zh-CN">图 1 · 二维流匹配混合分布（a–c 为 $T=100$，d 为 $T=10\text{–}400$）：BayesDiff 坍缩至参考值的 1/46，CoMP-EKF / UKF 在任意步数下稳定还原 99%–100%。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp">Fig. 1 ↗</a></figcaption>
-</figure>
+</div>
+<div class="c-intuition-stage" data-intuition-box="">
+<div class="c-stage-bar">
+<span class="c-stage-badge"><span lang="en">EPISTEMIC UNCERTAINTY · LIVE ODE</span><span lang="zh-CN">认知不确定性 · 动态流积分演示</span></span>
+<button aria-pressed="false" class="c-mini-btn" data-intuition-toggle="" type="button"><span lang="en">Pause</span><span lang="zh-CN">暂停</span></button>
+</div>
+<div class="c-stage-title">
+<h3><span lang="en">Same initial noise · Different weights, different actions</span><span lang="zh-CN">同一初始噪声 · 不同后验权重产生不同动作轨迹</span></h3>
+<p><span lang="en">Each curve integrates from one fixed $x_0$ under one fixed posterior weight draw $\theta^{(k)}$. Trajectory spread measures epistemic uncertainty.</span><span lang="zh-CN">每条轨迹从同一初始噪声 $x_0$ 出发、在整段积分中保持同一次权重抽样 $\theta^{(k)}$；末端轨迹发散度即认知不确定性。</span></p>
+</div>
+<div class="c-canvas-wrap is-dark">
+<canvas aria-label="Animated ODE trajectories from one fixed initial noise under multiple fixed posterior weight draws" class="c-intuition-canvas" data-intuition-canvas=""></canvas>
+</div>
+<div class="c-slider-block">
+<div class="c-slider-head">
+<label for="c-support-slider"><span lang="en">How familiar is the scene?</span><span lang="zh-CN">当前观测场景的训练支撑度</span></label>
+<output class="c-status-pill" data-support-output="" for="c-support-slider">Mostly familiar</output>
+</div>
+<input class="c-range" data-support-slider="" id="c-support-slider" max="100" min="0" type="range" value="32"/>
+<div class="c-range-ends"><span><span lang="en">More training support (ID)</span><span lang="zh-CN">训练支撑充分（分布内）</span></span><span><span lang="en">Less training support (OOD)</span><span lang="zh-CN">训练支撑不足（分布外 / 模糊）</span></span></div>
+</div>
+</div>
 </div>
 </section>

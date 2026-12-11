@@ -1,0 +1,68 @@
+<section aria-labelledby="c-aughead-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-q2-lang" id="c-aughead">
+<header class="slide-header">
+<h2 id="c-aughead-title"><span lang="en">Zero-retrain augmented head and input ambiguity</span><span lang="zh-CN">零重训观测增强头与指令模糊响应</span></h2>
+<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">3 · Evaluation</span><span lang="zh-CN">3 · 实验与应用</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Method</span><span lang="zh-CN">方法</span></a><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">1 · Ambiguity</span><span lang="zh-CN">1 · 语义模糊</span></a><a class="section-path-stage" href="#c-q3-fiper"><span lang="en">2 · Failures</span><span lang="zh-CN">2 · 故障预警</span></a><a class="section-path-stage" href="#c-q4-save"><span lang="en">3 · Curation</span><span lang="zh-CN">3 · 微调选数</span></a></div></nav>
+<a class="slide-kicker" data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp">§3–4.2 · Fig. 3 ↗</a>
+</header>
+<div class="brief-body c-body">
+<div class="c-split-right c-fill-grid">
+<div class="c-panel-card c-aug-card">
+<span class="c-stage-badge is-light"><span lang="en">LAPLACE EXTENSION · ZERO RETRAINING</span><span lang="zh-CN">末层后验扩展 · 免重训免 OOD 数据</span></span>
+<h3><span lang="en">Append existing VLM embeddings $c(o)$</span><span lang="zh-CN">拼接策略已计算的观测嵌入 $c(o)$</span></h3>
+<p><span lang="en">Plain last-layer features $\phi(x,t)$ discard visual/language nuances (<strong>feature collapse</strong>). Appending pooled VLM embeddings $c(o)$ with zero output weights widens curvature sensitivity while leaving policy actions untouched.</span><span lang="zh-CN">朴素末层特征 $\phi(x,t)$ 会压缩掉视觉与语言细节（<strong>特征坍缩</strong>）。拼接策略现成的 VLM 池化嵌入 $c(o)$ 并对新增输出权重补零，既保留原动作输出，又恢复对输入失配的曲率敏感度。</span></p>
+<svg aria-label="Augmented head diagram appending c(o) to phi(x,t) with zero-padded MAP weights" class="c-aug-svg" viewBox="0 0 460 156">
+<rect fill="#f3f7f8" height="54" rx="6" stroke="#9bb7bf" width="166" x="8" y="14"/>
+<text fill="#28505d" font-size="13.5" font-weight="700" text-anchor="middle" x="91" y="37">φ(x, t)</text>
+<text fill="#5c747c" font-size="11.5" lang="en" text-anchor="middle" x="91" y="56">Velocity features</text>
+<text fill="#5c747c" font-size="11.5" lang="zh-CN" text-anchor="middle" x="91" y="56">动作专家速度特征</text>
+<rect fill="#e8f3fa" height="54" rx="6" stroke="#5b98c2" stroke-width="1.5" width="166" x="8" y="86"/>
+<text fill="#1d5175" font-size="13.5" font-weight="700" text-anchor="middle" x="91" y="109">c(o)  (VLM)</text>
+<text fill="#3f6985" font-size="11.5" lang="en" text-anchor="middle" x="91" y="128">Image + language + state</text>
+<text fill="#3f6985" font-size="11.5" lang="zh-CN" text-anchor="middle" x="91" y="128">视觉 + 语言 + 本体嵌入</text>
+<path d="M174 41 L212 68 M174 113 L212 88" fill="none" stroke="#547d88" stroke-width="2"/>
+<rect fill="#eaf6f0" height="106" rx="8" stroke="#3d8e71" stroke-width="1.8" width="234" x="216" y="24"/>
+<text fill="#19543e" font-size="14" font-weight="700" text-anchor="middle" x="333" y="52">ψ = [ φ(x, t) ,  c(o) ]</text>
+<text fill="#19543e" font-size="14" font-weight="700" text-anchor="middle" x="333" y="79">θ̄<tspan baseline-shift="sub" font-size="10">MAP</tspan> = [ θ<tspan baseline-shift="sub" font-size="10">MAP</tspan> ,  0 ]</text>
+<text fill="#2c6b53" font-size="12" font-weight="600" lang="en" text-anchor="middle" x="333" y="108">Bit-identical actions · Wider Σ<tspan baseline-shift="sub" font-size="9.5">θ</tspan></text>
+<text fill="#2c6b53" font-size="12" font-weight="600" lang="zh-CN" text-anchor="middle" x="333" y="108">动作逐位不变 · 拓宽后验 Σ<tspan baseline-shift="sub" font-size="9.5">θ</tspan></text>
+</svg>
+<div class="c-badge-row">
+<span class="c-stat-tag"><strong>SmolVLA</strong> +75 MB <small>(vs 1.2 GB)</small></span>
+<span class="c-stat-tag"><strong>$\pi_{0.5}$</strong> +206 MB <small>(&lt;3% of 7.2 GB)</small></span>
+</div>
+</div>
+
+<div class="c-panel-card c-lang-demo" data-lang-demo="">
+<div class="c-lang-toolbar">
+<div class="c-select-group">
+<label class="c-tiny-label" for="c-lang-task"><span lang="en">ROBOLAB ZERO-SHOT ($\pi_{0.5}$)</span><span lang="zh-CN">ROBOLAB 零样本测试 ($\pi_{0.5}$)</span></label>
+<select aria-label="Select RoboLab task" class="c-select" data-lang-task="" id="c-lang-task"></select>
+</div>
+<div aria-label="Instruction specificity" class="c-pills" role="group">
+<button aria-pressed="true" data-lang-wording="0" type="button"><span lang="en">Specific</span><span lang="zh-CN">具体</span></button>
+<button aria-pressed="false" data-lang-wording="1" type="button"><span lang="en">Default</span><span lang="zh-CN">默认</span></button>
+<button aria-pressed="false" data-lang-wording="2" type="button"><span lang="en">Vague</span><span lang="zh-CN">模糊</span></button>
+</div>
+</div>
+<blockquote class="c-inst-quote" data-lang-quote="">“Grasp the yellow banana and place it inside the red bowl on the table”</blockquote>
+<div class="c-lang-charts">
+<div class="c-resp-card">
+<div class="c-resp-head"><span><span lang="en">Plain Laplace head (feature collapse)</span><span lang="zh-CN">朴素末层头（特征坍缩，几乎不响应）</span></span><output data-plain-val="">0.24</output></div>
+<svg aria-label="Plain head uncertainty response across specific, default, and vague wordings" class="c-resp-svg" data-plain-svg="" viewBox="0 0 420 76"></svg>
+</div>
+<div class="c-resp-card is-aug">
+<div class="c-resp-head"><span><span lang="en">Our augmented head $+c(o)$ (CoMP-UKF)</span><span lang="zh-CN">观测增强头 $+c(o)$（CoMP-UKF 单调上升）</span></span><output data-aug-val="">0.02</output></div>
+<svg aria-label="Augmented head uncertainty response across specific, default, and vague wordings" class="c-resp-svg" data-aug-svg="" viewBox="0 0 420 76"></svg>
+</div>
+</div>
+<div class="c-lang-footer">
+<div class="c-succ-box">
+<span><span lang="en">Observed zero-shot task success</span><span lang="zh-CN">对应指令下的实测任务成功率</span></span>
+<div class="c-succ-track"><div class="c-succ-fill" data-succ-fill="" style="width:64%"></div></div>
+<strong data-succ-val="">64.0%</strong>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>

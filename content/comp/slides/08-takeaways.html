@@ -1,0 +1,37 @@
+<section aria-labelledby="c-takeaways-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-cost" id="c-takeaways">
+<header class="slide-header">
+<h2 id="c-takeaways-title"><span lang="en">Engineering cost, boundaries, and practical guide</span><span lang="zh-CN">推理开销、工程边界与落地指南</span></h2>
+<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">4 · Deployment</span><span lang="zh-CN">4 · 部署边界</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">Problem</span><span lang="zh-CN">问题</span></a><a class="section-path-stage" href="#c-comp"><span lang="en">Method</span><span lang="zh-CN">方法</span></a><a class="section-path-stage" href="#c-q3-fiper"><span lang="en">Alarms</span><span lang="zh-CN">预警</span></a><a aria-current="step" class="section-path-stage" href="#c-takeaways"><span lang="en">Guide</span><span lang="zh-CN">落地指南</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=10" rel="noopener" target="_blank">§6–7 · Table 1 ↗</a>
+</header>
+<div class="brief-body c-body">
+<div class="c-two c-fill-grid">
+<div class="c-panel-card" data-cost-demo="">
+<div class="c-control-head">
+<strong><span lang="en">Per-decision latency and peak VRAM (1×A100, $T=10$)</span><span lang="zh-CN">单次动作块决策耗时与显存开销（单张 A100，$T=10$）</span></strong>
+<div aria-label="Policy chunk dimension" class="c-pills" role="group">
+<button aria-pressed="true" data-cost-policy="pi05" type="button">$\pi_{0.5}$ (D = 70)</button>
+<button aria-pressed="false" data-cost-policy="smolvla" type="button">SmolVLA (D = 350)</button>
+</div>
+</div>
+<svg aria-label="Per-decision wall-clock latency and GPU memory comparison across post-hoc uncertainty estimators" class="c-cost-svg" data-cost-svg="" viewBox="0 0 560 232"></svg>
+<p class="c-sel-caption" data-cost-caption=""></p>
+</div>
+
+<div class="c-guide-stack">
+<div class="c-card is-green">
+<h3><span class="c-card-num">01</span><span lang="en">Recommended recipe today</span><span lang="zh-CN">当前即插即用最佳实践</span></h3>
+<p><span lang="en">Pair <strong>CoMP-UKF + Augmented Head $c(o)$ + endpoint score $U_{\mathrm{endpoint}}$</strong> for <strong>offline demonstration curation</strong> and <strong>low-rate safety monitoring</strong>—zero policy retraining, single checkpoint.</span><span lang="zh-CN">组合 <strong>CoMP-UKF + 观测增强头 $c(o)$ + 末端协方差 $U_{\mathrm{endpoint}}$</strong>，直接用于<strong>离线纠偏示教筛选</strong>与<strong>低频安全关键监控</strong>，无需多训集成模型。</span></p>
+</div>
+<div class="c-card is-alert">
+<h3><span class="c-card-num">02</span><span lang="en">Honest scaling boundaries ($D = H d_a$)</span><span lang="zh-CN">三项工程边界（动作块展平维度 $D = H d_a$）</span></h3>
+<p><span lang="en">Requires a <strong>linear output head</strong>; $2D+1$ sigma points and $O(D^2)$ covariance storage grow with chunk horizon $H$. Even the fastest baseline takes $\ge 0.50\text{ s}$, so 30 Hz closed-loop UQ remains open.</span><span lang="zh-CN">依赖<strong>线性输出投影层</strong>；$2D+1$ 个 sigma 点与 $O(D^2)$ 状态协方差随动作块长度 $H$ 增长。所有现有事后基线最快亦需 $\ge 0.50\text{ s}$，高频实时闭环 UQ 仍待突破。</span></p>
+</div>
+<div class="c-card is-blue">
+<h3><span class="c-card-num">03</span><span lang="en">Next frontier: low-rank propagation</span><span lang="zh-CN">演进方向：低秩相干矩传播</span></h3>
+<p><span lang="en">Compressing $P_i$ and $C_i$ onto low-rank principal directions removes the $2D+1$ bottleneck—unlocking long-horizon action chunks and world-action models.</span><span lang="zh-CN">将 $P_i$ 与 $C_i$ 投影至低秩主子空间可打破 $2D+1$ 维数瓶颈，使相干矩传播扩展至长时序动作块与世界—动作模型（WAM）。</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
