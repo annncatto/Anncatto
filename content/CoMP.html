@@ -2,46 +2,51 @@
 <p><span lang="en">Proves that BayesDiff suffers from $O(1/T)$ variance collapse on flow-matching and diffusion ODEs, introduces Coherent Moment Propagation (CoMP-EKF / CoMP-UKF) carrying state–weight cross-covariance $C_i$, and widens the last-layer Laplace posterior with pre-computed observation embeddings $c(o)$ without retraining.</span><span lang="zh-CN">证明 BayesDiff 在流匹配与扩散 ODE 上存在 $O(1/T)$ 方差坍缩，提出携带状态—权重互协方差 $C_i$ 的相干矩传播（CoMP-EKF / CoMP-UKF），并复用策略已计算的观测嵌入 $c(o)$ 实现零重训末层后验增强，在故障检测与微调数据筛选中得到验证。</span></p>
 <p><a href="/notes/comp/slides/?lang=zh"><span lang="en">Open presentation ↗</span><span lang="zh-CN">打开网页 PPT ↗</span></a></p>
 
-<h2 id="speaker-notes"><span lang="en">Speaker notes (8 slides)</span><span lang="zh-CN">演讲提示稿（精简 8 页交互版）</span></h2>
+<h2 id="speaker-notes"><span lang="en">Speaker notes</span><span lang="zh-CN">演讲提示稿</span></h2>
 
 <section><h3 id="note-01"><a href="/notes/comp/slides/#c-title">01 · Coherent Moment Propagation ↗</a></h3>
-<p>开场直接抓住部署流匹配策略（$\pi_{0.5}$、GR00T、SmolVLA）的核心痛点：模型总能输出平滑的动作轨迹，但在未见桌面布局或模糊指令下，<strong>如何仅凭单个预训练模型判断当前动作是否可信？</strong></p>
-<p>右侧动态画布直观展示了流匹配策略中的<strong>认知不确定性（epistemic uncertainty）</strong>：从同一个固定初始噪声 $x_0$ 出发，不同的合理后验权重 $\theta^{(k)}$ 会积分出不同的动作轨迹；拖动下方「场景训练支撑度」滑块可以看到，场景越接近分布外（OOD），轨迹束张开的后验椭圆越大。</p>
+<p>这篇工作针对 $\pi_{0.5}$、GR00T、SmolVLA 等预训练流匹配机器人策略解决一个核心部署问题：模型总能通过 ODE 积分输出平滑动作，但在分布外场景或模糊指令下，<strong>如何不重新训练、不用多模型集成，直接从单个预训练策略提取可信的认知不确定性？</strong></p>
+<p>封面图 1 直接给出全篇主线：当欧拉积分步数从 $T=10$ 加密到 $400$，已有单模型后验方法 BayesDiff 报出的总方差一路对半坍缩（$T=100$ 时仅剩真值的 $1/46$），而本文提出的 CoMP-EKF 与 CoMP-UKF 在任意步数下均能将真实后验方差还原至 99%–100%。</p>
 </section>
 
-<section><h3 id="note-02"><a href="/notes/comp/slides/#c-problem">02 · 核心问题：求解器越精细，不确定性反而坍缩 ↗</a></h3>
-<p>已有方法 BayesDiff 沿 ODE 传播状态均值与方差，却忽略了状态 $x_i$ 与生成它的同一组采样权重 $\theta$ 之间的耦合（令 $C_i \equiv 0$）。在 $T$ 步欧拉积分（$\Delta t = 1/T$）下，每步注入的独立方差为 $\Delta t^2 = 1/T^2$，累加 $T$ 步后总方差被严格压在 $O(1/T)$ 上界内——数值积分越准，报告的不确定性反而趋向于零。</p>
-<p>讲解时直接点击画布上方「▶ 自动扫描 T」或拖动步数滑块（$T=10\to 400$）：左侧珊瑚色 BayesDiff 的 $2\sigma$ 椭圆从真值的 21.7% 一路坍缩成 0.54% 的小点，而右侧青绿色 CoMP-UKF 始终与虚线真实后验椭圆严丝合缝（约 100%）。</p>
+<section><h3 id="note-02"><a href="/notes/comp/slides/#c-problem">02 · 提出问题：流匹配采样中的方差坍缩 ↗</a></h3>
+<p>在末层 Laplace 近似下，一条真实的后验采样轨迹应当<strong>先抽定一组权重偏离 $\delta\theta$，并在全部 $T$ 步欧拉积分中保持这同一组权重不变</strong>。然而 BayesDiff 在每一步都先对权重 $\theta$ 做边缘化（令互协方差 $C_i \equiv 0$），相当于假定每一步的权重扰动彼此独立。</p>
+<p>定理 1 证明：走满 $T = 1/\Delta t$ 步相当于累加了 $T$ 次 $\Delta t^2 = 1/T^2$ 量级的独立方差，总方差被死死限制在 $e^{2L}\bar\sigma_{\max}^2 / T = O(1/T)$ 以内——导致“求解器网格越细越准，报告的不确定性反而趋向零”的人为矛盾。现场切换下方 $T=10\to 400$ 按钮，可同步看到图 1(d) 标尺右移时实测方差保留率从 21.72% 跌至 0.54%。</p>
 </section>
 
-<section><h3 id="note-03"><a href="/notes/comp/slides/#c-comp">03 · 核心方法：传播状态—权重互协方差 $C_i$ ↗</a></h3>
-<p>既然同一次权重抽样贯穿全部欧拉步，CoMP 就把<strong>状态—权重互协方差 $C_i = \operatorname{Cov}(x_i, \theta)$</strong> 纳入闭式矩递推。点击页面中的四步卡片（拟合末层 Laplace 后验 $\Sigma_\theta$ → 固定单一初始噪声 $x_0$ → 联合递推 $(P_i, C_i)$ → 汇总动作块协方差 $P_T$）即可逐步展开公式。</p>
-<p>最关键的是第 3 步高亮的两个交叉项 $A_i C_i B_i^\top + B_i C_i^\top A_i^\top$：BayesDiff 令 $C_i\equiv 0$ 相当于“每步先平方再相加”（$T\cdot\Delta t^2 = 1/T$），而 CoMP 携带 $C_i$ 相当于“先把 $T$ 步振幅相干叠加，最后再平方”（$(T\cdot\Delta t)^2 = 1$），从而获得与步数无关的 $O(1)$ 稳定性。</p>
+<section><h3 id="note-03"><a href="/notes/comp/slides/#c-comp">03 · 解决思路：相干传播状态—权重互协方差 ↗</a></h3>
+<p>既然同一权重偏离 $\delta\theta$ 在整条积分链上恒定不变（$\delta\theta_{i+1} = \delta\theta_i$），解决思路就是在状态均值 $m_i$ 与状态协方差 $P_i$ 之外，<strong>显式携带状态—权重互协方差 $C_i = \operatorname{Cov}(\delta x_i, \delta\theta)$</strong>。</p>
+<p>上下两行结构图点明了数学本质：BayesDiff 丢弃交叉项，是<strong>每步先平方再对 $T$ 步求和（$T\cdot\Delta t^2 = 1/T$）</strong>；CoMP 保留交叉项 $A_i C_i B_i^\top + B_i C_i^\top A_i^\top$，使同一权重的扰动<strong>先按振幅相干累加 $T$ 步、最后再平方（$(T\cdot\Delta t)^2 = 1$）</strong>，在完全相同的假设常数下获得与步数无关的 $O(1)$ 上界（定理 2）。</p>
 </section>
 
-<section><h3 id="note-04"><a href="/notes/comp/slides/#c-ekf-ukf">04 · 两种估计器（EKF vs UKF）与后验还原度 ↗</a></h3>
-<p>左侧切换按钮对比两种状态传播算子实现：<strong>CoMP-EKF</strong> 在均值处经 $D$ 次反向传播求局部切平面雅可比 $J_i^x$，在深层非线性 VLA 上既慢又会累积线性化误差；<strong>CoMP-UKF</strong> 将 $2D+1$ 个确定性 sigma 点单批前向穿过真实非线性欧拉步，保留曲率且对线性末层的权重敏感度 $B_i$ 保持解析闭式（无需对权重采样）。</p>
-<p>右侧校准结果回答了一个常见追问：“如果 BayesDiff 只是整体缩小 $1/T$，重新标定分位数阈值能不能救回来？”robomimic 实测表明不能：在 $T=400$ 时 BayesDiff 的高不确定样本排序准确率跌至 23%（样本顺序已被彻底打乱），而 CoMP-UKF 同时保住 100% 方差尺度与 93% 跨步数稳定排序。</p>
+<section><h3 id="note-04"><a href="/notes/comp/slides/#c-ekf-ukf">04 · 核心创新一：非线性矩传播估计器与末端协方差 ↗</a></h3>
+<p>要将相干递推落地到高维非线性 VLA，需要计算状态传播矩阵 $A_i$。作者提出两种实现：<strong>CoMP-EKF</strong> 在均值处经 $D$ 次反向自动微分求精确雅可比 $J_i^x$，小模型上精确，但在大模型上反传慢且会累积一阶线性化误差；<strong>CoMP-UKF</strong> 围绕 $(m_i,P_i)$ 构造 $2D+1$ 个确定性 sigma 点<strong>单批前向</strong>穿过非线性欧拉步保留曲率 $\Sigma_i^{yy}$，同时利用线性末层的解析权重雅可比 $B_i$，完全无需对权重采样。</p>
+<p>此外，针对动作块控制特点，作者定义了计入跨时间步非对角协方差块的末端位移指标 $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k)$，比只看对角迹更能反映整段动作块的累积发散。</p>
 </section>
 
-<section><h3 id="note-05"><a href="/notes/comp/slides/#c-aughead">05 · 零重训观测增强头与指令模糊响应 ↗</a></h3>
-<p>仅修好 ODE 传播还不够：策略末层特征 $\phi(x,t)$ 只针对速度回归训练，容易压缩掉视觉和语言细节（特征坍缩）。作者直接复用 VLA 已经算好的 VLM 观测嵌入 $c(o)$ 拼入末层特征 $\psi=[\phi, c(o)]$，并将新增输出权重置零 $\bar\theta_{\mathrm{MAP}}=[\theta_{\mathrm{MAP}}, 0]$——原策略动作逐比特不变、无需重训或额外 OOD 数据集，SmolVLA 仅增加 75 MB 后验存储。</p>
-<p>右侧交互面板接入了 RoboLab 10 项零样本任务实测数据：任选一项任务（如「大南瓜入箱」或 10 项均值），依次点击「具体 → 默认 → 模糊」，可以看到任务成功率大幅下滑时，朴素头几乎是一条平线，而增强头 CoMP-UKF 单调显著抬升。</p>
+<section><h3 id="note-05"><a href="/notes/comp/slides/#c-aughead">05 · 核心创新二：零重训观测增强末层后验 ↗</a></h3>
+<p>仅修好 ODE 传播还不够：策略末层特征 $\phi(x,t)$ 只受速度回归监督，容易把训练分布内用不到的视觉和语义差异压缩掉（特征坍缩），而预训练策略又没有额外 OOD 数据集去跑 LULA 重训。</p>
+<p>作者提出直接复用 VLA 主干原本就已算好的 VLM 观测嵌入 $c(o)$ 拼入末层输入 $\psi=[\phi(x,t), c(o)]$，并对新增维度输出权重补零 $\bar\theta_{\mathrm{MAP}}=[\theta_{\mathrm{MAP}}, 0]$。这样原策略动作输出逐比特不变、零重训，仅需重算一次末层 KFAC 曲率（$\pi_{0.5}$ 后验仅 206 MB，SmolVLA 仅 75 MB），且理论上保证方差敏感度不减。</p>
 </section>
 
-<section><h3 id="note-06"><a href="/notes/comp/slides/#c-q3-fiper">06 · 应用一：运行期故障提前预警（FIPER） ↗</a></h3>
-<p>在运行期闭环监控中，有效预警必须在失败发生前尽早越过保形校准阈值（0.50），同时不在成功轨迹上误报。点击「▶ 播放轨迹」或切换失败/成功轨迹与基线（BayesDiff、VFD、CoMP-EKF）可以看到：在抽屉放碗、番茄酱入盘等真实轨迹上，CoMP-UKF 在回合前中段即稳定触发提前预警，并在成功回合保持安静。</p>
-<p>底部指标条总结了 LIBERO-90 九项留出任务总榜：CoMP-UKF 在时间加权准确率（0.643）、均衡准确率（0.794）与平均检测时间（0.474）三项指标上全面位列第一，且优于同等 141 次前向预算的蒙特卡洛后验采样集成（0.611）。</p>
+<section><h3 id="note-06"><a href="/notes/comp/slides/#c-q1-calib">06 · 评估一：后验协方差校准与跨步数排序稳定性 ↗</a></h3>
+<p>评测首先在 robomimic 上对标 6,000 次后验抽样的经验真值（图 2）：BayesDiff 仅还原 6%–23% 方差、变差函数误差高达 13–16 倍（满状态协方差同样塌缩）；CoMP-EKF 与 UKF 的总方差误差均小于 0.2%，跨步相关性误差小于 10%。</p>
+<p>右图 7 进一步回答了“用分位数阈值或 top-$k$ 选数能否绕过方差坍缩”的关键疑问：$T$ 从 50 增至 400 时，BayesDiff 并非等比例缩小，而是不断打乱高低风险样本的相对排位（$T=400$ 正确率仅 23%），而 CoMP-UKF 在所有步数下均稳定保持 77% / 93% 的水平排位。</p>
 </section>
 
-<section><h3 id="note-07"><a href="/notes/comp/slides/#c-q4-save">07 · 应用二：不确定性引导的微调数据筛选 ↗</a></h3>
-<p>在预算受限的新任务微调（SmolVLA on LIBERO-10，5 组随机种子）中，用增强头 CoMP-UKF 挑选认知不确定性最高的示教，仅需 <strong>78 条示教</strong>即可达到 250 条随机微调的 90% 成功率，平均增益 <strong>+3.5 pp</strong>——仅凭单模型 + 75 MB 后验就超过了需额外维护一整份 1.2 GB 模型的双成员 VFD 集成（+2.5 pp）。</p>
-<p>右侧点击切换 $T = 10 \to 25 \to 50$ 可直观验证全篇理论闭环：即便同样装上观测增强头，BayesDiff 的选数增益仍从 +2.7 pp 一路跌穿至 −2.9 pp（反不如随机抽样），而 CoMP-UKF 稳稳保持在 +3.3 至 +3.7 pp。</p>
+<section><h3 id="note-07"><a href="/notes/comp/slides/#c-q3-fiper">07 · 评估二：语义模糊响应与运行期故障预警 ↗</a></h3>
+<p>左图 3 在 RoboLab 10 项零样本任务上固定首帧图像与状态，仅将语言指令从“具体”改到“默认”和“模糊”：随着任务成功率下跌，朴素头几乎走平，而观测增强头 $+c(o)$ 单调显著攀升，且步数增至 50 时仅 CoMP 不退化。</p>
+<p>右图 4 在 FIPER 运行期保形故障预警中评估闭环价值：在 9 项留出 LIBERO-90 任务（<code>pi05_libero</code>）上，CoMP-UKF 包揽时间加权准确率（0.643）、均衡准确率（0.794）与首次报警时间（0.474）全部三项第一，并胜过同算力 141 次前向的后验采样集成（0.611）。</p>
 </section>
 
-<section><h3 id="note-08"><a href="/notes/comp/slides/#c-takeaways">08 · 推理开销、工程边界与落地指南 ↗</a></h3>
-<p>最后一页坦诚交代工程边界：左侧切换 $\pi_{0.5}$（短动作块 $D=70$）与 SmolVLA（长动作块 $D=350$）可见，在 $D=70$ 时 CoMP-UKF 单次决策耗时 1.85 s，与强基线 VFD（1.80 s）相当；当 $D$ 扩大 5 倍至 350 时，单批前向的 CoMP-UKF（3.38 s）比需要 350 次反传的 CoMP-EKF（10.98 s）快 3.2 倍，但所有现有事后方法最快仍需 ≥0.50 s。</p>
-<p>因此当前最务实的落地配方是：用 <strong>CoMP-UKF + 观测增强头 $c(o)$ + 末端协方差 $U_{\mathrm{endpoint}}$</strong> 做<strong>离线纠偏数据筛选</strong>与<strong>低频安全关键监控</strong>；面向 20–30 Hz 高频闭环与长动作块世界—动作模型，下一步重点是低秩协方差传播。</p>
+<section><h3 id="note-08"><a href="/notes/comp/slides/#c-q4-save">08 · 评估三：不确定性引导的微调数据筛选 ↗</a></h3>
+<p>图 14 检验有限预算下为 SmolVLA 挑选 LIBERO-10 微调示教：朴素头上各方法与随机采样接近，换上增强头后全面抬升；增强头 CoMP-UKF 仅用 <strong>78 ± 19 条示教</strong>即达到 250 条随机微调的 90% 性能（平均增益 <strong>+3.5 pp</strong>），仅凭单模型 + 75 MB 后验就超过了需额外训练一份 1.2 GB 模型的双成员 VFD 集成（+2.5 pp）。</p>
+<p>右下角表 6 完成端到端理论闭环：即便装上增强头，打分步数从 10 增至 50 时 BayesDiff 选数增益仍从 +2.7 pp 坍缩至 −2.9 pp（劣于随机），而 CoMP-UKF 稳守 +3.3 至 +3.7 pp。</p>
+</section>
+
+<section><h3 id="note-09"><a href="/notes/comp/slides/#c-takeaways">09 · 评估与结论：推理开销、适用边界与总结 ↗</a></h3>
+<p>最后结合表 1 明确工程边界：在短动作块 $\pi_{0.5}$（$D=70$）上，CoMP-UKF 单次决策 1.85 s 与强基线 VFD（1.80 s）相当；在 5 倍长动作块 SmolVLA（$D=350$）上，单批前向的 CoMP-UKF（3.38 s）比 350 次反传的 EKF（10.98 s）快 3.2 倍，但所有现有事后基线均需 ≥0.50 s，高频实时闭环 UQ 仍待突破。</p>
+<p>总结全篇：<strong>跨步相干矩传播（$C_i$ + UKF）</strong>与<strong>零重训观测增强头（$c(o)$）</strong>缺一不可；当前最成熟的落地组合是用于<strong>离线微调数据筛选</strong>与<strong>低频安全关键预警</strong>，下一步面向高频控制与世界—动作模型的关键方向是低秩协方差传播。</p>
 </section>
 
 <details class="references" id="references"><summary><span lang="en">References</span><span lang="zh-CN">参考资料</span></summary><ol class="sources">

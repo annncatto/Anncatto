@@ -1,0 +1,29 @@
+<section aria-labelledby="c-q1-calib-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-q1-ranking" id="c-q1-calib">
+<header class="slide-header">
+<h2 id="c-q1-calib-title"><span lang="en">Evaluation 1: Posterior Calibration and Ranking Stability</span><span lang="zh-CN">评估一：后验协方差校准与排序稳定性</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=7" rel="noopener" target="_blank">06 · §4.1 · Fig. 2, 7 ↗</a>
+</header>
+<div class="brief-body c-body">
+<div class="c-two c-fill-grid">
+<figure class="brief-figure c-figure">
+<img alt="CoMP Figure 2: Robomimic calibration against 6000-draw posterior ensemble" decoding="async" height="445" loading="lazy" src="/assets/content/comp/figure-02.webp" width="1760"/>
+<figcaption><span lang="en">Fig. 2 · Robomimic ($T=50$, $M=6000$ reference): variance ratio, variogram error, and expert NLL.</span><span lang="zh-CN">图 2 · Robomimic（$T=50$，6,000 次抽样真值）：总方差比、变差函数误差与专家动作 NLL。</span> <a data-open-figure="c-original-2" href="/assets/content/comp/figure-02.webp">Fig. 2 ↗</a></figcaption>
+</figure>
+<figure class="brief-figure c-figure">
+<img alt="CoMP Figure 7: Ranking stability of most and least uncertain observations across Euler steps T=50..400" decoding="async" height="772" loading="lazy" src="/assets/content/comp/figure-07.webp" width="1760"/>
+<figcaption><span lang="en">Fig. 7 · Top/bottom 10 uncertain states tracked across $T\in\{50,100,200,400\}$ (filled = correctly ranked).</span><span lang="zh-CN">图 7 · 追踪最不确定（红）与最确定（蓝）样本在 $T=50\text{–}400$ 下的排位稳定性。</span> <a data-open-figure="c-original-7" href="/assets/content/comp/figure-07.webp">Fig. 7 ↗</a></figcaption>
+</figure>
+</div>
+<div class="c-two c-divided c-row-auto">
+<div class="c-copy">
+<h3><span lang="en">Moment fidelity on robomimic (Fig. 2)</span><span lang="zh-CN">协方差尺度与跨步结构还原（图 2）</span></h3>
+<p><span lang="en">Against a 6,000-sample posterior reference, BayesDiff recovers only <strong>6%–23%</strong> of variance with <strong>13–16×</strong> variogram error (even with full state covariance $\Sigma$). CoMP-EKF and CoMP-UKF recover total variance within <strong>0.2%</strong> and pairwise temporal structure within <strong>10%</strong> (<a data-open-figure="c-original-6" href="/assets/content/comp/figure-06.webp">Fig. 6 ↗</a>).</span><span lang="zh-CN">对照 6,000 次后验积分真值，BayesDiff 仅还原 <strong>6%–23%</strong> 方差、跨步变差函数误差达 <strong>13–16 倍</strong>（保留满状态协方差亦然）。CoMP-EKF 与 UKF 的总方差误差均在 <strong>0.2%</strong> 以内，跨步结构误差在 <strong>10%</strong> 以内（<a data-open-figure="c-original-6" href="/assets/content/comp/figure-06.webp">图 6 ↗</a>）。</span></p>
+</div>
+<div class="c-copy">
+<h3><span lang="en">Why quantile rescaling cannot rescue BayesDiff (Fig. 7)</span><span lang="zh-CN">为何归一化分位阈值救不了 BayesDiff（图 7）</span></h3>
+<p><span lang="en">Refining $T$ does not scale scores uniformly—it <strong>scrambles sample ordering</strong>: BayesDiff’s top/bottom ranking accuracy is at most 40% and drops to <strong>23%</strong> at $T=400$. CoMP-UKF locks sample rankings horizontally at <strong>77% / 93%</strong> across all $T$.</span><span lang="zh-CN">加密步数 $T$ 并非同比例缩放分值，而是<strong>直接打乱样本相对排序</strong>：BayesDiff 排序正确率最高仅 40%（$T=400$ 跌至 <strong>23%</strong>）；CoMP-UKF 在全部步数下稳定锁定在 <strong>77% / 93%</strong>。</span></p>
+</div>
+</div>
+</div>
+</section>

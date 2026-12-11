@@ -1,41 +1,11 @@
-<section aria-labelledby="c-title-title" class="slide brief-slide paper-slide c-slide c-cover" data-slide="" id="c-title">
-<div class="brief-body c-body c-hero-grid">
-<div class="c-hero-copy">
-<p class="c-cover-eyebrow"><span lang="en">TECHNICAL BRIEF · ARXIV:2611.26855V1</span><span lang="zh-CN">技术报告导读 · ARXIV:2611.26855V1</span></p>
-<h1 id="c-title-title"><span lang="en">Coherent Moment Propagation</span><span lang="zh-CN">Coherent Moment Propagation</span></h1>
-<p class="c-cover-subtitle"><span lang="en">Epistemic Uncertainty for Pre-trained Robot Policies</span><span lang="zh-CN">预训练流匹配机器人策略的认知不确定性</span></p>
-<p class="c-hero-lead"><span lang="en">Extract calibrated epistemic uncertainty from a <strong>single pre-trained flow-matching policy</strong> via linearized ODE moment recursions—with zero retraining and zero ensemble copies.</span><span lang="zh-CN">无需重训或训练多模型集成，通过线性化 ODE 相干矩递推，直接从<strong>单个预训练流匹配策略</strong>提取校准的认知不确定性。</span></p>
-<div aria-label="CoMP at a glance" class="c-glance-grid" role="group">
-<div class="c-glance-item"><strong><span lang="en">One Pre-trained Policy</span><span lang="zh-CN">单个预训练策略</span></strong><span><span lang="en">Works directly on $\pi_{0.5}$, SmolVLA, Diffusion Policy</span><span lang="zh-CN">直接适配 $\pi_{0.5}$、SmolVLA 等流匹配模型</span></span></div>
-<div class="c-glance-item"><strong><span lang="en">Zero Policy Retraining</span><span lang="zh-CN">零策略重训</span></strong><span><span lang="en">Bit-identical MAP action outputs</span><span lang="zh-CN">保持原模型动作预测逐比特不变</span></span></div>
-<div class="c-glance-item"><strong><span lang="en">Step-Invariant $O(1)$</span><span lang="zh-CN">跨积分步长稳定</span></strong><span><span lang="en">Eliminates BayesDiff’s $O(1/T)$ variance collapse</span><span lang="zh-CN">消除 BayesDiff 的 $O(1/T)$ 方差坍缩</span></span></div>
-<div class="c-glance-item"><strong><span lang="en">Three Benchmarks</span><span lang="zh-CN">三项操作基准验证</span></strong><span><span lang="en">robomimic · RoboLab · LIBERO-90 / 10</span><span lang="zh-CN">语义模糊、故障提前预警与高效选数</span></span></div>
-</div>
-<div class="c-hero-meta">
-<span>Saavedra-Ruiz, Li, D’Arpino, Degirmenci, Hermans, Ramos · NVIDIA · Mila · Utah · Sydney</span>
-<span class="c-cover-links"><a href="https://arxiv.org/abs/2611.26855" rel="noopener" target="_blank">arXiv ↗</a> · <a href="https://arxiv.org/pdf/2611.26855" rel="noopener" target="_blank">PDF ↗</a> · <a href="https://comp-uq.github.io/comp-uq/" rel="noopener" target="_blank"><span lang="en">Project page ↗</span><span lang="zh-CN">官方项目页 ↗</span></a> · <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp">Fig. 1 ↗</a></span>
-</div>
-</div>
-<div class="c-intuition-stage" data-intuition-box="">
-<div class="c-stage-bar">
-<span class="c-stage-badge"><span lang="en">EPISTEMIC UNCERTAINTY · LIVE ODE</span><span lang="zh-CN">认知不确定性 · 动态流积分演示</span></span>
-<button aria-pressed="false" class="c-mini-btn" data-intuition-toggle="" type="button"><span lang="en">Pause</span><span lang="zh-CN">暂停</span></button>
-</div>
-<div class="c-stage-title">
-<h3><span lang="en">Same initial noise · Different weights, different actions</span><span lang="zh-CN">同一初始噪声 · 不同后验权重产生不同动作轨迹</span></h3>
-<p><span lang="en">Each curve integrates from one fixed $x_0$ under one fixed posterior weight draw $\theta^{(k)}$. Trajectory spread measures epistemic uncertainty.</span><span lang="zh-CN">每条轨迹从同一初始噪声 $x_0$ 出发、在整段积分中保持同一次权重抽样 $\theta^{(k)}$；末端轨迹发散度即认知不确定性。</span></p>
-</div>
-<div class="c-canvas-wrap is-dark">
-<canvas aria-label="Animated ODE trajectories from one fixed initial noise under multiple fixed posterior weight draws" class="c-intuition-canvas" data-intuition-canvas=""></canvas>
-</div>
-<div class="c-slider-block">
-<div class="c-slider-head">
-<label for="c-support-slider"><span lang="en">How familiar is the scene?</span><span lang="zh-CN">当前观测场景的训练支撑度</span></label>
-<output class="c-status-pill" data-support-output="" for="c-support-slider">Mostly familiar</output>
-</div>
-<input class="c-range" data-support-slider="" id="c-support-slider" max="100" min="0" type="range" value="32"/>
-<div class="c-range-ends"><span><span lang="en">More training support (ID)</span><span lang="zh-CN">训练支撑充分（分布内）</span></span><span><span lang="en">Less training support (OOD)</span><span lang="zh-CN">训练支撑不足（分布外 / 模糊）</span></span></div>
-</div>
-</div>
+<section aria-labelledby="c-title-title" class="slide brief-slide paper-slide paper-title-page" data-slide="" id="c-title">
+<header class="slide-header"><h1 id="c-title-title"><span lang="en">Coherent Moment Propagation</span><span lang="zh-CN">Coherent Moment Propagation</span></h1><a aria-label="CoMP source paper" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">01 · Paper reading</a></header>
+<div class="brief-body paper-body">
+<p class="paper-subtitle"><span lang="en">Epistemic Uncertainty for Pre-trained Robot Policies</span><span lang="zh-CN">面向预训练机器人策略的认知不确定性估计</span></p>
+<figure class="brief-figure paper-main">
+<img alt="CoMP Figure 1: BayesDiff variance collapse versus CoMP-EKF and CoMP-UKF posterior recovery across Euler steps" decoding="async" height="525" loading="eager" src="/assets/content/comp/figure-01.webp" width="1760"/>
+<figcaption><span lang="en">2D flow-matching posterior ($T=100$ in a–c; $T=10\text{–}400$ in d): BayesDiff shrinks to 1/46 as ODE steps refine, while CoMP-EKF and CoMP-UKF recover 99%–100% independent of $T$.</span><span lang="zh-CN">二维流匹配后验（a–c 为 $T=100$，d 为 $T=10\text{–}400$）：随欧拉积分加密，BayesDiff 坍缩至真值的 1/46，而 CoMP-EKF 与 CoMP-UKF 始终稳定还原 99%–100%。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
+</figure>
+<p><span lang="en"><a href="https://arxiv.org/abs/2611.26855">Saavedra-Ruiz et al. (NVIDIA, UdeM / Mila, Utah, Sydney) · arXiv:2611.26855v1 · November 2026</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">Project page</a></span><span lang="zh-CN"><a href="https://arxiv.org/abs/2611.26855">Saavedra-Ruiz 等（NVIDIA、蒙特利尔大学 / Mila、犹他大学、悉尼大学）· arXiv:2611.26855v1 · 2026 年 11 月</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">项目页</a></span> · <a href="http://arxiv.org/licenses/nonexclusive-distrib/1.0/">arXiv non-exclusive license</a></p>
 </div>
 </section>

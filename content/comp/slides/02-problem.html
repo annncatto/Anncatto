@@ -1,54 +1,46 @@
-<section aria-labelledby="c-problem-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-collapse" id="c-problem">
+<section aria-labelledby="c-problem-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-setup c-collapse" id="c-problem">
 <header class="slide-header">
-<h2 id="c-problem-title"><span lang="en">A finer solver reports collapsing uncertainty</span><span lang="zh-CN">求解器越精细，不确定性反而坍缩</span></h2>
-<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 核心问题</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-problem"><span lang="en">Collapse</span><span lang="zh-CN">坍缩</span></a><a class="section-path-stage" href="#c-comp"><span lang="en">Method</span><span lang="zh-CN">方法</span></a><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">Calibration</span><span lang="zh-CN">校准</span></a><a class="section-path-stage" href="#c-aughead"><span lang="en">Evaluation</span><span lang="zh-CN">评测</span></a></div></nav>
-<a class="slide-kicker" data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp">§3 · Thm. 1 · Fig. 1 ↗</a>
+<h2 id="c-problem-title"><span lang="en">The Problem: Variance Collapse in ODE Sampling</span><span lang="zh-CN">提出问题：流匹配采样中的方差坍缩</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=4" rel="noopener" target="_blank">02 · §1–3 · Thm. 1 · Fig. 1 ↗</a>
 </header>
 <div class="brief-body c-body">
-<div class="c-lead-bar">
-<p class="c-lead-text"><span lang="en">BayesDiff propagates state moments through the ODE, but <strong>drops dependence between the state $x_i$ and the sampled weights $\theta$</strong> ($C_i \equiv 0$). Across $T$ Euler steps ($\Delta t = 1/T$), its reported variance shrinks at rate <strong>$O(1/T)$</strong>—vanishing as numerical accuracy improves.</span><span lang="zh-CN">BayesDiff 沿 ODE 传播状态均值与方差，却<strong>忽略了状态 $x_i$ 与生成它的权重 $\theta$ 之间的相关性</strong>（$C_i \equiv 0$）。在 $T$ 步欧拉积分下（$\Delta t = 1/T$），其报告的总方差按 <strong>$O(1/T)$</strong> 衰减——积分越准，不确定性反而趋零。</span></p>
-<div class="c-eq-chip">
-<span class="is-coral">BayesDiff: $T\cdot\Delta t^2 = 1/T \to 0$</span>
-<span class="c-chip-sep">vs</span>
-<span class="is-teal">CoMP: $(T\cdot\Delta t)^2 = O(1)$</span>
+<div class="c-split">
+<div class="c-copy">
+<h3><span lang="en">Single-model UQ dilemma for pre-trained flow policies</span><span lang="zh-CN">预训练流匹配策略的单模型不确定性困境</span></h3>
+<ul>
+<li><span lang="en"><strong>Deployment blind spot:</strong> Flow-matching VLAs ($\pi_{0.5}$, GR00T, SmolVLA) integrate $T$ Euler steps ($\Delta t = 1/T$) from fixed noise $x_0$ to output action chunks $x_T \in \mathbb{R}^{D}$, without indicating OOD risk; deep ensembles are too costly to train and store.</span><span lang="zh-CN"><strong>部署盲区：</strong>流匹配策略（$\pi_{0.5}$、GR00T、SmolVLA）从噪声 $x_0$ 经 $T$ 步欧拉积分（$\Delta t=1/T$）生成动作块 $x_T\in\mathbb{R}^D$，无法识别分布外风险；训练多份大模型集成代价过高。</span></li>
+<li><span lang="en"><strong>Structural flaw in BayesDiff:</strong> Last-layer Laplace fits $\theta \sim \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta)$ without retraining, where <strong>one fixed draw $\delta\theta$ acts across all $T$ steps</strong>. BayesDiff marginalizes $\theta$ out at every step ($C_i \equiv 0$), injecting $T$ independent $\Delta t^2$ variances.</span><span lang="zh-CN"><strong>BayesDiff 的结构性漏洞：</strong>末层 Laplace 拟合 $\theta\sim\mathcal{N}(\theta_{\mathrm{MAP}},\Sigma_\theta)$ 后，真实轨迹本由<strong>同一组权重偏离 $\delta\theta$ 贯穿全部 $T$ 步</strong>；BayesDiff 每步对 $\theta$ 独立边缘化（令 $C_i\equiv 0$），仅累加 $T$ 次 $\Delta t^2$ 独立方差。</span></li>
+</ul>
+<div class="formula is-core">$$\operatorname{tr} P_T \;\le\; e^{2L}\frac{\bar\sigma_{\max}^2}{T} \;=\; O\!\left(\frac{1}{T}\right)$$</div>
+<p><span lang="en"><strong>Artificial tradeoff (Theorem 1):</strong> Refining the ODE solver improves trajectory accuracy yet drives reported epistemic uncertainty toward zero—even with full state covariance $P_i$.</span><span lang="zh-CN"><strong>人为矛盾（定理 1）：</strong>加密积分步数 $T$ 能提升轨迹数值精度，却把报告的认知不确定性压向零——即便保留满状态协方差 $P_i$ 仍无法消除。</span></p>
+</div>
+<figure class="brief-figure c-figure" data-enlarge-svg="true">
+<svg aria-label="Figure 1(d): BayesDiff O(1/T) decay versus CoMP O(1) stability across T=10..400" role="img" viewBox="1136 0 624 525" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="c-s2-clip"><rect height="525" width="624" x="1136" y="0"/></clipPath></defs>
+<image clip-path="url(#c-s2-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
+<line data-decay-marker="" stroke="#237ab2" stroke-dasharray="6 4" stroke-width="3.5" x1="1427.5" x2="1427.5" y1="50" y2="430"/>
+</svg>
+<figcaption><span lang="en">Fig. 1(d) · BayesDiff halves every time $T$ doubles; blue marker tracks $T$ below.</span><span lang="zh-CN">图 1(d) · 步数每翻倍 BayesDiff 方差减半；蓝线随下方步数切换联动。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp">Fig. 1 ↗</a></figcaption>
+</figure>
+</div>
+<div class="c-control-box" data-comp-decay="">
+<div class="c-control-head">
+<strong><span lang="en">Measured 2D posterior variance retained vs. Euler steps $T$ (Fig. 1)</span><span lang="zh-CN">受控变量对照：欧拉积分步数 $T$ 对实测后验方差还原率的影响（图 1）</span></strong>
+<div aria-label="Euler steps T" class="c-pills" role="group">
+<button aria-pressed="false" data-decay-t="10" type="button">T = 10</button>
+<button aria-pressed="false" data-decay-t="25" type="button">T = 25</button>
+<button aria-pressed="false" data-decay-t="50" type="button">T = 50</button>
+<button aria-pressed="true" data-decay-t="100" type="button">T = 100</button>
+<button aria-pressed="false" data-decay-t="200" type="button">T = 200</button>
+<button aria-pressed="false" data-decay-t="400" type="button">T = 400</button>
 </div>
 </div>
-<div class="c-solver-card" data-solver-box="">
-<div class="c-solver-top">
-<div class="c-solver-metric is-coral">
-<span class="c-dot-label"><i class="c-dot is-coral"></i><strong>BayesDiff</strong> <small><span lang="en">($C_i \equiv 0$ omitted)</span><span lang="zh-CN">（丢弃 $C_i$）</span></small></span>
-<div class="c-solver-nums"><strong data-bd-var="">0.000395</strong><span data-bd-ratio="">2.16% of reference</span></div>
+<div class="c-meter-list">
+<div class="c-meter-row"><span>BayesDiff ($C_i \equiv 0$)</span><div class="c-meter-track"><div class="c-meter-fill is-alert" data-decay-bd-fill="" style="width:2.2%"></div></div><span class="c-meter-val" data-decay-bd-val="">2.16% (1 / 46)</span></div>
+<div class="c-meter-row"><span><span lang="en">CoMP-UKF (carries $C_i$)</span><span lang="zh-CN">CoMP-UKF（携带 $C_i$）</span></span><div class="c-meter-track"><div class="c-meter-fill is-green" data-decay-comp-fill="" style="width:99.6%"></div></div><span class="c-meter-val" data-decay-comp-val="">99.55%</span></div>
 </div>
-<div class="c-solver-center">
-<div class="c-step-badge"><strong data-steps-val="">100</strong><span><span lang="en">Euler steps $T$</span><span lang="zh-CN">欧拉积分步数 $T$</span></span></div>
-<button aria-pressed="false" class="c-mini-btn is-accent" data-solver-play="" type="button"><span lang="en">▶ Sweep T</span><span lang="zh-CN">▶ 自动扫描 T</span></button>
-</div>
-<div class="c-solver-metric is-teal">
-<span class="c-dot-label"><i class="c-dot is-teal"></i><strong>CoMP-UKF</strong> <small><span lang="en">($C_i$ retained)</span><span lang="zh-CN">（保留 $C_i$）</span></small></span>
-<div class="c-solver-nums"><strong data-ukf-var="">0.018190</strong><span data-ukf-ratio="">99.55% of reference</span></div>
-</div>
-</div>
-<div class="c-canvas-wrap is-light">
-<canvas aria-label="Measured 2D flow mean paths and 2-sigma covariance contours comparing BayesDiff collapse against CoMP-UKF" class="c-collapse-canvas" data-collapse-canvas=""></canvas>
-</div>
-<div class="c-solver-controls">
-<div class="c-solver-slider-wrap">
-<input aria-label="Number of Euler steps" class="c-range" data-steps-slider="" max="5" min="0" step="0.005" type="range" value="3"/>
-<div aria-label="Preset Euler step grids" class="c-pills" role="group">
-<button aria-pressed="false" data-grid-idx="0" type="button">10</button>
-<button aria-pressed="false" data-grid-idx="1" type="button">25</button>
-<button aria-pressed="false" data-grid-idx="2" type="button">50</button>
-<button aria-pressed="true" data-grid-idx="3" type="button">100</button>
-<button aria-pressed="false" data-grid-idx="4" type="button">200</button>
-<button aria-pressed="false" data-grid-idx="5" type="button">400</button>
-</div>
-</div>
-<div class="c-solver-legend">
-<span><i class="c-leg-line is-solid"></i><span lang="en">Estimator $2\sigma$ contour</span><span lang="zh-CN">估计器 $2\sigma$ 椭圆</span></span>
-<span><i class="c-leg-line is-dashed"></i><span lang="en">Ground-truth posterior (<strong data-ref-var="">0.018273</strong>)</span><span lang="zh-CN">真实后验参照 (<strong data-ref-var-zh="">0.018273</strong>)</span></span>
-<span><i class="c-leg-dot"></i><span lang="en">Posterior draws</span><span lang="zh-CN">后验样本云</span></span>
-</div>
-</div>
+<p data-decay-summary=""></p>
 </div>
 </div>
 </section>

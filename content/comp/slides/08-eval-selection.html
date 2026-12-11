@@ -1,0 +1,28 @@
+<section aria-labelledby="c-q4-save-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" id="c-q4-save">
+<header class="slide-header">
+<h2 id="c-q4-save-title"><span lang="en">Evaluation 3: Uncertainty-Guided Demonstration Selection</span><span lang="zh-CN">评估三：不确定性引导的微调数据筛选</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=9" rel="noopener" target="_blank">08 · §4.4 · Fig. 5, 14 · Table 6 ↗</a>
+</header>
+<div class="brief-body c-body">
+<figure class="brief-figure c-figure c-fig-tall">
+<img alt="CoMP Figure 14: Effect of augmented Laplace head on LIBERO-10 data selection across all estimators" decoding="async" height="627" loading="lazy" src="/assets/content/comp/figure-14.webp" width="1760"/>
+<figcaption><span lang="en">Fig. 14 · SmolVLA (0.6B, 5 seeds) on LIBERO-10 ($p(j)\propto\bar U_j^{2.5}$): plain (hatched) vs. augmented (solid); grey = random, purple = 2-policy VFD ensemble.</span><span lang="zh-CN">图 14 · SmolVLA（5 组种子）在 LIBERO-10 上筛选示教（$p(j)\propto\bar U_j^{2.5}$）：斜线为朴素头、实心为增强头，灰线随机、紫线双模型 VFD。</span> <a data-open-figure="c-original-5" href="/assets/content/comp/figure-05.webp">Fig. 5 ↗</a> · <a data-open-figure="c-original-14" href="/assets/content/comp/figure-14.webp">Fig. 14 ↗</a></figcaption>
+</figure>
+<div class="c-split-wide c-row-auto">
+<div class="c-copy">
+<h3><span lang="en">Single policy + 75 MB beats a 2-policy ensemble</span><span lang="zh-CN">单策略 + 75 MB 后验超过双模型 VFD 集成</span></h3>
+<p><span lang="en">At $T=10$, augmented <strong>CoMP-UKF</strong> reaches 90% of Random@250 using only <strong>78 ± 19 demonstrations</strong> with a <strong>+3.5 pp</strong> mean gain—surpassing the 2-member VFD ensemble (+2.5 pp, which requires training a second 1.2 GB policy). Widening the head lifts every single-model estimator above random.</span><span lang="zh-CN">$T=10$ 时，增强头 <strong>CoMP-UKF</strong> 仅用 <strong>78 ± 19 条</strong>示教即达 250 条随机微调的 90%，平均增益 <strong>+3.5 pp</strong>，超过需额外训练并存储一份 1.2 GB 权重的双成员 VFD 集成（+2.5 pp）；观测增强头全面抬升了各单模型方法。</span></p>
+</div>
+<div class="c-copy">
+<p class="c-table-cap" id="c-t6-cap"><span lang="en">Table 6 · Augmented-head gain (pp) &amp; demos vs. $T$</span><span lang="zh-CN">表 6 · 增强头选数增益（pp）与达标示教数随步数 $T$ 变化</span></p>
+<div class="c-table"><table aria-labelledby="c-t6-cap"><thead><tr><th>$T$</th><th>BayesDiff</th><th>CoMP-EKF</th><th>CoMP-UKF</th></tr></thead><tbody>
+<tr><th>10</th><td>+2.7 (95)</td><td>−0.5 (132)</td><td class="is-best">+3.5 (78)</td></tr>
+<tr><th>25</th><td>+0.5 (118)</td><td>+2.5 (102)</td><td class="is-best">+3.3 (74)</td></tr>
+<tr class="is-ours"><th>50</th><td class="is-bad">−2.9 (150)</td><td>+1.7 (108)</td><td class="is-best">+3.7 (84)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="c-finding"><span lang="en"><strong>Theorem 1 confirmed end-to-end:</strong> Even with the augmented head, refining $T$ from 10 to 50 drives BayesDiff’s selection gain from <strong>+2.7 → −2.9 pp</strong> (worse than random), whereas CoMP-UKF stays invariant at <strong>+3.3 to +3.7 pp</strong> (74–84 demos).</span><span lang="zh-CN"><strong>端到端印证定理 1：</strong>即便配备增强头，步数从 10 加密至 50 时 BayesDiff 选数增益仍从 <strong>+2.7 跌至 −2.9 pp</strong>（劣于随机采样），而 CoMP-UKF 稳定保持 <strong>+3.3–+3.7 pp</strong>（74–84 条示教）。</span></div>
+</div>
+</section>

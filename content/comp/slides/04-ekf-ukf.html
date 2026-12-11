@@ -1,72 +1,40 @@
-<section aria-labelledby="c-ekf-ukf-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-q1-calib c-q1-ranking" id="c-ekf-ukf">
+<section aria-labelledby="c-ekf-ukf-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" id="c-ekf-ukf">
 <header class="slide-header">
-<h2 id="c-ekf-ukf-title"><span lang="en">Two CoMP estimators and posterior fidelity</span><span lang="zh-CN">两种 CoMP 估计器与后验还原度</span></h2>
-<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">2 · Method</span><span lang="zh-CN">2 · 方法与校准</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">Collapse</span><span lang="zh-CN">坍缩</span></a><a class="section-path-stage" href="#c-comp"><span lang="en">CoMP</span><span lang="zh-CN">递推</span></a><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF vs UKF</span><span lang="zh-CN">估计器与校准</span></a><a class="section-path-stage" href="#c-aughead"><span lang="en">Aug. Head</span><span lang="zh-CN">增强头</span></a></div></nav>
-<span class="slide-kicker"><a data-open-figure="c-original-2" href="/assets/content/comp/figure-02.webp">Fig. 2 ↗</a> · <a data-open-figure="c-original-7" href="/assets/content/comp/figure-07.webp">Fig. 7 ↗</a></span>
+<h2 id="c-ekf-ukf-title"><span lang="en">Innovation 1: CoMP-EKF, CoMP-UKF, and Endpoint Score</span><span lang="zh-CN">核心创新一：EKF / UKF 传播与末端协方差</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank">04 · §3 · Alg. 1–2 · App. A.4–A.5 ↗</a>
 </header>
 <div class="brief-body c-body">
 <div class="c-two c-fill-grid">
-<div class="c-panel-card" data-comp-mode="">
+<div class="c-card is-blue c-mode-card" data-active="false" data-mode-panel="ekf">
+<h3><span class="c-card-num">1</span><span lang="en">CoMP-EKF · Local Jacobian linearization</span><span lang="zh-CN">CoMP-EKF · 局部雅可比线性化（算法 1）</span></h3>
+<div class="formula is-sub" lang="en">$$A_i = I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i},\qquad P_{i+1} = A_i P_i A_i^\top + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
+<div class="formula is-sub" lang="zh-CN">$$A_i = I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i},\qquad P_{i+1} = A_i P_i A_i^\top + \text{交叉项} + B_i\Sigma_\theta B_i^\top$$</div>
+<ul>
+<li><span lang="en">Evaluates exact state Jacobian $J_i^x$ at $m_i$ via $D$ reverse-mode backward passes per Euler step.</span><span lang="zh-CN">在均值轨迹 $m_i$ 处经每步 $D$ 次反向传播求状态雅可比 $J_i^x$。</span></li>
+<li><span lang="en"><strong>Tradeoff:</strong> Exact on 2D and robomimic, but accumulates local linearization error and backward latency on large VLAs (SmolVLA $D=350$: <strong>10.98 s</strong>).</span><span lang="zh-CN"><strong>局限：</strong>在小模型校准准确，但在深层非线性 VLA 上一阶误差逐步累积，且反传开销随 $D$ 增大（SmolVLA $D=350$ 需 <strong>10.98 s</strong>）。</span></li>
+</ul>
+</div>
+<div class="c-card is-green c-mode-card" data-active="true" data-mode-panel="ukf">
+<h3><span class="c-card-num">2</span><span lang="en">CoMP-UKF · Deterministic sigma points</span><span lang="zh-CN">CoMP-UKF · 无迹变换确定性传播（算法 2）</span></h3>
+<div class="formula is-sub" lang="en">$$y_j = h_i(\chi_j),\quad (P_i+\varepsilon_i I)A_i^\top = \Sigma_i^{xy},\quad P_{i+1} = \Sigma_i^{yy} + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
+<div class="formula is-sub" lang="zh-CN">$$y_j = h_i(\chi_j),\quad (P_i+\varepsilon_i I)A_i^\top = \Sigma_i^{xy},\quad P_{i+1} = \Sigma_i^{yy} + \text{交叉项} + B_i\Sigma_\theta B_i^\top$$</div>
+<ul>
+<li><span lang="en">Passes $2D+1$ deterministic sigma points $\chi_j$ around $(m_i, P_i)$ in <strong>one batched forward pass</strong> through nonlinear $h_i$, keeping curvature $\Sigma_i^{yy}$.</span><span lang="zh-CN">围绕 $(m_i,P_i)$ 构造 $2D+1$ 个确定性 sigma 点，<strong>单批前向</strong>穿过真实非线性欧拉映射 $h_i$，直接保留二阶曲率 $\Sigma_i^{yy}$。</span></li>
+<li><span lang="en"><strong>Key advantage:</strong> Analytic linear-head $B_i$ requires <strong>no weight sigma points</strong> and no backward passes—<strong>3.38 s</strong> on SmolVLA (3.2× faster) and #1 on LIBERO-90.</span><span lang="zh-CN"><strong>优势：</strong>线性末层下 $B_i$ 仍解析可得，<strong>无需对权重采样、无需反传</strong>——SmolVLA 仅需 <strong>3.38 s</strong>（快 3.2 倍），LIBERO-90 全面第一。</span></li>
+</ul>
+</div>
+</div>
+<div class="c-control-box" data-comp-mode="">
 <div class="c-control-head">
-<strong><span lang="en">How state transport $A_i$ is computed</span><span lang="zh-CN">状态传播算子 $A_i$ 的两种实现</span></strong>
-<div aria-label="Estimator variant" class="c-pills" role="group">
-<button aria-pressed="true" data-mode-choice="ukf" type="button">CoMP-UKF ★</button>
+<strong><span lang="en">Compare state-transport mechanism &amp; VLA scaling</span><span lang="zh-CN">对比两种传播机制与大模型扩展性</span></strong>
+<div aria-label="Select CoMP variant" class="c-pills" role="group">
 <button aria-pressed="false" data-mode-choice="ekf" type="button">CoMP-EKF</button>
+<button aria-pressed="true" data-mode-choice="ukf" type="button">CoMP-UKF</button>
 </div>
 </div>
-<svg aria-label="Visual comparison of CoMP-UKF sigma-point propagation versus CoMP-EKF tangent linearization" class="c-mode-svg" viewBox="0 0 560 220">
-<rect fill="#f6faf9" height="204" rx="8" stroke="#d5e4e2" width="544" x="8" y="8"/>
-<path d="M58 168 C 190 162, 300 48, 492 54" fill="none" stroke="#b9cccf" stroke-dasharray="5 4" stroke-width="2"/>
-<text fill="#617980" font-size="12.5" lang="en" x="26" y="32">Nonlinear Euler map  y = x + Δt · u(x, t)</text>
-<text fill="#617980" font-size="12.5" lang="zh-CN" x="26" y="32">非线性欧拉单步映射  y = x + Δt · u(x, t)</text>
-<!-- EKF layer -->
-<g class="c-svg-ekf" data-svg-mode="ekf">
-<line stroke="#237ab2" stroke-dasharray="6 3" stroke-width="2.4" x1="86" x2="460" y1="158" y2="34"/>
-<circle cx="150" cy="137" fill="#237ab2" r="6"/>
-<ellipse cx="412" cy="50" fill="#237ab21c" rx="54" ry="17" stroke="#237ab2" stroke-width="2.2" transform="rotate(-18 412 50)"/>
-<text fill="#1e5c87" font-size="13.5" font-weight="700" lang="en" x="164" y="152">mᵢ → Jacobian Jᵢˣ (D backward passes)</text>
-<text fill="#1e5c87" font-size="13.5" font-weight="700" lang="zh-CN" x="164" y="152">mᵢ → 状态雅可比 Jᵢˣ（需 D 次反向传播）</text>
-<text fill="#237ab2" font-size="12.5" font-weight="600" lang="en" x="285" y="96">Local tangent hyperplane</text>
-<text fill="#237ab2" font-size="12.5" font-weight="600" lang="zh-CN" x="285" y="96">局部一阶切平面近似</text>
-</g>
-<!-- UKF layer -->
-<g class="c-svg-ukf" data-svg-mode="ukf">
-<ellipse cx="136" cy="142" fill="#397d6418" rx="38" ry="20" stroke="#397d64" stroke-dasharray="3 3" stroke-width="1.6"/>
-<circle cx="136" cy="142" fill="#1d5b44" r="5"/>
-<circle cx="102" cy="148" fill="#2d9575" r="4"/><circle cx="170" cy="134" fill="#2d9575" r="4"/>
-<circle cx="132" cy="123" fill="#2d9575" r="4"/><circle cx="140" cy="160" fill="#2d9575" r="4"/>
-<path d="M102 148 C 210 144, 300 78, 376 68" fill="none" stroke="#2d957588" stroke-width="1.6"/>
-<path d="M170 134 C 260 116, 350 48, 454 48" fill="none" stroke="#2d957588" stroke-width="1.6"/>
-<path d="M132 123 C 235 104, 325 38, 412 38" fill="none" stroke="#2d957588" stroke-width="1.6"/>
-<path d="M140 160 C 245 150, 335 82, 422 76" fill="none" stroke="#2d957588" stroke-width="1.6"/>
-<ellipse cx="416" cy="57" fill="#397d6424" rx="58" ry="25" stroke="#1f6d52" stroke-width="2.5" transform="rotate(-12 416 57)"/>
-<circle cx="376" cy="68" fill="#1f6d52" r="4"/><circle cx="454" cy="48" fill="#1f6d52" r="4"/>
-<circle cx="412" cy="38" fill="#1f6d52" r="4"/><circle cx="422" cy="76" fill="#1f6d52" r="4"/>
-<text fill="#1a5841" font-size="13.5" font-weight="700" lang="en" x="88" y="190">2D+1 sigma points → 1 batched forward pass (analytic Bᵢ)</text>
-<text fill="#1a5841" font-size="13.5" font-weight="700" lang="zh-CN" x="88" y="190">2D+1 个 sigma 点 → 单批前向传播（Bᵢ 解析闭式）</text>
-</g>
-</svg>
-<div class="c-mode-summary" data-mode-readout=""></div>
+<p data-mode-readout=""></p>
 </div>
-
-<div class="c-panel-card">
-<strong><span lang="en">Posterior calibration on robomimic (vs 6,000-draw reference)</span><span lang="zh-CN">robomimic 后验还原与跨步长排序稳定性（对照 6,000 次抽样真值）</span></strong>
-<div class="c-calib-bars">
-<div class="c-bar-group">
-<div class="c-bar-label"><span><span lang="en">Recovered total variance ($\operatorname{tr} P_T / \operatorname{tr} P^\star$, ideal = 100%)</span><span lang="zh-CN">总方差还原比例（理想值 = 100%）</span></span></div>
-<div class="c-meter-row"><span>CoMP-UKF</span><div class="c-meter-track"><div class="c-meter-fill is-green" style="width:100%"></div></div><span class="c-meter-val is-best">100.0%</span></div>
-<div class="c-meter-row"><span>CoMP-EKF</span><div class="c-meter-track"><div class="c-meter-fill is-blue" style="width:99.8%"></div></div><span class="c-meter-val">99.8%</span></div>
-<div class="c-meter-row"><span>BayesDiff</span><div class="c-meter-track"><div class="c-meter-fill is-alert" style="width:14.5%"></div></div><span class="c-meter-val is-bad">6%–23%</span></div>
-</div>
-<div class="c-bar-group">
-<div class="c-bar-label"><span><span lang="en">Does rescaling fix BayesDiff? Ranking accuracy at $T = 400$</span><span lang="zh-CN">归一化阈值能否绕过坍缩？$T=400$ 时高不确定样本排序准确率</span></span></div>
-<div class="c-meter-row"><span>CoMP-UKF</span><div class="c-meter-track"><div class="c-meter-fill is-green" style="width:93%"></div></div><span class="c-meter-val is-best">93% <small><span lang="en">(flat 50→400)</span><span lang="zh-CN">(全程稳定)</span></small></span></div>
-<div class="c-meter-row"><span>BayesDiff + full $\Sigma$</span><div class="c-meter-track"><div class="c-meter-fill is-alert" style="width:47%"></div></div><span class="c-meter-val">47%</span></div>
-<div class="c-meter-row"><span>BayesDiff</span><div class="c-meter-track"><div class="c-meter-fill is-alert" style="width:23%"></div></div><span class="c-meter-val is-bad">23% <small><span lang="en">(scrambled)</span><span lang="zh-CN">(顺序乱排)</span></small></span></div>
-</div>
-</div>
-<div class="c-finding"><span lang="en"><strong>Not a uniform scale factor:</strong> Refining $T$ scrambles which states BayesDiff ranks as most uncertain (40% → 23%), whereas CoMP preserves both magnitude ($\pm 0.2\%$) and sample ordering.</span><span lang="zh-CN"><strong>并非等比例缩放：</strong>加密步数 $T$ 会直接打乱 BayesDiff 对高风险状态的相对排序（准确率跌至 23%），而 CoMP 同时保住方差尺度（偏差 $\le 0.2\%$）与样本排序。</span></div>
-</div>
-</div>
+<div class="c-finding is-blue"><span lang="en"><strong>Cross-step endpoint uncertainty score ($U_{\mathrm{endpoint}}$):</strong> Instead of summing only per-step diagonal variances ($U_{\mathrm{chunk}} = \operatorname{tr} P_T$), manipulation tasks use $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$, incorporating off-diagonal temporal covariances across the entire $H$-step action chunk.</span><span lang="zh-CN"><strong>跨时间步末端协方差指标（$U_{\mathrm{endpoint}}$）：</strong>操作任务不只看对角单步方差和（$U_{\mathrm{chunk}}=\operatorname{tr}P_T$），而是采用 $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$，将动作块内跨时间步的非对角协方差一并纳入累积位移不确定性。</span></div>
 </div>
 </section>

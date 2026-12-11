@@ -1,0 +1,29 @@
+<section aria-labelledby="c-q3-fiper-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-q2-lang" id="c-q3-fiper">
+<header class="slide-header">
+<h2 id="c-q3-fiper-title"><span lang="en">Evaluation 2: Input Ambiguity and Runtime Failure Alarms</span><span lang="zh-CN">评估二：语义模糊响应与运行期故障预警</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=7" rel="noopener" target="_blank">07 · §4.2–4.3 · Fig. 3, 4 · Table 5 ↗</a>
+</header>
+<div class="brief-body c-body">
+<div class="c-split-right c-fill-grid">
+<figure class="brief-figure c-figure">
+<img alt="CoMP Figure 3: Language instruction shift on RoboLab comparing plain and augmented heads" decoding="async" height="785" loading="lazy" src="/assets/content/comp/figure-03.webp" width="1232"/>
+<figcaption><span lang="en">Fig. 3 · RoboLab 10 tasks ($\pi_{0.5}$): plain vs. augmented head across instruction specificity.</span><span lang="zh-CN">图 3 · RoboLab 10 项任务（$\pi_{0.5}$）：朴素头与增强头随指令模糊度变化。</span> <a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp">Fig. 3 ↗</a> · <a data-open-figure="c-original-10" href="/assets/content/comp/figure-10.webp">Fig. 10 ↗</a></figcaption>
+</figure>
+<figure class="brief-figure c-figure">
+<img alt="CoMP Figure 4: Runtime failure detection TWA, Accuracy, and Detection Time on robomimic and LIBERO-90" decoding="async" height="571" loading="lazy" src="/assets/content/comp/figure-04.webp" width="1760"/>
+<figcaption><span lang="en">Fig. 4 · FIPER conformal runtime alarms on robomimic and LIBERO-90 (5 seeds).</span><span lang="zh-CN">图 4 · robomimic 与 LIBERO-90 运行期保形故障预警（5 组种子）。</span> <a data-open-figure="c-original-4" href="/assets/content/comp/figure-04.webp">Fig. 4 ↗</a></figcaption>
+</figure>
+</div>
+<div class="c-split-right c-row-auto">
+<div class="c-card is-blue">
+<h3><span lang="en">Zero-shot language ambiguity (RoboLab)</span><span lang="zh-CN">零样本语言指令模糊感知（RoboLab）</span></h3>
+<p><span lang="en">Holding image and state fixed while shifting wording from <em>Specific → Default → Vague</em> drops task success sharply: plain-head scores stay flat, whereas the <strong>augmented head $+c(o)$</strong> rises monotonically—and unlike BayesDiff, CoMP preserves slope at $T=50$.</span><span lang="zh-CN">固定首帧图像与本体状态、仅将指令由<em>具体→默认→模糊</em>改写时，朴素头几乎走平；<strong>增强头 $+c(o)$</strong> 随成功率下降单调升高，且在 $T=50$ 下仅 CoMP 不退化。</span></p>
+</div>
+<div class="c-card is-green">
+<h3><span lang="en">Early runtime failure prediction (LIBERO-90 · FIPER)</span><span lang="zh-CN">闭环运行期提前预警（LIBERO-90 全面第一）</span></h3>
+<p><span lang="en">On 9 held-out LIBERO-90 tasks (<code>pi05_libero</code>), <strong>CoMP-UKF</strong> ranks <strong>#1</strong> across all metrics—TWA <strong>0.643</strong>, Acc <strong>0.794</strong>, Detection Time <strong>0.474</strong>—outperforming BayesDiff (0.533), VFD (0.635), CoMP-EKF (0.575), and an equal-compute 141-pass posterior ensemble (<strong>0.611</strong>, Table 5).</span><span lang="zh-CN">在 9 项留出 LIBERO-90 任务上，<strong>CoMP-UKF</strong> 包揽三项第一——TWA <strong>0.643</strong>、准确率 <strong>0.794</strong>、首次报警时间 <strong>0.474</strong>，优于 BayesDiff（0.533）、VFD（0.635）、EKF（0.575）及同算力 141 次前向的后验集成（<strong>0.611</strong>，表 5）。</span></p>
+</div>
+</div>
+</div>
+</section>

@@ -1,0 +1,64 @@
+<section aria-labelledby="c-comp-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-approach" id="c-comp">
+<header class="slide-header">
+<h2 id="c-comp-title"><span lang="en">Approach: Propagate State-Weight Cross-Covariance</span><span lang="zh-CN">解决思路：相干传播状态—权重互协方差</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank">03 · §3 · Eq. 10–14 · Thm. 2 ↗</a>
+</header>
+<div class="brief-body c-body">
+<div class="c-math-pair c-divided">
+<div class="c-copy">
+<h3><span lang="en">Jointly track $(m_i, P_i)$ and cross-covariance $C_i$</span><span lang="zh-CN">对状态与恒定权重联合线性化，显式维护 $C_i$</span></h3>
+<p><span lang="en">Because the weight offset $\delta\theta = \theta - \theta_{\mathrm{MAP}}$ stays constant across the entire ODE trajectory ($\delta\theta_{i+1} = \delta\theta_i$), linearizing an Euler step $\delta x_{i+1} = A_i\delta x_i + B_i\delta\theta$ yields a closed-form recursion carrying $C_i = \operatorname{Cov}(\delta x_i, \delta\theta)$ from $(x_0, 0, 0)$.</span><span lang="zh-CN">由于同一次权重偏离 $\delta\theta = \theta - \theta_{\mathrm{MAP}}$ 在整条积分链上保持恒定（$\delta\theta_{i+1}=\delta\theta_i$），对单步欧拉更新做联合线性化 $\delta x_{i+1} = A_i\delta x_i + B_i\delta\theta$，即可从 $(x_0, 0, 0)$ 闭式递推互协方差 $C_i = \operatorname{Cov}(\delta x_i, \delta\theta)$。</span></p>
+</div>
+<div class="c-copy">
+<h3><span lang="en">Closed-form CoMP moment recursion (Eq. 11–13)</span><span lang="zh-CN">CoMP 闭式矩递推（Eq. 11–13）</span></h3>
+<div class="formula is-core">$$C_{i+1} = A_i C_i + B_i \Sigma_\theta$$</div>
+<div class="formula is-sub" lang="en">$$P_{i+1} = A_i P_i A_i^\top + \underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{state–weight cross terms}} + B_i \Sigma_\theta B_i^\top$$</div>
+<div class="formula is-sub" lang="zh-CN">$$P_{i+1} = A_i P_i A_i^\top + \underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{状态—权重交叉项}} + B_i \Sigma_\theta B_i^\top$$</div>
+</div>
+</div>
+<figure class="brief-figure c-figure" data-enlarge-svg="true">
+<svg aria-label="Comparison of unrolled terminal covariance: BayesDiff squares variances per step (1/T) vs CoMP sums amplitudes before squaring (O(1))" role="img" viewBox="0 0 1320 256" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="c-s3-arr-r" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0,1 L7,4 L0,7 Z" fill="#b55d4c"/></marker>
+  <marker id="c-s3-arr-g" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0,1 L7,4 L0,7 Z" fill="#397d64"/></marker>
+</defs>
+<rect fill="#fcf4f1" height="114" rx="8" stroke="#d59a8c" stroke-width="1.5" width="1296" x="12" y="8"/>
+<text fill="#9a4332" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="en" x="28" y="34">BayesDiff (Cᵢ ≡ 0 · incoherent sum of variances)</text>
+<text fill="#9a4332" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="zh-CN" x="28" y="34">BayesDiff（Cᵢ ≡ 0 · 非相干方差累加）</text>
+<rect fill="#ffffff" height="60" rx="5" stroke="#d9a89d" stroke-width="1.3" width="256" x="28" y="48"/>
+<text fill="#5c362e" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="en" text-anchor="middle" x="156" y="73">Step i injects variance</text>
+<text fill="#5c362e" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="zh-CN" text-anchor="middle" x="156" y="73">第 i 步注入独立方差</text>
+<text fill="#8c3627" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="600" text-anchor="middle" x="156" y="96">Bᵢ Σ<tspan dy="3" font-size="10.5">θ</tspan><tspan dy="-3"> Bᵢᵀ ~ Δt²</tspan></text>
+<path d="M284,78 L322,78" fill="none" marker-end="url(#c-s3-arr-r)" stroke="#b55d4c" stroke-width="2"/>
+<rect fill="#ffffff" height="60" rx="5" stroke="#d9a89d" stroke-width="1.3" width="486" x="328" y="48"/>
+<text fill="#5c362e" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="en" text-anchor="middle" x="571" y="73">Squares each step first, then sums T terms:</text>
+<text fill="#5c362e" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="zh-CN" text-anchor="middle" x="571" y="73">先对每步单独平方，再把 T 项方差相加：</text>
+<text fill="#8c3627" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="600" text-anchor="middle" x="571" y="96">P<tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> = Δt² Σᵢ Φᵢ Jᵢ</tspan><tspan dy="-5" font-size="10.5">θ</tspan><tspan dy="5"> Σ</tspan><tspan dy="3" font-size="10.5">θ</tspan><tspan dy="-3"> (Jᵢ</tspan><tspan dy="-5" font-size="10.5">θ</tspan><tspan dy="5">)ᵀ Φᵢᵀ</tspan></text>
+<path d="M814,78 L852,78" fill="none" marker-end="url(#c-s3-arr-r)" stroke="#b55d4c" stroke-width="2"/>
+<rect fill="#f9e6e1" height="60" rx="5" stroke="#b55d4c" stroke-width="1.6" width="434" x="858" y="48"/>
+<text fill="#8c3627" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" x="1075" y="73">tr P<tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> ≤ T · Δt² · e²ᴸ σ̄</tspan><tspan dy="-5" font-size="10.5">2</tspan><tspan dy="8" font-size="10">max</tspan></text>
+<text fill="#8c3627" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" x="1075" y="97">= e²ᴸ σ̄<tspan dy="-5" font-size="10.5">2</tspan><tspan dy="8" font-size="10">max</tspan><tspan dy="-3"> / T  →  0</tspan></text>
+
+<rect fill="#eef7f3" height="116" rx="8" stroke="#85b5a0" stroke-width="1.5" width="1296" x="12" y="132"/>
+<text fill="#1f5a44" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="en" x="28" y="158">CoMP (carries Cᵢ = Cov(δxᵢ, δθ) · coherent sum of amplitudes)</text>
+<text fill="#1f5a44" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="zh-CN" x="28" y="158">CoMP（携带 Cᵢ = Cov(δxᵢ, δθ) · 相干振幅叠加）</text>
+<rect fill="#ffffff" height="60" rx="5" stroke="#8dbba8" stroke-width="1.3" width="256" x="28" y="172"/>
+<text fill="#24513f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="en" text-anchor="middle" x="156" y="197">Same δθ adds amplitude</text>
+<text fill="#24513f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="zh-CN" text-anchor="middle" x="156" y="197">同一 δθ 每步贡献振幅</text>
+<text fill="#1a4e3b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="600" text-anchor="middle" x="156" y="220">Δt · Φᵢ Jᵢ<tspan dy="-5" font-size="10.5">θ</tspan><tspan dy="5"> ~ Δt</tspan></text>
+<path d="M284,202 L322,202" fill="none" marker-end="url(#c-s3-arr-g)" stroke="#397d64" stroke-width="2"/>
+<rect fill="#ffffff" height="60" rx="5" stroke="#8dbba8" stroke-width="1.3" width="486" x="328" y="172"/>
+<text fill="#24513f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="en" text-anchor="middle" x="571" y="197">Sums amplitudes coherently first, then squares:</text>
+<text fill="#24513f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="zh-CN" text-anchor="middle" x="571" y="197">先把全部 T 步振幅相干求和，最后再平方：</text>
+<text fill="#1a4e3b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="600" text-anchor="middle" x="571" y="220">M<tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> = Δt Σᵢ Φᵢ Jᵢ</tspan><tspan dy="-5" font-size="10.5">θ</tspan><tspan dy="5">,    P</tspan><tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> = M</tspan><tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> Σ</tspan><tspan dy="3" font-size="10.5">θ</tspan><tspan dy="-3"> M</tspan><tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3">ᵀ</tspan></text>
+<path d="M814,202 L852,202" fill="none" marker-end="url(#c-s3-arr-g)" stroke="#397d64" stroke-width="2"/>
+<rect fill="#dff0e7" height="60" rx="5" stroke="#397d64" stroke-width="1.6" width="434" x="858" y="172"/>
+<text fill="#1a4e3b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" x="1075" y="197">tr P<tspan dy="3" font-size="10.5">T</tspan><tspan dy="-3"> ≤ (T · Δt · eᴸ σ̄</tspan><tspan dy="3" font-size="10">max</tspan><tspan dy="-3">)²</tspan></text>
+<text fill="#1a4e3b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14.5" font-weight="700" text-anchor="middle" x="1075" y="221">= e²ᴸ σ̄<tspan dy="-5" font-size="10.5">2</tspan><tspan dy="8" font-size="10">max</tspan><tspan dy="-3"> = O(1)</tspan></text>
+</svg>
+<figcaption><span lang="en">Theorem 1 vs. Theorem 2: both bounds share the exact constant $e^{2L}\bar\sigma_{\max}^2$ and differ solely by $1/T$ (§3).</span><span lang="zh-CN">定理 1 与定理 2 展开对比：两项上界常数 $e^{2L}\bar\sigma_{\max}^2$ 完全一致，仅差一个 $1/T$ 因子（§3）。</span></figcaption>
+</figure>
+<div class="c-finding"><span lang="en"><strong>From idea to VLA deployment:</strong> Making coherent propagation practical on large robot policies requires two concrete innovations—(1) nonlinear state propagation without costly Jacobians, and (2) uncollapsed last-layer observation features without retraining.</span><span lang="zh-CN"><strong>从思路走向大模型落地还需解决两项具体挑战：</strong>① 如何在深层非线性策略上高效计算状态传播算子 $A_i$；② 如何在不重训策略的前提下避免末层特征坍缩漏掉输入歧义。</span></div>
+</div>
+</section>

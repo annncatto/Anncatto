@@ -1,67 +1,66 @@
-<section aria-labelledby="c-aughead-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" data-slide-aliases="c-q2-lang" id="c-aughead">
+<section aria-labelledby="c-aughead-title" class="slide brief-slide paper-slide paper-compact-header c-slide" data-slide="" id="c-aughead">
 <header class="slide-header">
-<h2 id="c-aughead-title"><span lang="en">Zero-retrain augmented head and input ambiguity</span><span lang="zh-CN">零重训观测增强头与指令模糊响应</span></h2>
-<nav aria-label="Section path" class="paper-section-path"><strong><span lang="en">3 · Evaluation</span><span lang="zh-CN">3 · 实验与应用</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Method</span><span lang="zh-CN">方法</span></a><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">1 · Ambiguity</span><span lang="zh-CN">1 · 语义模糊</span></a><a class="section-path-stage" href="#c-q3-fiper"><span lang="en">2 · Failures</span><span lang="zh-CN">2 · 故障预警</span></a><a class="section-path-stage" href="#c-q4-save"><span lang="en">3 · Curation</span><span lang="zh-CN">3 · 微调选数</span></a></div></nav>
-<a class="slide-kicker" data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp">§3–4.2 · Fig. 3 ↗</a>
+<h2 id="c-aughead-title"><span lang="en">Innovation 2: Zero-Retraining Augmented Laplace Head</span><span lang="zh-CN">核心创新二：零重训观测增强末层后验</span></h2>
+<nav aria-label="Presentation outline" class="paper-section-path"><strong>CoMP</strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-problem"><span lang="en">1 · Problem</span><span lang="zh-CN">1 · 提出问题</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-comp"><span lang="en">2 · Approach</span><span lang="zh-CN">2 · 解决思路</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">3 · Innovations</span><span lang="zh-CN">3 · 核心创新</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-q1-calib"><span lang="en">4 · Evaluation</span><span lang="zh-CN">4 · 评估与结论</span></a></div></nav>
+<a class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank">05 · §2–3 · App. A.3 · Eq. 5, 23–25 ↗</a>
 </header>
 <div class="brief-body c-body">
-<div class="c-split-right c-fill-grid">
-<div class="c-panel-card c-aug-card">
-<span class="c-stage-badge is-light"><span lang="en">LAPLACE EXTENSION · ZERO RETRAINING</span><span lang="zh-CN">末层后验扩展 · 免重训免 OOD 数据</span></span>
-<h3><span lang="en">Append existing VLM embeddings $c(o)$</span><span lang="zh-CN">拼接策略已计算的观测嵌入 $c(o)$</span></h3>
-<p><span lang="en">Plain last-layer features $\phi(x,t)$ discard visual/language nuances (<strong>feature collapse</strong>). Appending pooled VLM embeddings $c(o)$ with zero output weights widens curvature sensitivity while leaving policy actions untouched.</span><span lang="zh-CN">朴素末层特征 $\phi(x,t)$ 会压缩掉视觉与语言细节（<strong>特征坍缩</strong>）。拼接策略现成的 VLM 池化嵌入 $c(o)$ 并对新增输出权重补零，既保留原动作输出，又恢复对输入失配的曲率敏感度。</span></p>
-<svg aria-label="Augmented head diagram appending c(o) to phi(x,t) with zero-padded MAP weights" class="c-aug-svg" viewBox="0 0 460 156">
-<rect fill="#f3f7f8" height="54" rx="6" stroke="#9bb7bf" width="166" x="8" y="14"/>
-<text fill="#28505d" font-size="13.5" font-weight="700" text-anchor="middle" x="91" y="37">φ(x, t)</text>
-<text fill="#5c747c" font-size="11.5" lang="en" text-anchor="middle" x="91" y="56">Velocity features</text>
-<text fill="#5c747c" font-size="11.5" lang="zh-CN" text-anchor="middle" x="91" y="56">动作专家速度特征</text>
-<rect fill="#e8f3fa" height="54" rx="6" stroke="#5b98c2" stroke-width="1.5" width="166" x="8" y="86"/>
-<text fill="#1d5175" font-size="13.5" font-weight="700" text-anchor="middle" x="91" y="109">c(o)  (VLM)</text>
-<text fill="#3f6985" font-size="11.5" lang="en" text-anchor="middle" x="91" y="128">Image + language + state</text>
-<text fill="#3f6985" font-size="11.5" lang="zh-CN" text-anchor="middle" x="91" y="128">视觉 + 语言 + 本体嵌入</text>
-<path d="M174 41 L212 68 M174 113 L212 88" fill="none" stroke="#547d88" stroke-width="2"/>
-<rect fill="#eaf6f0" height="106" rx="8" stroke="#3d8e71" stroke-width="1.8" width="234" x="216" y="24"/>
-<text fill="#19543e" font-size="14" font-weight="700" text-anchor="middle" x="333" y="52">ψ = [ φ(x, t) ,  c(o) ]</text>
-<text fill="#19543e" font-size="14" font-weight="700" text-anchor="middle" x="333" y="79">θ̄<tspan baseline-shift="sub" font-size="10">MAP</tspan> = [ θ<tspan baseline-shift="sub" font-size="10">MAP</tspan> ,  0 ]</text>
-<text fill="#2c6b53" font-size="12" font-weight="600" lang="en" text-anchor="middle" x="333" y="108">Bit-identical actions · Wider Σ<tspan baseline-shift="sub" font-size="9.5">θ</tspan></text>
-<text fill="#2c6b53" font-size="12" font-weight="600" lang="zh-CN" text-anchor="middle" x="333" y="108">动作逐位不变 · 拓宽后验 Σ<tspan baseline-shift="sub" font-size="9.5">θ</tspan></text>
-</svg>
-<div class="c-badge-row">
-<span class="c-stat-tag"><strong>SmolVLA</strong> +75 MB <small>(vs 1.2 GB)</small></span>
-<span class="c-stat-tag"><strong>$\pi_{0.5}$</strong> +206 MB <small>(&lt;3% of 7.2 GB)</small></span>
-</div>
-</div>
+<figure class="brief-figure c-figure" data-enlarge-svg="true">
+<svg aria-label="Augmented last-layer Laplace head concatenating velocity features phi with observation embeddings c(o) and zero output weights" role="img" viewBox="0 0 1320 226" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="c-s5-arr" markerHeight="8" markerWidth="8" orient="auto" refX="7" refY="4"><path d="M0,1 L7,4 L0,7 Z" fill="#4f7c8a"/></marker>
+</defs>
+<rect fill="#f3f7f8" height="80" rx="7" stroke="#9ab8c0" stroke-width="1.5" width="320" x="16" y="16"/>
+<text fill="#2a5565" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="en" text-anchor="middle" x="176" y="46">Action-expert last features φ(x, t)</text>
+<text fill="#2a5565" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="zh-CN" text-anchor="middle" x="176" y="46">动作专家末层特征 φ(x, t)</text>
+<text fill="#5c737b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="en" text-anchor="middle" x="176" y="74">Over-compressed → feature collapse</text>
+<text fill="#5c737b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="zh-CN" text-anchor="middle" x="176" y="74">仅受速度监督，易发生特征坍缩</text>
 
-<div class="c-panel-card c-lang-demo" data-lang-demo="">
-<div class="c-lang-toolbar">
-<div class="c-select-group">
-<label class="c-tiny-label" for="c-lang-task"><span lang="en">ROBOLAB ZERO-SHOT ($\pi_{0.5}$)</span><span lang="zh-CN">ROBOLAB 零样本测试 ($\pi_{0.5}$)</span></label>
-<select aria-label="Select RoboLab task" class="c-select" data-lang-task="" id="c-lang-task"></select>
+<rect fill="#edf5fb" height="84" rx="7" stroke="#6aa0c4" stroke-width="1.6" width="320" x="16" y="120"/>
+<text fill="#225274" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="en" text-anchor="middle" x="176" y="150">Pre-computed VLM embedding c(o)</text>
+<text fill="#225274" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="zh-CN" text-anchor="middle" x="176" y="150">策略已算好的观测嵌入 c(o)</text>
+<text fill="#3d657f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="en" text-anchor="middle" x="176" y="178">Pooled camera + language + state tokens</text>
+<text fill="#3d657f" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="zh-CN" text-anchor="middle" x="176" y="178">池化相机视觉 + 语言指令 + 本体特征</text>
+
+<path d="M336,56 L404,94" fill="none" marker-end="url(#c-s5-arr)" stroke="#4f7c8a" stroke-width="2"/>
+<path d="M336,162 L404,126" fill="none" marker-end="url(#c-s5-arr)" stroke="#4f7c8a" stroke-width="2"/>
+
+<rect fill="#eef7f3" height="148" rx="8" stroke="#5c9e84" stroke-width="1.8" width="376" x="412" y="36"/>
+<text fill="#1e5943" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="en" text-anchor="middle" x="600" y="66">Augmented Linear Head (No Retraining)</text>
+<text fill="#1e5943" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="16" font-weight="700" lang="zh-CN" text-anchor="middle" x="600" y="66">观测增强线性输出头（零重训）</text>
+<text fill="#254c3d" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="600" y="100">ψ(x, t) = [ φ(x, t) ,  c(o) ]</text>
+<text fill="#254c3d" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15" font-weight="600" text-anchor="middle" x="600" y="130">θ̄<tspan dy="3" font-size="10.5">MAP</tspan><tspan dy="-3"> = [ θ</tspan><tspan dy="3" font-size="10.5">MAP</tspan><tspan dy="-3"> ,  0 ]</tspan></text>
+<text fill="#3a6b58" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="en" text-anchor="middle" x="600" y="162">u = θ̄<tspan dy="3" font-size="9.5">MAP</tspan><tspan dy="-3"> · ψ = θ</tspan><tspan dy="3" font-size="9.5">MAP</tspan><tspan dy="-3"> · φ  (exact same action)</tspan></text>
+<text fill="#3a6b58" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="zh-CN" text-anchor="middle" x="600" y="162">u = θ̄<tspan dy="3" font-size="9.5">MAP</tspan><tspan dy="-3"> · ψ = θ</tspan><tspan dy="3" font-size="9.5">MAP</tspan><tspan dy="-3"> · φ（动作输出严格不变）</tspan></text>
+
+<path d="M788,80 L846,62" fill="none" marker-end="url(#c-s5-arr)" stroke="#4f7c8a" stroke-width="2"/>
+<path d="M788,142 L846,160" fill="none" marker-end="url(#c-s5-arr)" stroke="#4f7c8a" stroke-width="2"/>
+
+<rect fill="#f5f8fa" height="82" rx="7" stroke="#8ab0be" stroke-width="1.5" width="450" x="854" y="16"/>
+<text fill="#285573" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="en" text-anchor="middle" x="1079" y="46">1 · Bit-Identical MAP Actions</text>
+<text fill="#285573" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="zh-CN" text-anchor="middle" x="1079" y="46">1 · 保持原策略动作逐比特一致</text>
+<text fill="#4b646d" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="en" text-anchor="middle" x="1079" y="74">Zero-padded weights leave policy control untouched</text>
+<text fill="#4b646d" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="13.5" lang="zh-CN" text-anchor="middle" x="1079" y="74">新增维度权重全置零，不改变任何控制输出</text>
+
+<rect fill="#e9f4ee" height="84" rx="7" stroke="#4b9c80" stroke-width="1.6" width="450" x="854" y="120"/>
+<text fill="#1e5943" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="en" text-anchor="middle" x="1079" y="150">2 · Guaranteed Wider Curvature Posterior Σ<tspan dy="3" font-size="11">θ</tspan></text>
+<text fill="#1e5943" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="15.5" font-weight="650" lang="zh-CN" text-anchor="middle" x="1079" y="150">2 · 严格拓宽曲率后验敏感度 Σ<tspan dy="3" font-size="11">θ</tspan></text>
+<text fill="#2e5e4b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="en" text-anchor="middle" x="1079" y="178">ψᵀ Σ<tspan dy="3" font-size="10">d</tspan><tspan dy="-3"> ψ  ≥  φᵀ (Λ</tspan><tspan dy="3" font-size="10">d</tspan><tspan dy="-8" font-size="10">φφ</tspan><tspan dy="5">)⁻¹ φ   (App. A.3, Eq. 25)</tspan></text>
+<text fill="#2e5e4b" font-family="IBM Plex Sans,Noto Sans SC,sans-serif" font-size="14" lang="zh-CN" text-anchor="middle" x="1079" y="178">ψᵀ Σ<tspan dy="3" font-size="10">d</tspan><tspan dy="-3"> ψ  ≥  φᵀ (Λ</tspan><tspan dy="3" font-size="10">d</tspan><tspan dy="-8" font-size="10">φφ</tspan><tspan dy="5">)⁻¹ φ（方差下界不减）</tspan></text>
+</svg>
+<figcaption><span lang="en">Zero-retraining head widening: reuses VLM embeddings $c(o)$ without an external OOD dataset, preserving MAP outputs while restoring input sensitivity.</span><span lang="zh-CN">零重训末层拓宽：直接复用策略现成 VLM 嵌入 $c(o)$，无需额外 OOD 数据集即恢复对输入偏移的敏感度。</span></figcaption>
+</figure>
+<div class="c-split-wide c-row-auto">
+<div class="c-copy">
+<h3><span lang="en">Resolving last-layer feature collapse without OOD training</span><span lang="zh-CN">无需 OOD 数据训练即可消除末层特征坍缩</span></h3>
+<p><span lang="en">Velocity-regressed features $\phi(x,t)$ discard visual and language cues not needed in-distribution, making ambiguous inputs look falsely familiar. Unlike LULA (which trains auxiliary units on an external OOD dataset), appending $c(o)$ requires only <strong>one KFAC curvature pass</strong> over existing features and improves CoMP and every Laplace baseline alike.</span><span lang="zh-CN">仅拟合速度的末层特征 $\phi(x,t)$ 会丢弃训练分布内用不到的视觉与语义差异。相比依赖额外 OOD 数据集训练新单元的 LULA，直接拼接 $c(o)$ 只需在现有特征上<strong>重算一次 KFAC 曲率</strong>，即可同时提升 CoMP 与所有末层 Laplace 基线。</span></p>
 </div>
-<div aria-label="Instruction specificity" class="c-pills" role="group">
-<button aria-pressed="true" data-lang-wording="0" type="button"><span lang="en">Specific</span><span lang="zh-CN">具体</span></button>
-<button aria-pressed="false" data-lang-wording="1" type="button"><span lang="en">Default</span><span lang="zh-CN">默认</span></button>
-<button aria-pressed="false" data-lang-wording="2" type="button"><span lang="en">Vague</span><span lang="zh-CN">模糊</span></button>
-</div>
-</div>
-<blockquote class="c-inst-quote" data-lang-quote="">“Grasp the yellow banana and place it inside the red bowl on the table”</blockquote>
-<div class="c-lang-charts">
-<div class="c-resp-card">
-<div class="c-resp-head"><span><span lang="en">Plain Laplace head (feature collapse)</span><span lang="zh-CN">朴素末层头（特征坍缩，几乎不响应）</span></span><output data-plain-val="">0.24</output></div>
-<svg aria-label="Plain head uncertainty response across specific, default, and vague wordings" class="c-resp-svg" data-plain-svg="" viewBox="0 0 420 76"></svg>
-</div>
-<div class="c-resp-card is-aug">
-<div class="c-resp-head"><span><span lang="en">Our augmented head $+c(o)$ (CoMP-UKF)</span><span lang="zh-CN">观测增强头 $+c(o)$（CoMP-UKF 单调上升）</span></span><output data-aug-val="">0.02</output></div>
-<svg aria-label="Augmented head uncertainty response across specific, default, and vague wordings" class="c-resp-svg" data-aug-svg="" viewBox="0 0 420 76"></svg>
-</div>
-</div>
-<div class="c-lang-footer">
-<div class="c-succ-box">
-<span><span lang="en">Observed zero-shot task success</span><span lang="zh-CN">对应指令下的实测任务成功率</span></span>
-<div class="c-succ-track"><div class="c-succ-fill" data-succ-fill="" style="width:64%"></div></div>
-<strong data-succ-val="">64.0%</strong>
-</div>
-</div>
+<div class="c-copy">
+<div class="c-table"><table><thead><tr><th><span lang="en">Policy</span><span lang="zh-CN">策略</span></th><th><span lang="en">Head $\phi \to \psi$</span><span lang="zh-CN">特征维数</span></th><th><span lang="en">Posterior size</span><span lang="zh-CN">后验体积</span></th><th><span lang="en">One-time fit</span><span lang="zh-CN">单次拟合</span></th></tr></thead><tbody>
+<tr><th>robomimic (29M)</th><td>252 → 756</td><td><span lang="en">&lt; 1% ens.</span><span lang="zh-CN">&lt; 1% 集成</span></td><td>&lt; 0.5 min (5090)</td></tr>
+<tr class="is-ours"><th>$\pi_{0.5}$ (7.2 GB)</th><td>1024 → 7168</td><td>206 MB (&lt;3%)</td><td>21 min (1×A100)</td></tr>
+<tr class="is-ours"><th>SmolVLA (1.2 GB)</th><td>480 → 4320</td><td>75 MB (6%)</td><td>1.8 GPU-h (A100)</td></tr>
+</tbody></table></div>
 </div>
 </div>
 </div>
