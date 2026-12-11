@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {PK} from '../.build/smolvla-pickup-data.js';
 import {
- curvesSVG,perJointSVG,datasetsSVG,boundSVG,ablationSVG,levelsSVG,renderPickupFigure,epochOf,run,
+ curvesSVG,perJointSVG,compInterfaceSVG,datasetsSVG,boundSVG,ablationSVG,levelsSVG,renderPickupFigure,epochOf,run,
 } from '../.build/smolvla-pickup-figures.js';
 
 const RAW_LEAK=/\bpickup(?:0[4-9]|_0[89](?:_02|_merged)?|_09_13_merged)\b/i;
@@ -57,6 +57,10 @@ test('all interactive pickup SVG renderers emit valid bilingual SVG without NaN 
   const s=perJointSVG();
   assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined')&&!RAW_LEAK.test(s));
  }
+ {
+  const s=compInterfaceSVG();
+  assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined')&&!RAW_LEAK.test(s));
+ }
  for(const dm of ['secMedian','boundShoulder','boundElbow','boundGripper','gapShoulder','waitMedian']){
   const s=datasetsSVG(dm);
   assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined')&&!RAW_LEAK.test(s));
@@ -77,7 +81,7 @@ test('all interactive pickup SVG renderers emit valid bilingual SVG without NaN 
   const s=levelsSVG(v);
   assert.ok(s.startsWith('<svg ')&&!s.includes('NaN')&&!s.includes('undefined')&&!RAW_LEAK.test(s),`invalid levelsSVG ${v}`);
  }
- for(const id of ['curves','curves_algo','curves_views','curves_precision','perjoint','cross','cameras','ablation','clamp','horizon','lift','datasets','bound','levels']){
+ for(const id of ['curves','curves_algo','curves_views','curves_precision','perjoint','cross','cameras','ablation','clamp','horizon','comp_interface','lift','datasets','bound','levels']){
   const html=renderPickupFigure(id);
   assert.ok(html.includes('<figure ')&&html.includes('lang="en"')&&html.includes('lang="zh-CN"'),`missing figure markup for ${id}`);
   assert.ok(!html.includes('NaN')&&!html.includes('undefined')&&!RAW_LEAK.test(html),`invalid or leaked figure markup for ${id}`);

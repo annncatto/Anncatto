@@ -476,6 +476,119 @@ export function levelsSVG(view:LevelView){
  return svg('levels',H,'Open-loop physical MAE by execution horizon',b);
 }
 
+/* ---------- visual-only CoMP OOD warning & cross-rig odd-CA interface ---------- */
+export function compInterfaceSVG(){
+ const H=448,L1=196,R1=398,L2=542,R2=968;
+ let b='';
+ /* Panel A: Cross-batch OOD detection AUROC */
+ b+=t(24,26,'A. Zero-retrain cross-batch OOD frame AUROC (episode AUROC)','A. 跨批偏移零重训预警帧级 AUROC（括号内为回合 AUROC）',{size:14.2,fill:INK,weight:600});
+ b+=t(24,45,'7 checkpoints · bidirectional b1↔b2 (20 ID vs. 20 OOD eps) + merged b12 control','7 份 200k 模型 · 双向 b1↔b2（20 ID 对 20 OOD 回合）与合并 b12 阳性对照',{size:12.2,fill:MUTED});
+ const xA=(v:number)=>L1+((v-0.4)/0.6)*(R1-L1);
+ const topA=70,rowA=56;
+ b+=`<rect x="${(L1-4).toFixed(1)}" y="${topA-4}" width="${(R1-L1+92).toFixed(1)}" height="${2*rowA-2}" rx="5" class="pk-band"/>`;
+ for(const v of [0.4,0.6,0.8,1.0]){
+  const x=xA(v);
+  b+=`<path d="M${x.toFixed(1)} ${topA-6}V${topA+6*rowA-6}" class="${v===0.4?'pk-axis':'pk-grid'}"/>`+t(x,topA+6*rowA+14,v.toFixed(1),v.toFixed(1),{size:12,anchor:'middle',fill:SOFT});
+ }
+ const x50=xA(0.5);
+ b+=`<path d="M${x50.toFixed(1)} ${topA-6}V${topA+6*rowA-6}" style="stroke:${ALERT};stroke-width:1.2;stroke-dasharray:4 3;fill:none;opacity:.7"/>`;
+ const oodRows:{en:string;zh:string;subEn:string;subZh:string;v:number;col:string;tagEn:string;tagZh:string;tipEn:string;tipZh:string;bold?:boolean}[]=[
+  {en:'Visual-only CoMP',zh:'纯视觉 CoMP',subEn:'3-cam stereo (8v8)',subZh:'双目 3 相机（8v8）',v:0.931,col:GREEN_DEEP,bold:true,
+   tagEn:'0.93 (ep 1.00)',tagZh:'0.93（回合 1.00）',
+   tipEn:'Visual-only CoMP (φ + primary front view, λ = 10) on 3-cam stereo 8v8: frame AUROC 0.931 [0.876, 0.973], stratified episode AUROC 1.000 (p₁ = 2.04×10⁻⁴); all-camera vis_all reaches 0.947',
+   tipZh:'纯视觉 CoMP（φ + 主前视，λ = 10）在双目 3 相机 8v8：帧 AUROC 0.931 [0.876, 0.973]，分层回合 AUROC 1.000（p₁ = 2.04×10⁻⁴）；全相机 vis_all 达 0.947'},
+  {en:'Visual-only CoMP',zh:'纯视觉 CoMP',subEn:'all 5 OOD runs (20v20)',subZh:'全 5 组跨批（20v20）',v:0.903,col:GREEN,bold:true,
+   tagEn:'0.90 (ep 1.00)',tagZh:'0.90（回合 1.00）',
+   tipEn:'Visual-only CoMP (φ + primary front view, λ = 100) across all 20 ID vs. 20 OOD episodes: frame AUROC 0.903 [0.867, 0.932], stratified episode AUROC 1.000 (p₁ = 5.95×10⁻¹⁰), episode Spearman ρ(UQ, MAE₅₀) = +0.800 [+0.67, +0.87]',
+   tipZh:'纯视觉 CoMP（φ + 主前视，λ = 100）在全部 20 ID 对 20 OOD 回合：帧 AUROC 0.903 [0.867, 0.932]，分层回合 AUROC 1.000（p₁ = 5.95×10⁻¹⁰），回合 Spearman ρ(UQ, MAE₅₀) = +0.800 [+0.67, +0.87]'},
+  {en:'Plain CoMP head (φ)',zh:'朴素末层 CoMP（仅 φ）',subEn:'all 5 OOD runs (20v20)',subZh:'全 5 组跨批（20v20）',v:0.832,col:BLUE,
+   tagEn:'0.83 (ep 1.00)',tagZh:'0.83（回合 1.00）',
+   tipEn:'Plain last-layer CoMP UKF (φ only, 20v20): frame AUROC 0.832 [0.777, 0.881], episode AUROC 1.000, ρ(UQ, MAE₅₀) = +0.655 [+0.45, +0.80]',
+   tipZh:'朴素末层 CoMP UKF（仅 φ，20v20）：帧 AUROC 0.832 [0.777, 0.881]，回合 AUROC 1.000，ρ(UQ, MAE₅₀) = +0.655 [+0.45, +0.80]'},
+  {en:'Plain CoMP head (φ)',zh:'朴素末层 CoMP（仅 φ）',subEn:'3-cam stereo collapse',subZh:'双目 3 相机特征坍缩',v:0.746,col:'#6c9ab8',
+   tagEn:'0.75 (−0.18)',tagZh:'0.75（低 0.18）',
+   tipEn:'Plain last-layer head on 3-cam stereo 8v8 (λ = 100): frame AUROC drops to 0.746 [0.660, 0.832] due to partial visual feature collapse in φ (+0.185 recovered by visual-only CoMP)',
+   tipZh:'朴素末层头在双目 3 相机 8v8（λ = 100）：因 φ 存在部分视觉特征坍缩，帧 AUROC 降至 0.746 [0.660, 0.832]（纯视觉 CoMP 可恢复 +0.185）'},
+  {en:'Full +state / 16-seed',zh:'含 state 全拼接 / 16 种子',subEn:'state masks visual OOD',subZh:'高本征值掩盖 / 方差不显著',v:0.676,col:ALERT,
+   tagEn:'0.68 (ρ=0.26)',tagZh:'0.68（ρ=0.26）',
+   tipEn:'Full augmented head (+state, λ = 100): frame AUROC 0.684 [0.631, 0.737] (state eigenvalues ~10³× larger drown visual OOD & cause 4.1–5.8× UKF overshoot). 16-seed noise variance: frame AUROC 0.676 [0.628, 0.721], episode ρ(var, MAE₅₀) = +0.256 [−0.04, +0.52] (not significant)',
+   tipZh:'含 state 全拼接头（λ = 100）：帧 AUROC 0.684 [0.631, 0.737]（state 高约 10³ 倍本征值淹没视觉偏移并引发 4.1–5.8× UKF 过冲）。16 种子采样方差：帧 AUROC 0.676 [0.628, 0.721]，回合 ρ = +0.256 [−0.04, +0.52]（不显著）'},
+  {en:'Merged b12 control',zh:'合并 b12 阳性对照',subEn:'b1 & b2 both seen (8v8)',subZh:'b1 与 b2 均已见（8v8）',v:0.497,col:'#8a9ea4',
+   tagEn:'0.50 (chance)',tagZh:'0.50（随机水平）',
+   tipEn:'Merged bowl_mono_b12 + bowl_stereo_b12 positive controls (8 b1 vs. 8 b2 held-out episodes, both in-distribution): visual-only CoMP frame AUROC 0.497 [0.387, 0.606], episode AUROC 0.438 (p₁ = 0.69)',
+   tipZh:'合并训练 bowl_mono_b12 + bowl_stereo_b12 阳性对照（8 条 b1 对 8 条 b2 均已见）：纯视觉 CoMP 帧 AUROC 0.497 [0.387, 0.606]，回合 AUROC 0.438（p₁ = 0.69）'},
+ ];
+ oodRows.forEach((r,i)=>{
+  const y=topA+i*rowA,w=Math.max(4,xA(r.v)-L1);
+  b+=t(L1-10,y+17,r.en,r.zh,{size:13.2,anchor:'end',fill:r.bold?INK:MUTED,weight:r.bold?600:500});
+  b+=t(L1-10,y+33,r.subEn,r.subZh,{size:11.2,anchor:'end',fill:SOFT});
+  b+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(r.tipEn)}" data-tip-zh="${esc(r.tipZh)}"><rect x="${L1}" y="${y+10}" width="${w.toFixed(1)}" height="18" rx="3.5" style="fill:${r.col}" class="pk-abar"/></g>`;
+  b+=t(L1+w+6,y+23.5,r.tagEn,r.tagZh,{size:11.8,fill:r.bold?GREEN_DEEP:(r.col===ALERT?ALERT:INK),weight:r.bold?600:500});
+ });
+
+ /* Divider */
+ b+=`<path d="M506 16V430" class="pk-grid"/>`;
+
+ /* Panel B Top: Train-only cross-rig odd-layer CIE */
+ b+=t(524,26,'B. Leak-free odd-CA visual CIE & zero-retrain pruning','B. 零泄漏奇数交叉注意力视觉因果效应与零重训剪枝',{size:14.2,fill:INK,weight:600});
+ b+=`<rect x="524" y="36" width="12" height="9" rx="2" style="fill:${GREEN_DEEP}"/>`+t(541,44,'Selector A (mono_b1 train)','选择器 A（单目 b1 训练集）',{size:11.8,fill:INK});
+ b+=`<rect x="742" y="36" width="12" height="9" rx="2" style="fill:${BLUE}"/>`+t(759,44,'Selector B (stereo_b12 cross-rig)','选择器 B（双目 b12 跨机型训练集）',{size:11.8,fill:INK});
+ const oddLayers=[1,3,5,7,9,11,13,15];
+ const cieA=[0.2388,0.0336,0.0338,0.0129,0.0375,0.0163,0.0236,0.0106];
+ const cieB=[0.1735,0.0588,0.1451,0.0286,0.0676,0.0107,0.0654,0.0200];
+ const top4Set=new Set([1,5,9,13]);
+ const cTop=66,cBot=198,cL=560,cR=968,slot=(cR-cL)/8;
+ for(const v of [0,0.1,0.2,0.25]){
+  const y=cBot-(v/0.26)*(cBot-cTop);
+  b+=`<path d="M${cL} ${y.toFixed(1)}H${cR}" class="${v===0?'pk-axis':'pk-grid'}"/>`;
+  if(v<0.25)b+=t(cL-8,y+4,v.toFixed(1),v.toFixed(1),{size:11.5,anchor:'end',fill:SOFT});
+ }
+ oddLayers.forEach((ly,i)=>{
+  const x0=cL+i*slot,isKeep=top4Set.has(ly);
+  if(isKeep)b+=`<rect x="${(x0+3).toFixed(1)}" y="${cTop}" width="${(slot-6).toFixed(1)}" height="${cBot-cTop}" rx="4" class="pk-band"/>`;
+  const hA=(cieA[i]/0.26)*(cBot-cTop),hB=(cieB[i]/0.26)*(cBot-cTop);
+  const lbl=`L${String(ly).padStart(2,'0')}`;
+  const tipEn=`${lbl} train-only visual CIE (50-step): Selector A (bowl_mono_b1) = ${cieA[i].toFixed(3)}, Selector B (bowl_stereo_b12 cross-rig) = ${cieB[i].toFixed(3)}${isKeep?' · shared cross-rig Top-4 interface':''}`;
+  const tipZh=`${lbl} 仅训练集视觉因果效应（50 步）：选择器 A（bowl_mono_b1）= ${cieA[i].toFixed(3)}，选择器 B（bowl_stereo_b12 跨机型）= ${cieB[i].toFixed(3)}${isKeep?' · 跨机型 Top-4 核心层':''}`;
+  b+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(tipEn)}" data-tip-zh="${esc(tipZh)}">`;
+  b+=`<rect x="${(x0+9).toFixed(1)}" y="${(cBot-hA).toFixed(1)}" width="14" height="${Math.max(2,hA).toFixed(1)}" rx="2.5" style="fill:${GREEN_DEEP}"/>`;
+  b+=`<rect x="${(x0+26).toFixed(1)}" y="${(cBot-hB).toFixed(1)}" width="14" height="${Math.max(2,hB).toFixed(1)}" rx="2.5" style="fill:${BLUE}"/>`;
+  b+=`</g>`;
+  b+=t(x0+slot/2,cBot+17,lbl,lbl,{size:12,anchor:'middle',fill:isKeep?GREEN_DEEP:SOFT,weight:isKeep?600:400});
+ });
+ b+=t(cR,cTop+12,'shaded: Top-4 {L01, L05, L09, L13} (odd CA = 85%–95% CIE)','浅绿底：跨机型 Top-4 {L01, L05, L09, L13}（奇数层占 85%–95%）',{size:11.3,anchor:'end',fill:GREEN_DEEP,weight:500});
+
+ /* Panel B Bottom: Zero-retrain pruning MAE on bowl_mono_b12 */
+ b+=t(524,244,'Zero-retrain cross-attention pruning · bowl_mono_b12 50-step MAE','零重训跨注意力剪枝 · bowl_mono_b12 留出 8 回合 50 步 MAE',{size:13,fill:INK,weight:600});
+ const pL=700,pR=912,pTop=262,pRow=40;
+ const xP=(v:number)=>pL+(v/10.0)*(pR-pL);
+ for(const v of [0,3,6,9]){
+  const x=xP(v);
+  b+=`<path d="M${x.toFixed(1)} ${pTop-4}V${pTop+4*pRow-4}" class="${v===0?'pk-axis':'pk-grid'}"/>`+t(x,pTop+4*pRow+13,String(v),String(v),{size:11.5,anchor:'middle',fill:SOFT});
+ }
+ const pRows:{en:string;zh:string;v:number;col:string;tagEn:string;tagZh:string;tipEn:string;tipZh:string;bold?:boolean}[]=[
+  {en:'All 8 odd CA layers',zh:'全 8 个奇数层（基线）',v:4.445,col:BLUE,tagEn:'4.45',tagZh:'4.45',
+   tipEn:'Unpruned 8 odd cross-attention layers on bowl_mono_b12 (8 held-out eps): 50-step MAE 4.445',
+   tipZh:'未剪枝全 8 个奇数交叉注意力层（bowl_mono_b12 留出 8 回合）：50 步 MAE 4.445'},
+  {en:'Top-4 {L1,5,9,13}',zh:'跨机型 Top-4 {1,5,9,13}',v:4.414,col:GREEN_DEEP,bold:true,tagEn:'4.41 (−14% lat.)',tagZh:'4.41（−14% 延迟）',
+   tipEn:'Zero-retrain pruning keeping {L1, L5, L9, L13} (50% fewer CA layers, 13.2%–14.6% lower latency): MAE 4.414, Δ = −0.031 [−0.202, +0.177] (statistically non-inferior); Top-6 {1,3,5,7,9,13} reaches 4.295 (Δ = −0.150 [−0.288, −0.004])',
+   tipZh:'零重训仅保留 {L1, L5, L9, L13}（砍半 CA 层，延迟降低 13.2%–14.6%）：MAE 4.414，Δ = −0.031 [−0.202, +0.177]（统计非劣效）；Top-6 {1,3,5,7,9,13} 达 4.295（Δ = −0.150 [−0.288, −0.004]）'},
+  {en:'Bottom-4 {L3,7,11,15}',zh:'末位 4 层 {3,7,11,15}',v:8.881,col:ALERT,tagEn:'8.88 (+4.44)',tagZh:'8.88（+4.44）',
+   tipEn:'Keeping bottom-ranked 4 odd layers {L3, L7, L11, L15}: MAE 8.881, Δ = +4.436 [+3.519, +5.257]',
+   tipZh:'保留排名靠后的 4 个奇数层 {L3, L7, L11, L15}：MAE 8.881，恶化 +4.436 [+3.519, +5.257]'},
+  {en:'Late-4 {L9,11,13,15}',zh:'后半 4 层 {9,11,13,15}',v:9.016,col:ALERT,tagEn:'9.02 (+4.57)',tagZh:'9.02（+4.57）',
+   tipEn:'Keeping only late odd layers {L9, L11, L13, L15}: MAE 9.016, Δ = +4.571 [+3.892, +5.259]',
+   tipZh:'仅保留后半段 4 个奇数层 {L9, L11, L13, L15}：MAE 9.016，恶化 +4.571 [+3.892, +5.259]'},
+ ];
+ pRows.forEach((r,i)=>{
+  const y=pTop+i*pRow,w=(r.v/10.0)*(pR-pL);
+  b+=t(pL-10,y+21,r.en,r.zh,{size:12.4,anchor:'end',fill:r.bold?GREEN_DEEP:INK,weight:r.bold?600:500});
+  b+=`<g class="sv-svg-tip" tabindex="0" data-tip-en="${esc(r.tipEn)}" data-tip-zh="${esc(r.tipZh)}"><rect x="${pL}" y="${y+8}" width="${w.toFixed(1)}" height="16" rx="3" style="fill:${r.col}" class="pk-abar"/></g>`;
+  b+=t(pL+w+6,y+20.5,r.tagEn,r.tagZh,{size:11.6,fill:r.bold?GREEN_DEEP:(r.col===ALERT?ALERT:INK),weight:r.bold?600:500});
+ });
+ return svg('comp_interface',H,'Visual-only CoMP OOD warning and sparse odd-CA visual interface',b);
+}
+
 /* ---------- static server-side figure markup ---------- */
 const seg=(attr:string,items:[string,string,string][],active:string)=>`<div class="pk-seg" role="group" data-${attr}>${items.map(([v,en,zh])=>`<button type="button" data-value="${v}" aria-pressed="${v===active}">${bi(en,zh)}</button>`).join('')}</div>`;
 const cap=(en:string,zh:string)=>`<figcaption><span class="figure-title">${bi(en,zh)}</span></figcaption>`;
@@ -530,9 +643,13 @@ ${cap('Fig. 9. Held-out chunk acceptance vs. soft-clamp tolerance','图 9. 留�
 <div class="sv-diagram-scroll" tabindex="0">${levelsSVG('horizon')}</div>
 ${cap('Fig. 10. Open-loop physical MAE across the 50-step execution window','图 10. 50 步动作块内的开环物理 MAE 曲线')}</figure>`;
 
+ if(id==='comp_interface')return `<figure class="sv-figure pk-figure">
+<div class="sv-diagram-scroll" tabindex="0">${compInterfaceSVG()}</div>
+${cap('Fig. 11. Zero-retrain cross-batch OOD warning via visual-only CoMP (left) and leak-free odd cross-attention visual interface with zero-retrain pruning (right)','图 11. 纯视觉 CoMP 跨批偏移零重训预警（左）与零泄漏奇数交叉注意力视觉接口及剪枝对照（右）')}</figure>`;
+
  if(id==='lift')return `<figure class="sv-figure pk-figure">
 <div class="sv-diagram-scroll" tabindex="0">${ablationSVG('lift','chunk','p08')}</div>
-${cap('Fig. 11. Left-arm deflection under +0.05 mm and +0.25 mm lift-state offsets','图 11. 升降读数微偏引起的左臂动作偏移')}</figure>`;
+${cap('Fig. 12. Left-arm deflection under +0.05 mm and +0.25 mm lift-state offsets','图 12. 升降读数微偏引起的左臂动作偏移')}</figure>`;
 
  if(id==='datasets')return `<figure class="sv-figure pk-figure" data-pk-figure="datasets">
 <div class="pk-toolbar">${seg('pk-dmetric',[['secMedian','Duration','时长'],['boundShoulder','shoulder_lift at −100','shoulder_lift 位于 −100'],['boundElbow','elbow_flex at +100','elbow_flex 位于 +100'],['boundGripper','Gripper at 0 %','夹爪位于 0%'],['gapShoulder','Gap at limit','限位处差值'],['waitMedian','Idle start','起始静止']],'boundGripper')}</div>
