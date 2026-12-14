@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 374" width="680" height="374" role="img"><title>加入真实右图，任务成功率提高多少</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="374.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">加入真实右图，任务成功率提高多少</text>
+<text x="18.00" y="54.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">StereoPolicy 表 7　仿真闭环成功率，每组取 3 个训练种子的均值</text>
+<circle cx="24.00" cy="79.00" r="4.7" fill="white" stroke="#556b73" stroke-width="1.5"/>
+<text x="37.00" y="84.00" font-size="13" font-weight="500" fill="#273b43" text-anchor="start">L,L · 复制左图</text>
+<circle cx="236.00" cy="79.00" r="5" fill="#556b73" stroke="none" stroke-width="1.5"/>
+<text x="248.00" y="84.00" font-size="13" font-weight="500" fill="#273b43" text-anchor="start">L,R · 真实左右图</text>
+<text x="659.00" y="84.00" font-size="13" font-weight="600" fill="#273b43" text-anchor="end">变化（百分点）</text>
+<text x="260.00" y="110.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">30%</text>
+<path d="M260.00,116.00 L260.00,347.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="346.80" y="110.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">50%</text>
+<path d="M346.80,116.00 L346.80,347.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="433.60" y="110.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">70%</text>
+<path d="M433.60,116.00 L433.60,347.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="520.40" y="110.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">90%</text>
+<path d="M520.40,116.00 L520.40,347.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="563.80" y="110.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">100%</text>
+<path d="M563.80,116.00 L563.80,347.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="18.00" y="148.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="start">ToolHang</text>
+<text x="18.00" y="170.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="start">100 条示教</text>
+<text x="117.00" y="148.00" font-size="12.7" font-weight="600" fill="#237ab2" text-anchor="start">Joint attention</text>
+<path d="M407.56,144.00 L485.68,144.00" stroke="#237ab2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="407.56" cy="144.00" r="4.5" fill="white" stroke="#237ab2" stroke-width="1.5"/>
+<circle cx="485.68" cy="144.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="398.56" y="148.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">64</text>
+<text x="494.68" y="148.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="start">82</text>
+<text x="628.00" y="149.00" font-size="15" font-weight="650" fill="#237ab2" text-anchor="middle">+18</text>
+<text x="117.00" y="177.00" font-size="12.7" font-weight="600" fill="#307e68" text-anchor="start">Stereo Transformer</text>
+<path d="M398.88,173.00 L537.76,173.00" stroke="#307e68" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="398.88" cy="173.00" r="4.5" fill="white" stroke="#307e68" stroke-width="1.5"/>
+<circle cx="537.76" cy="173.00" r="5" fill="#307e68" stroke="none" stroke-width="1.5"/>
+<text x="389.88" y="177.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="end">62</text>
+<text x="546.76" y="177.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="start">94</text>
+<text x="628.00" y="178.00" font-size="15" font-weight="650" fill="#307e68" text-anchor="middle">+32</text>
+<path d="M18.00,199.00 L662.00,199.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="18.00" y="229.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="start">Square</text>
+<text x="18.00" y="251.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="start">100 条示教</text>
+<text x="117.00" y="229.00" font-size="12.7" font-weight="600" fill="#237ab2" text-anchor="start">Joint attention</text>
+<path d="M468.32,225.00 L485.68,225.00" stroke="#237ab2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="468.32" cy="225.00" r="4.5" fill="white" stroke="#237ab2" stroke-width="1.5"/>
+<circle cx="485.68" cy="225.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="459.32" y="229.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">78</text>
+<text x="494.68" y="229.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="start">82</text>
+<text x="628.00" y="230.00" font-size="15" font-weight="650" fill="#237ab2" text-anchor="middle">+4</text>
+<text x="117.00" y="258.00" font-size="12.7" font-weight="600" fill="#307e68" text-anchor="start">Stereo Transformer</text>
+<path d="M459.64,254.00 L511.72,254.00" stroke="#307e68" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="459.64" cy="254.00" r="4.5" fill="white" stroke="#307e68" stroke-width="1.5"/>
+<circle cx="511.72" cy="254.00" r="5" fill="#307e68" stroke="none" stroke-width="1.5"/>
+<text x="450.64" y="258.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="end">76</text>
+<text x="520.72" y="258.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="start">88</text>
+<text x="628.00" y="259.00" font-size="15" font-weight="650" fill="#307e68" text-anchor="middle">+12</text>
+<path d="M18.00,280.00 L662.00,280.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="18.00" y="310.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="start">PourWater</text>
+<text x="18.00" y="332.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="start">200 条示教</text>
+<text x="117.00" y="310.00" font-size="12.7" font-weight="600" fill="#237ab2" text-anchor="start">Joint attention</text>
+<path d="M312.08,306.00 L390.20,306.00" stroke="#237ab2" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="312.08" cy="306.00" r="4.5" fill="white" stroke="#237ab2" stroke-width="1.5"/>
+<circle cx="390.20" cy="306.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="303.08" y="310.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">42</text>
+<text x="399.20" y="310.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="start">60</text>
+<text x="628.00" y="311.00" font-size="15" font-weight="650" fill="#237ab2" text-anchor="middle">+18</text>
+<text x="117.00" y="339.00" font-size="12.7" font-weight="600" fill="#307e68" text-anchor="start">Stereo Transformer</text>
+<path d="M346.80,335.00 L433.60,335.00" stroke="#307e68" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="346.80" cy="335.00" r="4.5" fill="white" stroke="#307e68" stroke-width="1.5"/>
+<circle cx="433.60" cy="335.00" r="5" fill="#307e68" stroke="none" stroke-width="1.5"/>
+<text x="337.80" y="339.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="end">50</text>
+<text x="442.60" y="339.00" font-size="13" font-weight="600" fill="#307e68" text-anchor="start">70</text>
+<text x="628.00" y="340.00" font-size="15" font-weight="650" fill="#307e68" text-anchor="middle">+20</text>
+</svg>

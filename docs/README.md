@@ -20,7 +20,7 @@
 
 - [SmolVLA 数值类型实验来源](smolvla-source-coverage.md)：精度训练、模块交换、动作边界、真机轨迹与图表复现。
 
-- [Pickup 抓取与双目视觉实验来源](smolvla-pickup-source-coverage.md)涵盖 `pickup04`–`pickup_09` 的十组训练曲线、越界消融、跨批次迁移、盘位探针、双目训练对照与交互图复现。
+- [Pickup 与 Dual-cameras 实验来源](smolvla-pickup-source-coverage.md)涵盖 `pickup04`–`pickup_09` 的十组训练曲线、越界消融、跨批次迁移、StereoPolicy 消融实验、双目训练对照、注意力探针与交互图复现。
 
 - [GR00T 2 网页 PPT 来源与编排](gr00t2-presentation.md) · [逐页演讲提示稿](gr00t2-speaker-notes.md)。
 

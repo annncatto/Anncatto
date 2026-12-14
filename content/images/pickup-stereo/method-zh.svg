@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 389" width="680" height="389" role="img"><title>StereoPolicy 如何让左右图交换信息</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="389.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">StereoPolicy 如何让左右图交换信息</text>
+<text x="18.00" y="52.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">两路图像共享编码器权重。每个 token 都保留它在特征图中的二维位置。</text>
+<rect x="20.00" y="68.00" width="182.00" height="43.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="111.00" y="94.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">左图局部特征</text>
+<path d="M111.00,112.00 L111.00,132.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="20.00" y="135.00" width="182.00" height="43.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="111.00" y="161.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">图内 self-attention</text>
+<path d="M111.00,180.00 L111.00,232.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="20.00" y="235.00" width="182.00" height="53.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="111.00" y="256.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">跨图 cross-attention</text>
+<text x="111.00" y="276.50" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">Q ← L     K, V ← R</text>
+<text x="99.00" y="201.00" font-size="13" font-weight="650" fill="#237ab2" text-anchor="end">Q</text>
+<rect x="288.00" y="68.00" width="182.00" height="43.00" rx="6" fill="white" stroke="#4b9c80" />
+<text x="379.00" y="94.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">右图局部特征</text>
+<path d="M379.00,112.00 L379.00,132.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="288.00" y="135.00" width="182.00" height="43.00" rx="6" fill="white" stroke="#4b9c80" />
+<text x="379.00" y="161.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">图内 self-attention</text>
+<path d="M379.00,180.00 L379.00,232.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="288.00" y="235.00" width="182.00" height="53.00" rx="6" fill="white" stroke="#4b9c80" />
+<text x="379.00" y="256.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">跨图 cross-attention</text>
+<text x="379.00" y="276.50" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">Q ← R     K, V ← L</text>
+<text x="367.00" y="201.00" font-size="13" font-weight="650" fill="#4b9c80" text-anchor="end">Q</text>
+<path d="M175.00,178.00 L313.00,232.00" stroke="#237ab2" stroke-width="2" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M315.00,178.00 L177.00,232.00" stroke="white" stroke-width="6" stroke-linecap="round"/>
+<path d="M315.00,178.00 L177.00,232.00" stroke="#4b9c80" stroke-width="2" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="207.00" y="189.00" font-size="12" font-weight="600" fill="#237ab2" text-anchor="start">K, V</text>
+<text x="253.00" y="189.00" font-size="12" font-weight="600" fill="#307e68" text-anchor="start">K, V</text>
+<rect x="483.00" y="69.00" width="179.00" height="219.00" rx="7" fill="#eaf2f3" stroke="none" />
+<text x="498.00" y="95.00" font-size="15" font-weight="650" fill="#273b43" text-anchor="start">一个融合层</text>
+<text x="498.00" y="123.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">先在每张图内汇总</text>
+<text x="498.00" y="144.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">各个位置的信息。</text>
+<text x="498.00" y="176.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">再用本图的 Q 读取</text>
+<text x="498.00" y="197.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">另一张图提供的</text>
+<text x="498.00" y="218.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">K 和 V。</text>
+<path d="M499.00,235.00 L644.00,235.00" stroke="#cadcdd" stroke-width="1" stroke-linecap="round"/>
+<text x="498.00" y="257.00" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">DP 用 2 层融合</text>
+<text x="498.00" y="276.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="start">每层 8 个注意力头</text>
+<path d="M111.00,288.00 L111.00,303.00" stroke="#556b73" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M379.00,288.00 L379.00,303.00" stroke="#556b73" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M111.00,303.00 L379.00,303.00" stroke="#556b73" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M245.00,303.00 L245.00,320.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="20.00" y="323.00" width="271.00" height="49.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="155.50" y="342.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">融合后的视角特征</text>
+<text x="155.50" y="362.50" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">通过各层 MLP 与最终投影</text>
+<path d="M293.00,347.00 L315.00,347.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="318.00" y="323.00" width="344.00" height="49.00" rx="6" fill="white" stroke="#556b73" />
+<text x="490.00" y="342.50" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">策略输入</text>
+<text x="490.00" y="362.50" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">用作 DP 的条件或 VLA 的视觉 token</text>
+</svg>

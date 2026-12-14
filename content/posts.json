@@ -1,12 +1,12 @@
 [
   {
     "slug": "pickup-stereo",
-    "title": "Pickup · 机器人如何判断盘子远近",
-    "titleEn": "Pickup · How a policy locates the target plate",
-    "description": "把白盘从近处移到远处，SmolVLA 和 AM-ACT 会怎样调整放碗动作？从局部视觉特征到动作专家，再用同一批示教训练 Diffusion Policy，分开检验右图的作用与双目匹配的收益。",
-    "descriptionEn": "We move the plate between two distances, trace the response through SmolVLA and AM-ACT, and train matched diffusion policies to separate the effect of a second image from that of stereo matching.",
+    "title": "Dual-cameras",
+    "titleEn": "Dual-cameras",
+    "description": "同样输入左右两张 RGB 图，直接拼接特征与逐位置匹配有什么区别？沿着 StereoPolicy 的实验设计，从局部特征 → 双目融合 → 动作预测，在 AlohaMini 上分别检验第二路画面的信息、融合方式的作用，以及训练后移除一路画面的影响。",
+    "descriptionEn": "When do two camera views improve robot manipulation? We follow StereoPolicy from image features to action prediction, then run paired experiments on AlohaMini. The comparisons separate the information in a second image from the effect of cross-attention and the cost of removing a camera after training.",
     "date": "2026-12-14",
-    "source": "Pickup & 双目视觉.html",
+    "source": "Dual-cameras.html",
     "module": "pickup-stereo",
     "sections": []
   },

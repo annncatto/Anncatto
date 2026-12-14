@@ -300,9 +300,7 @@ def fig_stages():
             f.txt(
                 x(i),
                 281,
-                zhs[i]
-                if zh
-                else ("to grasp" if i == 1 else ("after grasp" if i == 3 else "to release")),
+                zhs[i] if zh else ("to grasp" if i == 1 else ("after grasp" if i == 3 else "to release")),
                 12,
                 muted,
                 400,
@@ -399,9 +397,7 @@ def fig_network():
     for dx in [-1, 1]:
         f.seg(97 - 5, 102 - 4 * dx, 97 + 5, 102 + 4 * dx, red, 2.4)
     f.box(230, 74, 183, 56, en("K/V cache", "K/V 缓存"), slate, en("16 layers", "16 层"))
-    f.box(
-        465, 74, 197, 56, en("Action expert", "动作专家"), slate, en("10 denoising steps", "10 步去噪")
-    )
+    f.box(465, 74, 197, 56, en("Action expert", "动作专家"), slate, en("10 denoising steps", "10 步去噪"))
     f.arrow(180, 80, 226, 87)
     f.arrow(180, 124, 226, 117)
     f.arrow(414, 102, 461, 102)
@@ -491,9 +487,7 @@ def fig_design():
         slate,
     )
     f.box(18, 70, 110, 56, en("Inputs", "前视输入"), slate, "L,L  /  L,R")
-    f.box(
-        163, 70, 220, 56, "ResNet-18 + DINOv2", blue, en("48 tokens per image", "每张图 6 × 8 个位置")
-    )
+    f.box(163, 70, 220, 56, "ResNet-18 + DINOv2", blue, en("48 tokens per image", "每张图 6 × 8 个位置"))
     f.box(
         421,
         70,
@@ -612,9 +606,7 @@ def fig_attn():
     f = SVG(
         "attention",
         334,
-        en(
-            "Where the left plate token looks in the right image", "左图盘心所在的 token 在右图里看哪里"
-        ),
+        en("Where the left plate token looks in the right image", "左图盘心所在的 token 在右图里看哪里"),
     )
     f.txt(
         18,
@@ -694,9 +686,7 @@ def fig_attn():
 
 
 def fig_cues():
-    f = SVG(
-        "cues", 374, en("Separating the changes in the plate image", "逐项改变白盘在两张图里的样子")
-    )
+    f = SVG("cues", 374, en("Separating the changes in the plate image", "逐项改变白盘在两张图里的样子"))
     f.txt(
         18,
         55,
@@ -754,8 +744,220 @@ def fig_cues():
     f.save()
 
 
+def fig_method():
+    f = SVG(
+        "method",
+        389,
+        en(
+            "StereoPolicy · where the left and right images interact", "StereoPolicy 如何让左右图交换信息"
+        ),
+    )
+    f.txt(
+        18,
+        52,
+        en(
+            "Both views use the same encoder weights. Each token retains a 2D position.",
+            "两路图像共享编码器权重。每个 token 都保留它在特征图中的二维位置。",
+        ),
+        13,
+        slate,
+    )
+    cols = [(111, "L", blue), (379, "R", green)]
+    for cx, branch, color in cols:
+        f.box(
+            cx - 91,
+            68,
+            182,
+            43,
+            en(branch + " · image tokens", ("左" if branch == "L" else "右") + "图局部特征"),
+            color,
+        )
+        f.arrow(cx, 112, cx, 132)
+        f.box(cx - 91, 135, 182, 43, en("Self-attention", "图内 self-attention"), color)
+        f.arrow(cx, 180, cx, 232)
+        f.box(
+            cx - 91,
+            235,
+            182,
+            53,
+            en("Cross-attention", "跨图 cross-attention"),
+            color,
+            ("Q ← " + branch + "     K, V ← " + ("R" if branch == "L" else "L")),
+        )
+        f.txt(cx - 12, 201, "Q", 13, color, 650, "end")
+    f.seg(175, 178, 313, 232, blue, 2, tip=True)
+    f.seg(315, 178, 177, 232, "white", 6)
+    f.seg(315, 178, 177, 232, green, 2, tip=True)
+    f.txt(207, 189, "K, V", 12, blue, 600)
+    f.txt(253, 189, "K, V", 12, "#307e68", 600)
+    f.rect(483, 69, 179, 219, "#eaf2f3", 7)
+    f.txt(498, 95, en("One fusion block", "一个融合层"), 15, ink, 650)
+    lines = [
+        en("Combine context", "先在每张图内汇总"),
+        en("within each image.", "各个位置的信息。"),
+        en("Then read keys and", "再用本图的 Q 读取"),
+        en("values from the", "另一张图提供的"),
+        en("other image.", "K 和 V。"),
+    ]
+    for row, (y, t) in enumerate(zip([123, 144, 176, 197, 218], lines)):
+        f.txt(498, y, t, 13, slate)
+    f.seg(499, 235, 644, 235, "#cadcdd")
+    f.txt(498, 257, en("DP · 2 blocks", "DP 用 2 层融合"), 13, ink, 600)
+    f.txt(498, 276, en("8 heads per block", "每层 8 个注意力头"), 12, slate)
+    f.seg(111, 288, 111, 303, slate, 1.4)
+    f.seg(379, 288, 379, 303, slate, 1.4)
+    f.seg(111, 303, 379, 303, slate, 1.4)
+    f.arrow(245, 303, 245, 320)
+    f.box(
+        20,
+        323,
+        271,
+        49,
+        en("Fused view", "融合后的视角特征"),
+        blue,
+        en("Projection at the end of the stack", "通过各层 MLP 与最终投影"),
+    )
+    f.arrow(293, 347, 315, 347)
+    f.box(
+        318,
+        323,
+        344,
+        49,
+        en("Policy input", "策略输入"),
+        slate,
+        en("DP conditioning or VLA visual tokens", "用作 DP 的条件或 VLA 的视觉 token"),
+    )
+    f.save()
+
+
+def fig_matched():
+    # Matched simulated success rates reported in StereoPolicy, arXiv:2605.09989v3, Table 7.
+    # Same camera pair and wrist inputs. Each row compares two separately trained variants.
+    rows = [
+        ("ToolHang", 100, 64, 82, 62, 94),
+        ("Square", 100, 78, 82, 76, 88),
+        ("PourWater", 200, 42, 60, 50, 70),
+    ]
+    f = SVG(
+        "matched",
+        374,
+        en("How much does the right image improve task success?", "加入真实右图，任务成功率提高多少"),
+    )
+    f.txt(
+        18,
+        54,
+        en(
+            "StereoPolicy · Table 7    /    Simulation · three seeds per setting",
+            "StereoPolicy 表 7　仿真闭环成功率，每组取 3 个训练种子的均值",
+        ),
+        13,
+        slate,
+    )
+    f.dot(24, 79, 4.7, "white", slate)
+    f.txt(37, 84, en("L,L · duplicate left", "L,L · 复制左图"), 13, ink, 500)
+    f.dot(236, 79, 5, slate)
+    f.txt(248, 84, en("L,R · left and right", "L,R · 真实左右图"), 13, ink, 500)
+    f.txt(659, 84, en("Change (pp)", "变化（百分点）"), 13, ink, 600, "end")
+    X = lambda val: 260 + (val - 30) * 4.34
+    for v in (30, 50, 70, 90, 100):
+        f.txt(X(v), 110, f"{v}%", 12, slate, 400, "middle")
+        f.seg(X(v), 116, X(v), 347, line, 1)
+    for i, (name, count, a, b, c, d) in enumerate(rows):
+        y = 144 + i * 81
+        if i > 0:
+            f.seg(18, y - 26, 662, y - 26, line)
+        f.txt(18, y + 4, name, 14, ink, 650)
+        f.txt(18, y + 26, str(count) + en(" demos", " 条示教"), 12, muted)
+        for j, (lo, hi, color, lab) in enumerate(
+            [(a, b, blue, "Joint attention"), (c, d, "#307e68", "Stereo Transformer")]
+        ):
+            pos = y + j * 29
+            f.txt(117, pos + 4, lab, 12.7, color, 600)
+            f.seg(X(lo), pos, X(hi), pos, color, 2.5)
+            f.dot(X(lo), pos, 4.5, "white", color)
+            f.dot(X(hi), pos, 5, color)
+            f.txt(X(lo) - 9, pos + 4, str(lo), 13, color, 600, "end")
+            f.txt(X(hi) + 9, pos + 4, str(hi), 13, color, 600)
+            f.txt(628, pos + 5, "+" + str(hi - lo), 15, color, 650, "middle")
+    f.save()
+
+
+def fig_queries():
+    # First frame of eight held-out episodes. Both queries come from the same forward pass.
+    stats = j("query_summary.json")["summary"]["e60"]
+    f = SVG(
+        "queries",
+        351,
+        en(
+            "Does the right image respond to a different left query?",
+            "左图的查询位置改变后，右图关注的位置会变吗",
+        ),
+    )
+    f.txt(
+        18,
+        54,
+        en(
+            "Stereo Transformer · 60 epochs · Mean rank among 48 right positions",
+            "Stereo Transformer 训练 60 轮，观察右图目标格子在 48 个位置中的平均排名",
+        ),
+        13,
+        slate,
+    )
+    f.legend(23, 83, blue, en("Query the same object on the left", "在左图查询同一物体"))
+    f.legend(366, 83, "#b55d4c", en("Query the other object", "在左图查询另一物体"))
+    f.txt(18, 117, en("Right target", "右图目标"), 13, slate, 550)
+    f.txt(133, 117, en("Layer", "层"), 13, slate, 550)
+    X = lambda rank: 229 + 41 * (rank - 1)
+    for n in (1, 3, 5, 7, 9, 11):
+        f.txt(X(n), 117, str(n), 12, slate, 500, "middle")
+        f.seg(X(n), 125, X(n), 291, line, 1)
+    for row, (key, tag) in enumerate(
+        [("bowl", en("Bowl rim", "蓝碗上沿")), ("plate", en("Plate center", "白盘中心"))]
+    ):
+        y = 148 + 87 * row
+        f.txt(18, y + 23, tag, 14, ink, 650)
+        if row:
+            f.seg(18, y - 27, 660, y - 27, line)
+        for h in [0, 1]:
+            k = stats[str(h) + "_" + key]
+            a, b = k["rank"], k["cross"]
+            assert 1 <= a <= b <= 11
+            loc = y + 36 * h
+            f.txt(145, loc + 5, str(h + 1), 14, ink, 650, "middle")
+            f.seg(X(a), loc, X(b), loc, "#bacacc", 2.2)
+            f.dot(X(a), loc, 5, blue)
+            f.dot(X(b), loc, 5, red)
+            f.txt(X(a) - 11, loc + 5, f"{a:.1f}", 13, blue, 600, "end")
+            f.txt(X(b) + 11, loc + 5, f"{b:.1f}", 13, red, 600)
+    f.txt(
+        18,
+        314,
+        en(
+            "A smaller rank means more attention relative to the other positions.",
+            "排名越接近 1，目标格子分到的注意力相对越高。",
+        ),
+        13,
+        ink,
+        500,
+    )
+    f.txt(
+        18,
+        336,
+        en(
+            "Same frames and weights · eight episodes, three seeds · eight heads averaged before ranking",
+            "画面和模型权重固定，先平均 8 个头的注意力，再对 8 个回合和 3 个种子的排名取平均。",
+        ),
+        12.5,
+        slate,
+    )
+    f.save()
+
+
 for zh in [False, True]:
     for fn in [
+        fig_method,
+        fig_matched,
+        fig_queries,
         fig_feature,
         fig_swap,
         fig_stages,

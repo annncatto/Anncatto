@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 351" width="680" height="351" role="img"><title>左图的查询位置改变后，右图关注的位置会变吗</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="351.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">左图的查询位置改变后，右图关注的位置会变吗</text>
+<text x="18.00" y="54.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">Stereo Transformer 训练 60 轮，观察右图目标格子在 48 个位置中的平均排名</text>
+<circle cx="23.00" cy="79.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="33.00" y="83.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">在左图查询同一物体</text>
+<circle cx="366.00" cy="79.00" r="4" fill="#b55d4c" stroke="none" stroke-width="1.5"/>
+<text x="376.00" y="83.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">在左图查询另一物体</text>
+<text x="18.00" y="117.00" font-size="13" font-weight="550" fill="#556b73" text-anchor="start">右图目标</text>
+<text x="133.00" y="117.00" font-size="13" font-weight="550" fill="#556b73" text-anchor="start">层</text>
+<text x="229.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">1</text>
+<path d="M229.00,125.00 L229.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="311.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">3</text>
+<path d="M311.00,125.00 L311.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="393.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">5</text>
+<path d="M393.00,125.00 L393.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="475.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">7</text>
+<path d="M475.00,125.00 L475.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="557.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">9</text>
+<path d="M557.00,125.00 L557.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="639.00" y="117.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">11</text>
+<path d="M639.00,125.00 L639.00,291.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="18.00" y="171.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="start">蓝碗上沿</text>
+<text x="145.00" y="153.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="middle">1</text>
+<path d="M271.71,148.00 L322.96,148.00" stroke="#bacacc" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="271.71" cy="148.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<circle cx="322.96" cy="148.00" r="5" fill="#b55d4c" stroke="none" stroke-width="1.5"/>
+<text x="260.71" y="153.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">2.0</text>
+<text x="333.96" y="153.00" font-size="13" font-weight="600" fill="#b55d4c" text-anchor="start">3.3</text>
+<text x="145.00" y="189.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="middle">2</text>
+<path d="M271.71,184.00 L398.12,184.00" stroke="#bacacc" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="271.71" cy="184.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<circle cx="398.12" cy="184.00" r="5" fill="#b55d4c" stroke="none" stroke-width="1.5"/>
+<text x="260.71" y="189.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">2.0</text>
+<text x="409.12" y="189.00" font-size="13" font-weight="600" fill="#b55d4c" text-anchor="start">5.1</text>
+<text x="18.00" y="258.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="start">白盘中心</text>
+<path d="M18.00,208.00 L660.00,208.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="145.00" y="240.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="middle">1</text>
+<path d="M422.04,235.00 L483.54,235.00" stroke="#bacacc" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="422.04" cy="235.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<circle cx="483.54" cy="235.00" r="5" fill="#b55d4c" stroke="none" stroke-width="1.5"/>
+<text x="411.04" y="240.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">5.7</text>
+<text x="494.54" y="240.00" font-size="13" font-weight="600" fill="#b55d4c" text-anchor="start">7.2</text>
+<text x="145.00" y="276.00" font-size="14" font-weight="650" fill="#273b43" text-anchor="middle">2</text>
+<path d="M391.29,271.00 L606.54,271.00" stroke="#bacacc" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="391.29" cy="271.00" r="5" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<circle cx="606.54" cy="271.00" r="5" fill="#b55d4c" stroke="none" stroke-width="1.5"/>
+<text x="380.29" y="276.00" font-size="13" font-weight="600" fill="#237ab2" text-anchor="end">5.0</text>
+<text x="617.54" y="276.00" font-size="13" font-weight="600" fill="#b55d4c" text-anchor="start">10.2</text>
+<text x="18.00" y="314.00" font-size="13" font-weight="500" fill="#273b43" text-anchor="start">排名越接近 1，目标格子分到的注意力相对越高。</text>
+<text x="18.00" y="336.00" font-size="12.5" font-weight="400" fill="#556b73" text-anchor="start">画面和模型权重固定，先平均 8 个头的注意力，再对 8 个回合和 3 个种子的排名取平均。</text>
+</svg>
