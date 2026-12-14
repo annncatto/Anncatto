@@ -1,5 +1,5 @@
 <h2 id="controlled-curves"><span lang="en">Controlled training and validation curves</span><span lang="zh-CN">受控对照训练曲线</span></h2>
-<div class="bilingual"><p lang="en">Each comparison below varies a single factor; hollow circles mark each run's minimum validation loss.</p><p lang="zh-CN">以下四组对照曲线每次只变动单一因素；空心圆环标出各组最低验证损失。</p></div>
+<div class="bilingual"><p lang="en">Hollow circles mark the minimum validation loss of each run. The camera comparison includes two robot configurations.</p><p lang="zh-CN">空心圆标出每次训练的最低验证损失。比较相机配置时，两组记录分别来自 Pro 与 EDU。</p></div>
 
 <h3 id="curves-merged"><span lang="en">Single-batch vs. Merged-batch</span><span lang="zh-CN">单批训练与合并训练</span></h3>
 {{pickup:curves}}
@@ -11,7 +11,7 @@
 
 <h3 id="curves-views"><span lang="en">Mono-front (2-cam) vs. Stereo-front (3-cam)</span><span lang="zh-CN">单目前视与双目前视</span></h3>
 {{pickup:curves_views}}
-<div class="bilingual"><p lang="en">Within both SmolVLA and AM-ACT independently, 2-cam mono (<code class="pk-ds">bowl_mono_b12</code>) maintains lower validation loss throughout training and achieves equal or lower aligned 50-step physical MAE than 3-cam stereo (<code class="pk-ds">bowl_stereo_b12</code>). Because the two camera rigs live on Pro and EDU units respectively, hardware differences remain coupled here and are decoupled on the same robot below.</p><p lang="zh-CN">在 SmolVLA 与 AM-ACT 各自内部，2 相机单目（<code class="pk-ds">bowl_mono_b12</code>）全程保持更低的验证损失，对齐 50 步物理 MAE 也持平或优于 3 相机双目（<code class="pk-ds">bowl_stereo_b12</code>）。由于两套视角分别对应 Pro 与 EDU 机型，硬件差异的影响将在下文同本体消融中单独剥离。</p></div>
+<div class="bilingual"><p lang="en">The centered front and wrist configuration on Pro had lower validation loss over much of training. EDU used a left and right front pair with the same type of wrist view. To isolate the value of the right image, we <a href="/notes/pickup-stereo/#paired-training">retrained on the same EDU episodes</a> with both input configurations.</p><p lang="zh-CN">Pro 用居中前视和左腕相机，EDU 用左右前视和左腕相机。Pro 这组记录在多数训练阶段的验证损失较低。为单独检验右图的作用，我们在<a href="/notes/pickup-stereo/#paired-training">同一批 EDU 记录上重新训练</a>，让两组只在第二路前视输入上有区别。</p></div>
 
 <h3 id="curves-precision"><span lang="en">Precision parity: BF16 AMP vs. Strict FP32</span><span lang="zh-CN">混合精度对照：BF16 AMP 与严格 FP32</span></h3>
 {{pickup:curves_precision}}

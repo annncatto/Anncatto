@@ -11,7 +11,7 @@
 
 {{pickup:lift}}
 
-<div class="pk-flow"><span lang="en"><strong>Workflow:</strong> Epoch budget (10–25 ep SmolVLA · 30–60 ep AM-ACT) → Rank by aligned physical MAE → Multi-batch varied data + zero-motion screening → Centered 2-cam + FP32 master / BF16 AMP → ±2–5 logged soft clamp + 15-step (0.50 s) execution</span><span lang="zh-CN"><strong>单卡训练与部署主线：</strong>按有效轮数定预算（SmolVLA 10–25 轮 · AM-ACT 30–60 轮）→ 按对齐物理 MAE 选型 → 多批变化采数与静止回合筛查 → 居中 2 相机 + FP32 主权重 / BF16 AMP → ±2–5 有记录软限幅 + 15 步（0.50 s）执行窗口</span></div>
+<div class="pk-flow"><span lang="en"><strong>Workflow:</strong> Epoch budget (10–25 ep SmolVLA · 30–60 ep AM-ACT) → Rank by aligned physical MAE → Multi-batch varied data + zero-motion screening → Paired camera tests + FP32 master / BF16 AMP → ±2–5 logged soft clamp + 15-step (0.50 s) execution</span><span lang="zh-CN"><strong>单卡训练与部署主线：</strong>按有效轮数定预算（SmolVLA 10–25 轮 · AM-ACT 30–60 轮）→ 按对齐物理 MAE 选型 → 多批变化采数与静止回合筛查 → 配对检验前视配置 + FP32 主权重 / BF16 AMP → ±2–5 有记录软限幅 + 15 步（0.50 s）执行窗口</span></div>
 
 <div class="sv-finding">
 <strong class="sv-point-title"><span lang="en">Evidence boundaries</span><span lang="zh-CN">证据边界</span></strong>
