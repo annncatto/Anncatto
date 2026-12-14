@@ -1875,3 +1875,34 @@ code.pk-ds{display:inline-block;white-space:nowrap;padding:.05em .42em;border-ra
 .pk-flow{margin:16px 0 20px;padding:10px 15px;border:1px solid #d6e3e6;border-radius:7px;background:#f6fafb;font-size:13.8px;line-height:1.7;color:#273b43}
 .pk-tip{margin:16px 0 22px;padding:11px 15px;border-left:3px solid #4b9c80;background:#eef6f1;border-radius:0 6px 6px 0;font-size:14.2px;line-height:1.72;color:#273b43}
 .pk-tip p{margin:0}
+
+/* Pickup • local feature correspondence and paired policy measurements. */
+.pickup-stereo [hidden] {display:none!important}
+.pickup-stereo .pair-tools {display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 12px;font-size:14px}
+.pickup-stereo .pair-tools :is(select,button) {font:inherit;padding:5px 12px;color:#273b43;background:white;border:1px solid #b5cccd;border-radius:6px;cursor:pointer}
+.pickup-stereo .pair-tools :is(button,select):hover {border-color:#237ab2}
+.pickup-stereo .pair-tools button:disabled {cursor:wait;opacity:.7}
+.pickup-stereo .pair-tools input {max-width:90px;vertical-align:middle;accent-color:#237ab2}
+.pickup-stereo .pair-tools [data-pair-toggle] {background:#273b43;color:white}
+.pickup-stereo [data-pair-status] {font-size:13px;line-height:1.5;font-variant-numeric:tabular-nums}
+.pickup-stereo [data-pair-demo] {background:#f8fbfa;padding:10px;border-radius:9px}
+.pickup-stereo .pair-images {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pickup-stereo canvas {display:block;width:100%;height:auto}
+.pickup-stereo .pair-images canvas {border-radius:5px}
+.pickup-stereo canvas[data-pair-left] {cursor:crosshair;touch-action:manipulation}
+.pickup-stereo [data-pair-values] {display:block;margin:10px 0;white-space:normal;overflow-wrap:anywhere;font-size:12px}
+.pickup-stereo [data-pair-demo] p {margin:0 0 8px;color:#556b73;font-size:14px}
+.pickup-stereo .sv-eval-figure {margin:24px 0}
+.pickup-stereo .pair-graphic img {display:block;width:100%;height:auto}
+.pickup-stereo figcaption {margin-top:8px;text-align:left;line-height:1.65;color:#556b73}
+.pickup-stereo .sv-table {max-width:100%;overflow-x:auto}
+.pickup-stereo .sv-table table {min-width:0;width:100%;font-variant-numeric:tabular-nums}
+.pickup-stereo .sv-table :is(th,td):not(:first-child) {text-align:right}
+.pickup-stereo .sv-table :is(th,td) {white-space:normal;min-width:0}
+.pickup-stereo [data-pair]:has([data-pair-demo]:not([hidden])) [data-enlarge-figure] {display:none}
+@media(max-width:540px){
+  .pickup-stereo .pair-images {grid-template-columns:1fr}
+  .pickup-stereo .sv-table :is(th,td) {padding:7px 5px}
+  .pickup-stereo .pair-tools {font-size:13px;gap:6px}
+  .pickup-stereo .pair-tools :is(button,select) {padding:5px 8px}
+}

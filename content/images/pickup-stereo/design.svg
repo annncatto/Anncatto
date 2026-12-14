@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 355" width="680" height="355" role="img"><title>Diffusion Policy · where the two views meet</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="355.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">Diffusion Policy · where the two views meet</text>
+<text x="18.00" y="54.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">One encoder per image, with shared weights. Keep spatial positions until fusion.</text>
+<rect x="18.00" y="70.00" width="110.00" height="56.00" rx="6" fill="white" stroke="#556b73" />
+<text x="73.00" y="93.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">Inputs</text>
+<text x="73.00" y="113.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">L,L  /  L,R</text>
+<rect x="163.00" y="70.00" width="220.00" height="56.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="273.00" y="93.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">ResNet-18 + DINOv2</text>
+<text x="273.00" y="113.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">48 tokens per image</text>
+<rect x="421.00" y="70.00" width="241.00" height="56.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="541.50" y="93.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">Two Transformer blocks</text>
+<text x="541.50" y="113.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">8 heads · 2D RoPE</text>
+<path d="M130.00,98.00 L159.00,98.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M385.00,98.00 L417.00,98.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="18.00" y="146.00" width="644.00" height="34.00" rx="5" fill="white" stroke="#dce9e9" />
+<text x="30.00" y="168.00" font-size="13.3" font-weight="600" fill="#273b43" text-anchor="start">Independent</text>
+<text x="297.00" y="168.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="middle">L → L     R → R</text>
+<path d="M407.00,163.00 L445.00,163.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="550.00" y="168.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">L → L     R → R</text>
+<rect x="18.00" y="186.00" width="644.00" height="34.00" rx="5" fill="white" stroke="#dce9e9" />
+<text x="30.00" y="208.00" font-size="13.3" font-weight="600" fill="#273b43" text-anchor="start">Joint attention</text>
+<text x="297.00" y="208.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="middle">L + R, one sequence</text>
+<path d="M407.00,203.00 L445.00,203.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="550.00" y="208.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">L + R, one sequence</text>
+<rect x="18.00" y="226.00" width="644.00" height="34.00" rx="5" fill="#e6f2ee" stroke="#dce9e9" />
+<text x="30.00" y="248.00" font-size="13.3" font-weight="600" fill="#273b43" text-anchor="start">Stereo Transformer</text>
+<text x="297.00" y="248.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="middle">L → L     R → R</text>
+<path d="M407.00,243.00 L445.00,243.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="550.00" y="248.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">L → R     R → L</text>
+<rect x="18.00" y="281.00" width="162.00" height="54.00" rx="6" fill="white" stroke="#4b9c80" />
+<text x="99.00" y="303.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">Front pair</text>
+<text x="99.00" y="323.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">128 features</text>
+<text x="197.00" y="313.00" font-size="18" font-weight="500" fill="#556b73" text-anchor="middle">+</text>
+<rect x="216.00" y="281.00" width="205.00" height="54.00" rx="6" fill="white" stroke="#556b73" />
+<text x="318.50" y="303.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">Wrist + robot state</text>
+<text x="318.50" y="323.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">128 + 7 features</text>
+<path d="M426.00,308.00 L466.00,308.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<rect x="470.00" y="281.00" width="192.00" height="54.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="566.00" y="303.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">U-Net</text>
+<text x="566.00" y="323.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">2 inputs · 16 actions</text>
+</svg>

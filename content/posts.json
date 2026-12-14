@@ -1,5 +1,16 @@
 [
   {
+    "slug": "pickup-stereo",
+    "title": "Pickup · 机器人如何判断盘子远近",
+    "titleEn": "Pickup · How a policy locates the target plate",
+    "description": "把白盘从近处移到远处，SmolVLA 和 AM-ACT 会怎样调整放碗动作？从局部视觉特征到动作专家，再用同一批示教训练 Diffusion Policy，分开检验右图的作用与双目匹配的收益。",
+    "descriptionEn": "We move the plate between two distances, trace the response through SmolVLA and AM-ACT, and train matched diffusion policies to separate the effect of a second image from that of stereo matching.",
+    "date": "2026-12-14",
+    "source": "Pickup & 双目视觉.html",
+    "module": "pickup-stereo",
+    "sections": []
+  },
+  {
     "slug": "smolvla-pickup-datasets",
     "title": "Pickup",
     "titleEn": "Pickup",

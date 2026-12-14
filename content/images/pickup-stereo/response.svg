@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 287" width="680" height="287" role="img"><title>How far the predicted release pose moves toward the new target</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="287.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">How far the predicted release pose moves toward the new target</text>
+<text x="18.00" y="53.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">100% = the near-to-far demonstration gap</text>
+<circle cx="443.00" cy="49.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="453.00" y="53.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">SmolVLA</text>
+<circle cx="551.00" cy="49.00" r="4" fill="#4b9c80" stroke="none" stroke-width="1.5"/>
+<text x="561.00" y="53.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">AM-ACT</text>
+<path d="M149.00,77.00 L149.00,255.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="149.00" y="74.00" font-size="11.8" font-weight="400" fill="#61747b" text-anchor="middle">0%</text>
+<path d="M262.25,77.00 L262.25,255.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="262.25" y="74.00" font-size="11.8" font-weight="400" fill="#61747b" text-anchor="middle">25%</text>
+<path d="M375.50,77.00 L375.50,255.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="375.50" y="74.00" font-size="11.8" font-weight="400" fill="#61747b" text-anchor="middle">50%</text>
+<path d="M488.75,77.00 L488.75,255.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="488.75" y="74.00" font-size="11.8" font-weight="400" fill="#61747b" text-anchor="middle">75%</text>
+<path d="M602.00,77.00 L602.00,255.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="602.00" y="74.00" font-size="11.8" font-weight="400" fill="#61747b" text-anchor="middle">100%</text>
+<text x="18.00" y="110.00" font-size="14" font-weight="550" fill="#273b43" text-anchor="start">Left only</text>
+<rect x="149.00" y="88.00" width="327.08" height="14.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="483.08" y="99.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">72.2%</text>
+<rect x="149.00" y="109.00" width="203.00" height="14.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="359.00" y="120.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">44.8%</text>
+<text x="18.00" y="171.00" font-size="14" font-weight="550" fill="#273b43" text-anchor="start">Right only</text>
+<rect x="149.00" y="149.00" width="49.44" height="14.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="205.44" y="160.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">10.9%</text>
+<rect x="149.00" y="170.00" width="227.43" height="14.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="383.43" y="181.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">50.2%</text>
+<text x="18.00" y="232.00" font-size="14" font-weight="550" fill="#273b43" text-anchor="start">Both fronts</text>
+<rect x="149.00" y="210.00" width="376.63" height="14.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="532.63" y="221.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">83.1%</text>
+<rect x="149.00" y="231.00" width="399.31" height="14.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="555.31" y="242.50" font-size="13" font-weight="600" fill="#273b43" text-anchor="start">88.1%</text>
+<text x="18.00" y="272.00" font-size="12.5" font-weight="400" fill="#556b73" text-anchor="start">Single-view swaps deliberately put the two front views in conflict.</text>
+</svg>

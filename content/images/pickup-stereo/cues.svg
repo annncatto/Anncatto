@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 374" width="680" height="374" role="img"><title>Separating the changes in the plate image</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="374.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">Separating the changes in the plate image</text>
+<text x="18.00" y="55.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">Observed changes · release shift as a fraction of the pose gap</text>
+<circle cx="447.00" cy="51.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="457.00" y="55.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">SmolVLA</text>
+<circle cx="550.00" cy="51.00" r="4" fill="#4b9c80" stroke="none" stroke-width="1.5"/>
+<text x="560.00" y="55.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">AM-ACT</text>
+<text x="18.00" y="92.00" font-size="13.5" font-weight="550" fill="#273b43" text-anchor="start">Vertical position</text>
+<rect x="174.00" y="73.00" width="424.25" height="12.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="604.25" y="83.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">63.1%</text>
+<rect x="174.00" y="90.00" width="225.74" height="12.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="405.74" y="100.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">33.6%</text>
+<text x="18.00" y="137.00" font-size="13.5" font-weight="550" fill="#273b43" text-anchor="start">Horizontal position</text>
+<rect x="174.00" y="118.00" width="86.11" height="12.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="266.11" y="128.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">12.8%</text>
+<rect x="174.00" y="135.00" width="11.04" height="12.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="191.04" y="145.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">1.6%</text>
+<text x="18.00" y="182.00" font-size="13.5" font-weight="550" fill="#273b43" text-anchor="start">Apparent size</text>
+<rect x="174.00" y="163.00" width="94.73" height="12.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="274.73" y="173.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">14.1%</text>
+<rect x="174.00" y="180.00" width="84.72" height="12.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="264.72" y="190.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">12.6%</text>
+<text x="18.00" y="227.00" font-size="13.5" font-weight="550" fill="#273b43" text-anchor="start">L–R separation</text>
+<rect x="174.00" y="208.00" width="33.35" height="12.00" rx="2" fill="#237ab2" stroke="none" />
+<text x="213.35" y="218.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">5.0%</text>
+<rect x="174.00" y="225.00" width="3.07" height="12.00" rx="2" fill="#4b9c80" stroke="none" />
+<text x="183.07" y="235.50" font-size="12.5" font-weight="550" fill="#273b43" text-anchor="start">0.5%</text>
+<path d="M18.00,247.00 L662.00,247.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="18.00" y="272.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="start">Matched 4-pixel movements per eye · mean absolute change in joint targets</text>
+<text x="214.00" y="297.00" font-size="12.5" font-weight="500" fill="#556b73" text-anchor="middle">Both horizontal</text>
+<text x="214.00" y="323.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.53</text>
+<text x="214.00" y="350.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.22</text>
+<text x="385.00" y="297.00" font-size="12.5" font-weight="500" fill="#556b73" text-anchor="middle">Both vertical</text>
+<text x="385.00" y="323.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.60</text>
+<text x="385.00" y="350.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.23</text>
+<text x="556.00" y="297.00" font-size="12.5" font-weight="500" fill="#556b73" text-anchor="middle">Opposite horizontal</text>
+<text x="556.00" y="323.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.53</text>
+<text x="556.00" y="350.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">0.21</text>
+<circle cx="24.00" cy="319.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="34.00" y="323.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">SmolVLA</text>
+<circle cx="24.00" cy="346.00" r="4" fill="#4b9c80" stroke="none" stroke-width="1.5"/>
+<text x="34.00" y="350.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">AM-ACT</text>
+</svg>

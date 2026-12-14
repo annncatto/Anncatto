@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 440" width="680" height="440" role="img"><title>SmolVLA 如何把盘位信息传给动作专家</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="440.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">SmolVLA 如何把盘位信息传给动作专家</text>
+<text x="18.00" y="52.00" font-size="12.6" font-weight="400" fill="#556b73" text-anchor="start">原图和换盘图各计算一次。在相同的一组动作噪声下，分别做两种干预。</text>
+<rect x="18.00" y="64.00" width="160.00" height="32.00" rx="6" fill="white" stroke="#237ab2" />
+<text x="98.00" y="85.00" font-size="13" font-weight="600" fill="#273b43" text-anchor="middle">左图 · 64 tokens</text>
+<rect x="18.00" y="108.00" width="160.00" height="32.00" rx="6" fill="white" stroke="#4b9c80" />
+<text x="98.00" y="129.00" font-size="13" font-weight="600" fill="#273b43" text-anchor="middle">右图 · 64 tokens</text>
+<path d="M97.00,96.00 L97.00,108.00" stroke="#556b73" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M92.00,106.00 L102.00,98.00" stroke="#b55d4c" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M92.00,98.00 L102.00,106.00" stroke="#b55d4c" stroke-width="2.4" stroke-linecap="round"/>
+<rect x="230.00" y="74.00" width="183.00" height="56.00" rx="6" fill="white" stroke="#556b73" />
+<text x="321.50" y="97.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">K/V 缓存</text>
+<text x="321.50" y="117.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">16 层</text>
+<rect x="465.00" y="74.00" width="197.00" height="56.00" rx="6" fill="white" stroke="#556b73" />
+<text x="563.50" y="97.00" font-size="14" font-weight="600" fill="#273b43" text-anchor="middle">动作专家</text>
+<text x="563.50" y="117.00" font-size="12" font-weight="400" fill="#556b73" text-anchor="middle">10 步去噪</text>
+<path d="M180.00,80.00 L226.00,87.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M180.00,124.00 L226.00,117.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<path d="M414.00,102.00 L461.00,102.00" stroke="#556b73" stroke-width="1.35" stroke-linecap="round" marker-end="url(#ar)"/>
+<text x="18.00" y="163.00" font-size="14" font-weight="550" fill="#273b43" text-anchor="start">1　编码观测时，屏蔽左右前视 token 之间的直接注意力。</text>
+<text x="37.00" y="182.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">屏蔽前后，放碗姿态沿示教方向分别移动 83.37% 和 83.36%。</text>
+<text x="18.00" y="207.00" font-size="14" font-weight="550" fill="#273b43" text-anchor="start">2　动作专家去噪时，只把指定层的 K、V 换成换盘图对应的值。</text>
+<text x="37.00" y="227.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">其余层继续用原图缓存。下图按代码从第 0 层开始编号。</text>
+<path d="M52.00,350.00 L660.00,350.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="43.00" y="354.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="end">0%</text>
+<path d="M52.00,300.05 L660.00,300.05" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="43.00" y="304.05" font-size="12" font-weight="400" fill="#61747b" text-anchor="end">15%</text>
+<path d="M52.00,250.10 L660.00,250.10" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="43.00" y="254.10" font-size="12" font-weight="400" fill="#61747b" text-anchor="end">30%</text>
+<rect x="61.00" y="350.00" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="71.00" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">0</text>
+<rect x="98.95" y="299.62" width="20.00" height="50.38" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="108.95" y="292.62" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">15.1</text>
+<text x="108.95" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">1</text>
+<rect x="136.90" y="349.56" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="146.90" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">2</text>
+<rect x="174.85" y="292.79" width="20.00" height="57.21" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="184.85" y="285.79" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">17.2</text>
+<text x="184.85" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">3</text>
+<rect x="212.80" y="349.99" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="222.80" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">4</text>
+<rect x="250.75" y="250.41" width="20.00" height="99.59" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="260.75" y="243.41" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">29.9</text>
+<text x="260.75" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">5</text>
+<rect x="288.70" y="349.87" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="298.70" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">6</text>
+<rect x="326.65" y="344.02" width="20.00" height="5.98" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="336.65" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">7</text>
+<rect x="364.60" y="350.00" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="374.60" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">8</text>
+<rect x="402.55" y="335.14" width="20.00" height="14.86" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="412.55" y="328.14" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">4.5</text>
+<text x="412.55" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">9</text>
+<rect x="440.50" y="350.00" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="450.50" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">10</text>
+<rect x="478.45" y="349.98" width="20.00" height="0.90" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="488.45" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">11</text>
+<rect x="516.40" y="350.00" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="526.40" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">12</text>
+<rect x="554.35" y="306.63" width="20.00" height="43.37" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="564.35" y="299.63" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">13.0</text>
+<text x="564.35" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">13</text>
+<rect x="592.30" y="350.00" width="20.00" height="0.90" rx="1.5" fill="#4b9c80" stroke="none" />
+<text x="602.30" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">14</text>
+<rect x="630.25" y="342.72" width="20.00" height="7.28" rx="1.5" fill="#237ab2" stroke="none" />
+<text x="640.25" y="370.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">15</text>
+<circle cx="58.00" cy="392.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="68.00" y="396.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">Cross-attention</text>
+<circle cx="253.00" cy="392.00" r="4" fill="#4b9c80" stroke="none" stroke-width="1.5"/>
+<text x="263.00" y="396.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">联合 self-attention</text>
+<text x="18.00" y="422.00" font-size="12.3" font-weight="400" fill="#61747b" text-anchor="start">每根柱子都来自一次单层替换。多层共同作用时，响应可能互相影响。</text>
+</svg>

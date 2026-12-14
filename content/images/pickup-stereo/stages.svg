@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 326" width="680" height="326" role="img"><title>A plate swap changes the next 15 targets most during transport</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="326.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">A plate swap changes the next 15 targets most during transport</text>
+<text x="18.00" y="54.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">Change in six-joint MAE · 15 steps</text>
+<circle cx="443.00" cy="50.00" r="4" fill="#237ab2" stroke="none" stroke-width="1.5"/>
+<text x="453.00" y="54.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">SmolVLA</text>
+<circle cx="551.00" cy="50.00" r="4" fill="#4b9c80" stroke="none" stroke-width="1.5"/>
+<text x="561.00" y="54.00" font-size="13" font-weight="500" fill="#556b73" text-anchor="start">AM-ACT</text>
+<rect x="401.00" y="66.00" width="84.00" height="184.00" rx="6" fill="#e8f1f4" stroke="none" />
+<path d="M42.00,229.00 L662.00,229.00" stroke="#61747b" stroke-width="1.3" stroke-linecap="round"/>
+<text x="32.00" y="233.00" font-size="12" font-weight="500" fill="#61747b" text-anchor="end">0</text>
+<path d="M42.00,175.00 L662.00,175.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="32.00" y="179.00" font-size="12" font-weight="500" fill="#61747b" text-anchor="end">2</text>
+<path d="M42.00,121.00 L662.00,121.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="32.00" y="125.00" font-size="12" font-weight="500" fill="#61747b" text-anchor="end">4</text>
+<rect x="51.50" y="229.00" width="22.00" height="1.76" rx="2" fill="#237ab2" stroke="none" />
+<text x="62.50" y="244.00" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">-0.1</text>
+<rect x="80.50" y="222.86" width="22.00" height="6.14" rx="2" fill="#4b9c80" stroke="none" />
+<text x="91.50" y="216.86" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">0.2</text>
+<text x="77.00" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">Start</text>
+<rect x="143.00" y="216.27" width="22.00" height="12.73" rx="2" fill="#237ab2" stroke="none" />
+<text x="154.00" y="210.27" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">0.5</text>
+<rect x="172.00" y="196.76" width="22.00" height="32.24" rx="2" fill="#4b9c80" stroke="none" />
+<text x="183.00" y="190.76" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">1.2</text>
+<text x="168.50" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">−0.5 s</text>
+<text x="168.50" y="281.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="middle">to grasp</text>
+<rect x="234.50" y="219.90" width="22.00" height="9.10" rx="2" fill="#237ab2" stroke="none" />
+<text x="245.50" y="213.90" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">0.3</text>
+<rect x="263.50" y="184.80" width="22.00" height="44.20" rx="2" fill="#4b9c80" stroke="none" />
+<text x="274.50" y="178.80" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">1.6</text>
+<text x="260.00" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">Grasp</text>
+<rect x="326.00" y="178.50" width="22.00" height="50.50" rx="2" fill="#237ab2" stroke="none" />
+<text x="337.00" y="172.50" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">1.9</text>
+<rect x="355.00" y="170.07" width="22.00" height="58.93" rx="2" fill="#4b9c80" stroke="none" />
+<text x="366.00" y="164.07" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">2.2</text>
+<text x="351.50" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">+8 frames</text>
+<text x="351.50" y="281.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="middle">after grasp</text>
+<rect x="417.50" y="105.78" width="22.00" height="123.22" rx="2" fill="#237ab2" stroke="none" />
+<text x="428.50" y="99.78" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">4.56</text>
+<rect x="446.50" y="94.77" width="22.00" height="134.23" rx="2" fill="#4b9c80" stroke="none" />
+<text x="457.50" y="88.77" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">4.97</text>
+<text x="443.00" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">−1.0 s</text>
+<text x="443.00" y="281.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="middle">to release</text>
+<rect x="509.00" y="117.28" width="22.00" height="111.72" rx="2" fill="#237ab2" stroke="none" />
+<text x="520.00" y="111.28" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">4.1</text>
+<rect x="538.00" y="143.21" width="22.00" height="85.79" rx="2" fill="#4b9c80" stroke="none" />
+<text x="549.00" y="137.21" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">3.2</text>
+<text x="534.50" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">−0.5 s</text>
+<text x="534.50" y="281.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="middle">to release</text>
+<rect x="600.50" y="150.21" width="22.00" height="78.79" rx="2" fill="#237ab2" stroke="none" />
+<text x="611.50" y="144.21" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">2.9</text>
+<rect x="629.50" y="183.53" width="22.00" height="45.47" rx="2" fill="#4b9c80" stroke="none" />
+<text x="640.50" y="177.53" font-size="12" font-weight="550" fill="#273b43" text-anchor="middle">1.7</text>
+<text x="626.00" y="263.00" font-size="13" font-weight="550" fill="#273b43" text-anchor="middle">Release</text>
+<text x="18.00" y="310.00" font-size="12.5" font-weight="400" fill="#556b73" text-anchor="start">8 held-out episodes · Four noise draws per window · Times from gripper commands</text>
+</svg>

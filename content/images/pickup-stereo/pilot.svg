@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 302" width="680" height="302" role="img"><title>What does the real right image add?</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8.3" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path fill="#556b73" d="M 0 0 L 10 5 L 0 10 Z"/></marker></defs>
+<style>text{font-family:Inter,"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="0.00" y="0.00" width="680.00" height="302.00" rx="11" fill="#f8fbfa" stroke="none" />
+<text x="18.00" y="29.00" font-size="17" font-weight="650" fill="#273b43" text-anchor="start">What does the real right image add?</text>
+<text x="18.00" y="54.00" font-size="13" font-weight="400" fill="#556b73" text-anchor="start">Change in 15-step arm MAE, real pair minus duplicated left</text>
+<path d="M188.20,90.00 L188.20,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="188.20" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">-0.2</text>
+<path d="M248.10,90.00 L248.10,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="248.10" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">-0.1</text>
+<path d="M308.00,90.00 L308.00,250.00" stroke="#556b73" stroke-width="1.4" stroke-linecap="round"/>
+<text x="308.00" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">0</text>
+<path d="M367.90,90.00 L367.90,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="367.90" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">+0.1</text>
+<path d="M427.80,90.00 L427.80,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="427.80" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">+0.2</text>
+<path d="M487.70,90.00 L487.70,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="487.70" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">+0.3</text>
+<path d="M547.60,90.00 L547.60,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="547.60" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">+0.4</text>
+<path d="M607.50,90.00 L607.50,250.00" stroke="#dce9e9" stroke-width="1" stroke-linecap="round"/>
+<text x="607.50" y="84.00" font-size="12" font-weight="500" fill="#556b73" text-anchor="middle">+0.5</text>
+<text x="18.00" y="119.00" font-size="13.5" font-weight="600" fill="#273b43" text-anchor="start">Independent</text>
+<path d="M201.34,115.00 L572.48,115.00" stroke="#dce9e9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="437.51" cy="109.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="572.48" cy="115.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="201.34" cy="121.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<path d="M403.78,104.00 L403.78,126.00" stroke="#b55d4c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="661.00" y="119.00" font-size="14" font-weight="600" fill="#b55d4c" text-anchor="end">+0.16</text>
+<text x="18.00" y="175.00" font-size="13.5" font-weight="600" fill="#273b43" text-anchor="start">Joint attention</text>
+<path d="M306.06,171.00 L404.12,171.00" stroke="#dce9e9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="371.84" cy="165.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="306.06" cy="171.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="404.12" cy="177.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<path d="M360.67,160.00 L360.67,182.00" stroke="#b55d4c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="661.00" y="175.00" font-size="14" font-weight="600" fill="#b55d4c" text-anchor="end">+0.09</text>
+<text x="18.00" y="231.00" font-size="13.5" font-weight="600" fill="#273b43" text-anchor="start">Stereo Transformer</text>
+<path d="M336.54,227.00 L417.87,227.00" stroke="#dce9e9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="417.87" cy="221.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="412.84" cy="227.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<circle cx="336.54" cy="233.00" r="4.1" fill="#237ab2" stroke="white" stroke-width="1.5"/>
+<path d="M389.08,216.00 L389.08,238.00" stroke="#b55d4c" stroke-width="2.6" stroke-linecap="round"/>
+<text x="661.00" y="231.00" font-size="14" font-weight="600" fill="#b55d4c" text-anchor="end">+0.14</text>
+<text x="661.00" y="84.00" font-size="12" font-weight="550" fill="#556b73" text-anchor="end">Mean</text>
+<text x="18.00" y="275.00" font-size="12.6" font-weight="400" fill="#556b73" text-anchor="start">Each dot pairs two runs with the same seed. Lower is better.</text>
+<text x="18.00" y="293.00" font-size="12" font-weight="400" fill="#61747b" text-anchor="start">12 epochs · 3 seeds per row · 8 held-out episodes</text>
+</svg>
