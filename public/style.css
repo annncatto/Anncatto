@@ -1898,6 +1898,8 @@ code.pk-ds{display:inline-block;white-space:nowrap;padding:.05em .42em;border-ra
 .pickup-stereo .sv-table {max-width:100%;overflow-x:auto}
 .pickup-stereo .sv-table table {min-width:0;width:100%;font-variant-numeric:tabular-nums}
 .pickup-stereo .sv-table :is(th,td):not(:first-child) {text-align:right}
+.pickup-stereo .sv-table.sv-text-table :is(th,td) {text-align:left}
+.pickup-stereo .sv-table.sv-text-table :is(th,td):first-child {width:23%}
 .pickup-stereo .sv-table :is(th,td) {white-space:normal;min-width:0}
 .pickup-stereo [data-pair]:has([data-pair-demo]:not([hidden])) [data-enlarge-figure] {display:none}
 @media(max-width:540px){
