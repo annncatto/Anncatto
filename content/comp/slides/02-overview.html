@@ -1,38 +1,20 @@
 <section aria-labelledby="c-overview-title" class="slide brief-slide paper-slide paper-overview" data-slide="" id="c-overview">
-<header class="slide-header"><h2 id="c-overview-title"><span lang="en">CoMP at a Glance</span><span lang="zh-CN">CoMP 概览与核心脉络</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
+<header class="slide-header"><h2 id="c-overview-title"><span lang="en">Problem and Core Contributions</span><span lang="zh-CN">研究问题与核心脉络</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
 <div class="brief-body paper-body comp-body comp-overview-body">
-<div class="comp-editorial-intro">
-<h3 class="comp-display-lead"><span lang="en">Flow matching policies produce smooth commands—even when they should not be trusted.</span><span lang="zh-CN">流匹配策略在陌生场景下依然会输出平滑动作——却无法告知动作是否可信。</span></h3>
-<p><span lang="en">Flow matching underpins state-of-the-art robot policies ($\pi_{0.5}$, GR00T, SmolVLA), yet provides no built-in reliability indicator on novel situations. Training ensembles is prohibitively expensive at foundation-policy scale, motivating <strong>epistemic uncertainty estimators that work from a single pre-trained policy</strong>.</span><span lang="zh-CN">流匹配已成为主流机器人基础策略（$\pi_{0.5}$、GR00T、SmolVLA）的核心动作头，但这类策略缺乏内置的可靠性度量。在大模型规模下训练多份独立集成代价过高，因此需要<strong>直接面向单个预训练策略的事后认知不确定性估计方法</strong>。</span></p>
-</div>
-<div class="comp-facts-strip" role="list">
-<article class="comp-fact-col" role="listitem">
-<span class="comp-fact-index">01</span>
-<h3><span lang="en">One pre-trained policy</span><span lang="zh-CN">单个预训练策略</span></h3>
-<p><span lang="en">Estimate epistemic uncertainty from a policy you already have, without training or storing independent model copies.</span><span lang="zh-CN">直接基于已有预训练策略估计不确定性，无需训练和保存多份集成模型。</span></p>
-</article>
-<article class="comp-fact-col" role="listitem">
-<span class="comp-fact-index">02</span>
-<h3><span lang="en">Expose variance collapse</span><span lang="zh-CN">揭示方差坍缩</span></h3>
-<p><span lang="en">Existing moment propagation (BayesDiff) shrinks reported uncertainty toward zero as the ODE solver takes finer integration steps.</span><span lang="zh-CN">揭示已有矩传播方法（BayesDiff）的根本漏洞：ODE 求解器切分越细，报告的方差反而趋近于零。</span></p>
-</article>
-<article class="comp-fact-col" role="listitem">
-<span class="comp-fact-index">03</span>
-<h3><span lang="en">Two CoMP estimators</span><span lang="zh-CN">两种 CoMP 估计器</span></h3>
-<p><span lang="en">CoMP-EKF and CoMP-UKF propagate state–weight dependence through the ODE solver, making uncertainty invariant to step count.</span><span lang="zh-CN">提出 CoMP-EKF 与 CoMP-UKF，沿 ODE 求解链保留状态与权重的联动关系，消除步数依赖。</span></p>
-</article>
-<article class="comp-fact-col" role="listitem">
-<span class="comp-fact-index">04</span>
-<h3><span lang="en">No policy retraining</span><span lang="zh-CN">零重训感知增强</span></h3>
-<p><span lang="en">Reuse observation embeddings the policy already computes to sharpen sensitivity to vague instructions—while preserving exact MAP actions.</span><span lang="zh-CN">复用策略本已算好的视觉与语言观测嵌入，在不改变原动作的前提下补齐对陌生输入的敏感度。</span></p>
-</article>
+<p><span lang="en">Flow matching underpins state-of-the-art robot policies ($\pi_{0.5}$, GR00T, SmolVLA), yet provides no built-in measure of whether predicted commands can be trusted in novel situations. Training ensembles is costly at foundation-policy scale, motivating <strong>single-model, post-hoc epistemic uncertainty</strong>.</span><span lang="zh-CN">流匹配已成为主流机器人基础策略（$\pi_{0.5}$、GR00T、SmolVLA）的核心动作头，但模型在陌生场景下仍会输出平滑动作，缺乏内置可靠性度量。在大模型规模下训练独立集成代价过高，因此需要<strong>面向单个预训练策略的事后认知不确定性估计</strong>。</span></p>
+<p class="comp-original-line"><span lang="en">“CoMP extracts epistemic uncertainty from a single pre-trained flow matching policy using moment recursions derived from a linearized ODE sampler.”</span><span lang="zh-CN">“CoMP 基于联合线性化 ODE 求解器的矩递推，从单个预训练流匹配策略中提取认知不确定性——无需重训，也不改变原策略动作。”</span></p>
+<div class="comp-contribution-list">
+<div class="comp-contribution"><b>1</b><p><strong><span lang="en">One pre-trained policy</span><span lang="zh-CN">单个预训练策略</span></strong>　<span lang="en">Estimate epistemic uncertainty from a policy you already have, without training or storing independent model copies.</span><span lang="zh-CN">直接基于已有预训练策略估计不确定性，无需训练和保存多份集成模型。</span></p></div>
+<div class="comp-contribution"><b>2</b><p><strong><span lang="en">Expose variance collapse</span><span lang="zh-CN">揭示方差坍缩</span></strong>　<span lang="en">Existing moment propagation (BayesDiff) shrinks reported uncertainty toward zero as the ODE solver takes finer Euler steps.</span><span lang="zh-CN">揭示已有矩传播方法（BayesDiff）的漏洞：ODE 求解器步数越细，报告方差反而趋近于零。</span></p></div>
+<div class="comp-contribution"><b>3</b><p><strong><span lang="en">Two CoMP estimators</span><span lang="zh-CN">两种 CoMP 估计器</span></strong>　<span lang="en">CoMP-EKF and CoMP-UKF carry state–weight dependence through the ODE solver, making uncertainty invariant to step count.</span><span lang="zh-CN">提出 CoMP-EKF 与 CoMP-UKF，沿 ODE 求解链保留状态与权重的联动关系，恢复步数无关性。</span></p></div>
+<div class="comp-contribution"><b>4</b><p><strong><span lang="en">No policy retraining</span><span lang="zh-CN">零重训观测增强</span></strong>　<span lang="en">Reuse observation embeddings the policy already computes to sharpen sensitivity to vague instructions—while preserving exact MAP actions.</span><span lang="zh-CN">复用策略本已算好的视觉与语言观测嵌入，在不改变原动作的前提下补齐输入敏感度。</span></p></div>
 </div>
 <div class="comp-roadmap" aria-label="Presentation roadmap">
-<a class="comp-roadmap-step" href="#c-epistemic"><span class="comp-roadmap-tag"><span lang="en">Part 1 · The Problem</span><span lang="zh-CN">第一部分 · 提出问题</span></span><strong><span lang="en">Why a more accurate solver reports less uncertainty</span><span lang="zh-CN">为何求解器越精细，报告的不确定性反而越小</span></strong></a>
+<a href="#c-epistemic"><strong><span lang="en">1 · The Problem</span><span lang="zh-CN">1 · 背景与问题</span></strong><span><span lang="en">Why finer ODE steps collapse uncertainty</span><span lang="zh-CN">为何求解器越细，方差越坍缩</span></span></a>
 <span aria-hidden="true" class="comp-roadmap-arrow">→</span>
-<a class="comp-roadmap-step" href="#c-comp"><span class="comp-roadmap-tag"><span lang="en">Part 2 · The Method</span><span lang="zh-CN">第二部分 · 提出方法</span></span><strong><span lang="en">Propagate state–weight cross-covariance &amp; augment the head</span><span lang="zh-CN">携带状态—权重互协方差 + 观测增强末层</span></strong></a>
+<a href="#c-comp"><strong><span lang="en">2 · The Method</span><span lang="zh-CN">2 · CoMP 方法</span></strong><span><span lang="en">Carry cross-covariance &amp; augment head</span><span lang="zh-CN">携带互协方差与观测增强末层</span></span></a>
 <span aria-hidden="true" class="comp-roadmap-arrow">→</span>
-<a class="comp-roadmap-step" href="#c-validation"><span class="comp-roadmap-tag"><span lang="en">Part 3 · Evaluation</span><span lang="zh-CN">第三部分 · 实验验证</span></span><strong><span lang="en">Calibration, language shift, failure alarms &amp; data selection</span><span lang="zh-CN">robomimic、LIBERO 与 RoboLab 四项验证结论</span></strong></a>
+<a href="#c-validation"><strong><span lang="en">3 · Validation</span><span lang="zh-CN">3 · 实验验证</span></strong><span><span lang="en">robomimic, LIBERO &amp; RoboLab verdicts</span><span lang="zh-CN">三大操作基准四项核心结论</span></span></a>
 </div>
 </div>
 </section>

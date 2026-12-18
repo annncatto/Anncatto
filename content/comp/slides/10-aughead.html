@@ -6,12 +6,12 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-aug-split">
-<div class="comp-editorial-stack">
-<div class="comp-rule-block is-coral">
+<div class="comp-prose-stack">
+<div class="comp-section-block">
 <h3><span lang="en">Why propagation alone is not enough: feature collapse</span><span lang="zh-CN">仅修传播为何仍不够：特征坍缩</span></h3>
 <p><span lang="en">A last-layer posterior can only see what its input features $\phi(x,t)$ retain. Trained solely to regress velocities, $\phi$ can over-compress observations—discarding visual or language cues needed to detect ambiguity.</span><span lang="zh-CN">末层后验只能感知输入特征 $\phi(x,t)$ 保留下来的信息。仅受速度回归监督的末层容易过度压缩观测，将识别陌生视觉与语言歧义所需的线索丢弃。</span></p>
 </div>
-<div class="comp-rule-block">
+<div class="comp-section-block comp-dashed-top">
 <h3><span lang="en">Reuse existing embeddings $\zeta = c(o)$ (Eq. 5)</span><span lang="zh-CN">直接复用现成观测嵌入 $\zeta = c(o)$（Eq. 5）</span></h3>
 <div class="formula">$$\psi(x,t) = \big[\phi(x,t),\, c(o)\big], \quad \bar\theta_{\mathrm{MAP}} = \big[\theta_{\mathrm{MAP}},\, 0\big]$$</div>
 <ul>
@@ -20,20 +20,17 @@
 </ul>
 </div>
 </div>
-<div class="comp-lang-lab" data-comp-language="">
-<div class="comp-lang-head">
-<span class="comp-lab-eyebrow"><span lang="en">MEASURED DATA · ROBOLAB (§4.2, SAME IMAGE &amp; STATE)</span><span lang="zh-CN">实测数据 · ROBOLAB（§4.2，固定图像与本体状态）</span></span>
-<h3><span lang="en">Same scene · Different levels of language ambiguity</span><span lang="zh-CN">同一场景 · 不同程度的语言指令模糊</span></h3>
-</div>
+<div class="comp-inspector-box comp-lang-lab" data-comp-language="">
+<h3><span lang="en">Same scene · Different levels of language ambiguity (RoboLab §4.2)</span><span lang="zh-CN">同一场景 · 不同程度的语言指令模糊（RoboLab §4.2）</span></h3>
 <div class="comp-lang-controls">
 <select aria-label="Choose a RoboLab task" data-lang-task=""></select>
-<div aria-label="Instruction specificity" class="comp-seg" role="group">
+<div aria-label="Instruction specificity" class="comp-btn-group comp-seg" role="group">
 <button aria-pressed="false" data-lang-wording="0" type="button"><span lang="en">Specific</span><span lang="zh-CN">具体指令</span></button>
 <button aria-pressed="false" data-lang-wording="1" type="button"><span lang="en">Default</span><span lang="zh-CN">默认指令</span></button>
 <button aria-pressed="true" data-lang-wording="2" type="button"><span lang="en">Vague</span><span lang="zh-CN">模糊指令</span></button>
 </div>
 </div>
-<blockquote class="comp-lang-quote" data-lang-instruction="">“Put the big pumpkin away”</blockquote>
+<p class="comp-original-line comp-lang-quote" data-lang-instruction="">“Put the big pumpkin away”</p>
 <div class="comp-spark-block">
 <div class="comp-spark-row">
 <span class="comp-spark-lbl"><span lang="en">Plain head (CoMP-UKF)</span><span lang="zh-CN">朴素末层头（CoMP-UKF）</span></span>
@@ -45,7 +42,7 @@
 </div>
 </div>
 <p class="comp-lang-trend" data-lang-trend=""></p>
-<p class="comp-lang-credit"><span lang="en">Normalized first-decision medians over 80 held-out rollouts per wording (CoMP project page).</span><span lang="zh-CN">每类表述 80 次留出回合的首帧中位归一化曲线（来源：CoMP 官方项目页）。</span> <a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a></p>
+<p class="comp-caption"><span lang="en">Measured first-decision medians over 80 held-out rollouts (CoMP project page).</span><span lang="zh-CN">每类表述 80 次留出回合的首帧实测中位归一化曲线（CoMP 官方项目页）。</span> <a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a></p>
 </div>
 </div>
 </div>

@@ -6,18 +6,18 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-hero-equation">
-<div class="formula is-primary" lang="en">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{transported spread}} \;+\; \textcolor{#007a69}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{state–weight cross terms}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{weight step}}$$</div>
-<div class="formula is-primary" lang="zh-CN">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{已有状态传播}} \;+\; \textcolor{#007a69}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{状态—权重交叉项（关键修复）}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{当前步权重注入}}$$</div>
+<div class="formula is-primary" lang="en">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{transported spread}} \;+\; \textcolor{#28645b}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{state–weight cross terms}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{weight step}}$$</div>
+<div class="formula is-primary" lang="zh-CN">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{已有状态传播}} \;+\; \textcolor{#28645b}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{状态—权重交叉项（关键修复）}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{当前步权重注入}}$$</div>
 <p><span lang="en">The highlighted cross terms couple uncertainty already accumulated in the state $x_i$ to the <em>same</em> weights acting again at step $i$.</span><span lang="zh-CN">绿色交叉项将状态 $x_i$ 已累积的偏离与第 $i$ 步再次作用的<strong>同一组权重</strong>显式耦合起来。</span></p>
 </div>
 <figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:coherent-1d}}<figcaption><span lang="en">Why the $1/T$ factor vanishes: holding $C_i \equiv 0$ adds $T$ squared variances ($1/T$); carrying $C_i$ adds $T$ coherent amplitudes before squaring ($O(1)$).</span><span lang="zh-CN">为何 $1/T$ 因子消失：令 $C_i \equiv 0$ 是先平方再累加方差（$1/T$）；保留 $C_i$ 则是先沿同向叠加振幅再平方（$O(1)$）。</span></figcaption></figure>
-<div class="comp-editorial-two">
-<div class="comp-rule-block is-coral">
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
 <h3><span lang="en">Unrolling with $C_i \equiv 0$ (Prop. 2)</span><span lang="zh-CN">丢弃 $C_i \equiv 0$ 的展开（Prop. 2）</span></h3>
 <div class="formula">$$P_T = \Delta t^2 \sum_{i=0}^{T-1} \Phi_i J_i^\theta \Sigma_\theta (J_i^\theta)^\top \Phi_i^\top \;\implies\; \operatorname{tr} P_T \le \frac{e^{2L}\bar\sigma_{\max}^2}{T}$$</div>
 <p><span lang="en">With $\Phi_i = A_{T-1}\cdots A_{i+1}$, setting $C_i \equiv 0$ in the exact same linearized recursion recovers Theorem 1’s $O(1/T)$ bound.</span><span lang="zh-CN">记状态转移链 $\Phi_i = A_{T-1}\cdots A_{i+1}$；在同一线性化递推中只要令 $C_i \equiv 0$，立即退回定理 1 的 $O(1/T)$ 坍缩上界。</span></p>
 </div>
-<div class="comp-rule-block">
+<div class="paper-panel">
 <h3><span lang="en">Theorem 2 · Carrying $C_i$ (Eq. 15)</span><span lang="zh-CN">定理 2 · 携带 $C_i$ 的步数无关上界（Eq. 15）</span></h3>
 <div class="formula">$$M_T = \Delta t \sum_{i=0}^{T-1} \Phi_i J_i^\theta,\; P_T = M_T\Sigma_\theta M_T^\top \;\implies\; \operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2 = O(1)$$</div>
 <p><span lang="en"><strong>Exact same assumptions (A1)–(A2) and constant $e^{2L}\bar\sigma_{\max}^2$</strong>—differing solely by $\Delta t = 1/T$, isolating $C_i$ as the root cause.</span><span lang="zh-CN"><strong>与定理 1 共用完全相同的假设和常数 $e^{2L}\bar\sigma_{\max}^2$</strong>，仅差因子 $\Delta t = 1/T$，彻底锁定丢失 $C_i$ 即坍缩唯一根因。</span></p>

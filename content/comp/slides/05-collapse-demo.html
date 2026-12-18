@@ -2,27 +2,24 @@
 <header class="slide-header">
 <h2 id="c-collapse-demo-title"><span lang="en">Collapsing Uncertainty</span><span lang="zh-CN">求解器越细，方差越坍缩</span></h2>
 <nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">The Problem</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">认知不确定性</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace &amp; BayesDiff</span><span lang="zh-CN">Laplace 与 BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-collapse-demo"><span lang="en">Collapse demo</span><span lang="zh-CN">坍缩演示</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Theorem 1</span><span lang="zh-CN">定理 1</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=2" rel="noopener" target="_blank" title="05 · §1 &amp; §3 · Paper Figure 1 interactive reproduction">05 · §3 · Fig. 1 (Live) ↗</a>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=2" rel="noopener" target="_blank" title="05 · §1 &amp; §3 · Paper Figure 1 measured 2D flow reproduction">05 · §3 · Fig. 1 (Live) ↗</a>
 </header>
-<div class="brief-body paper-body comp-body">
-<div class="comp-collapse-lab" data-comp-collapse="">
-<div class="comp-lab-head">
-<div class="comp-lab-title">
-<span class="comp-lab-eyebrow"><span lang="en">MEASURED DATA · PAPER FIG. 1 (2D FLOW, M = 4000 REFERENCE DRAWS)</span><span lang="zh-CN">实测数据 · 论文图 1（二维流匹配，4000 组后验抽样真值）</span></span>
-<h3><span lang="en">Refine the solver and watch BayesDiff’s variance shrink</span><span lang="zh-CN">加密欧拉积分步数，观察 BayesDiff 方差如何坍缩</span></h3>
-</div>
+<div class="brief-body paper-body comp-body" data-comp-collapse="">
+<div class="comp-lab-topbar">
+<p class="comp-lab-lead"><span lang="en"><strong>Measured 2D flow (Paper Fig. 1, $M=4000$ draws):</strong> refine the Euler step count $T$ and compare both estimators on the same scale.</span><span lang="zh-CN"><strong>论文图 1 实测二维流（$M=4000$ 组后验抽样真值）：</strong>加密欧拉步数 $T$，同尺度对比 BayesDiff 与 CoMP-UKF 的 $2\sigma$ 轮廓。</span></p>
 <div class="comp-lab-stepbox">
+<span class="comp-step-prefix">$T =$</span>
 <output data-steps-value="" for="comp-steps-slider">10</output>
-<span><span lang="en">Euler<br/>steps $T$</span><span lang="zh-CN">欧拉<br/>步数 $T$</span></span>
-<button aria-pressed="false" class="comp-sweep-btn" data-collapse-sweep="" type="button">▶ Sweep T</button>
+<button aria-pressed="false" class="comp-btn is-accent" data-collapse-sweep="" type="button">▶ Sweep T</button>
 </div>
 </div>
+<div class="comp-canvas-frame">
 <div class="comp-panel-labels">
 <div class="comp-panel-lbl is-coral"><span class="comp-dot is-coral"></span><strong>BayesDiff</strong><span class="comp-lbl-sub"><span lang="en">State–weight dependence omitted</span><span lang="zh-CN">忽略状态与权重依赖</span></span><span class="comp-var-inline"><strong data-bd-var="">0.00390</strong><small data-bd-ratio="">21.7% of reference</small></span></div>
 <div class="comp-panel-lbl is-teal"><span class="comp-dot is-teal"></span><strong>CoMP-UKF</strong><span class="comp-lbl-sub"><span lang="en">State–weight dependence retained</span><span lang="zh-CN">保留状态与权重依赖</span></span><span class="comp-var-inline"><strong data-ukf-var="">0.01801</strong><small data-ukf-ratio="">100.3% of reference</small></span></div>
 </div>
 <canvas aria-label="Measured 2D flow mean paths and 2-sigma covariance contours for BayesDiff and CoMP-UKF on the same scale" data-collapse-canvas="" role="img"></canvas>
-<div class="comp-lab-footer">
+<div class="comp-frame-bar">
 <div class="comp-solver-legend">
 <span><i class="comp-lg-solid"></i><span lang="en">Estimated $2\sigma$ contour</span><span lang="zh-CN">估计 $2\sigma$ 轮廓</span></span>
 <span><i class="comp-lg-dashed"></i><span lang="en">Posterior reference</span><span lang="zh-CN">后验真值</span>&nbsp;(<strong data-ref-var="">0.01795</strong>)</span>
@@ -41,9 +38,8 @@
 </div>
 </div>
 </div>
-<div class="comp-takeaway-strip is-key-obs">
-<span class="comp-takeaway-kicker"><span lang="en">THE KEY OBSERVATION</span><span lang="zh-CN">核心观察</span></span>
-<p><span lang="en">The same sampled weights influence the state at every integration step. <strong>That dependence needs to be propagated through the ODE solver.</strong></span><span lang="zh-CN">同一组采样权重在每一步积分中都在影响状态。<strong>这种依赖关系必须沿 ODE 求解器一并传播。</strong></span></p>
-</div>
+<aside class="paper-highlight">
+<p><span lang="en"><strong>Key observation:</strong> The same sampled weights influence the state at every integration step. <strong>That dependence needs to be propagated through the ODE solver.</strong></span><span lang="zh-CN"><strong>核心观察：</strong>同一组采样权重在每一步积分中都在影响状态。<strong>这种依赖关系必须沿 ODE 求解器一并传播。</strong></span></p>
+</aside>
 </div>
 </section>

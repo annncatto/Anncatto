@@ -5,31 +5,31 @@
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="09 · §3 · Algorithms 1–2 &amp; Appendices A.4–A.5">09 · §3 · Alg. 1–2 · App. A.4 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body" data-comp-ukf-demo="">
-<div class="comp-ukf-lab">
-<div class="comp-ukf-toolbar">
-<div class="comp-ukf-title">
-<span class="comp-lab-eyebrow"><span lang="en">CONCEPTUAL 2D ILLUSTRATION · NONLINEAR EULER STEP $h_i(x)$</span><span lang="zh-CN">二维机理示意图 · 穿过非线性欧拉步 $h_i(x)$ 的状态传播</span></span>
-<div class="comp-ukf-modes" role="group" aria-label="Select CoMP estimator">
+<div class="comp-lab-topbar">
+<div class="comp-ukf-left">
+<div class="comp-btn-group" role="group" aria-label="Select CoMP estimator">
 <button aria-pressed="true" data-ukf-mode="both" type="button"><span lang="en">Compare</span><span lang="zh-CN">并列对照</span></button>
 <button aria-pressed="false" data-ukf-mode="ekf" type="button">CoMP-EKF</button>
 <button aria-pressed="false" data-ukf-mode="ukf" type="button">CoMP-UKF</button>
 </div>
+<span class="comp-caption"><span lang="en">Conceptual 2D illustration through nonlinear Euler map $h_i(x)$</span><span lang="zh-CN">二维机理示意：穿过非线性欧拉步 $h_i(x)$ 的状态传播</span></span>
 </div>
 <div class="comp-curve-control">
-<label for="comp-curve-slider"><span lang="en">Flow curvature</span><span lang="zh-CN">流场非线性弯曲度</span></label>
+<label for="comp-curve-slider"><span lang="en">Curvature</span><span lang="zh-CN">流场弯曲度</span></label>
 <input data-curve-slider="" id="comp-curve-slider" max="100" min="0" type="range" value="78"/>
 <output data-curve-label="" for="comp-curve-slider">Strong nonlinearity</output>
 </div>
 </div>
+<div class="comp-canvas-frame comp-ukf-frame">
 <canvas aria-label="Conceptual 2D comparison of CoMP-EKF local tangent linearization versus CoMP-UKF deterministic sigma-point propagation through a curved Euler step" data-ukf-canvas="" role="img"></canvas>
 </div>
-<div class="comp-editorial-two">
-<div class="comp-rule-block is-blue comp-mode-panel" data-active="neutral" data-mode-panel="ekf">
+<div class="paper-columns paper-divided">
+<div class="paper-panel comp-mode-panel" data-active="neutral" data-mode-panel="ekf">
 <h3><span lang="en">CoMP-EKF · Local linearization (Alg. 1)</span><span lang="zh-CN">CoMP-EKF · 局部雅可比线性化（Alg. 1）</span></h3>
 <div class="formula">$$A_i = I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i}, \quad P_{i+1} = A_i P_i A_i^\top + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
 <p><span lang="en">Uses batched autodiff for $J_i^x$ at $m_i$. Accurate on shallow networks, but local tangent error and backward cost grow on deep VLAs.</span><span lang="zh-CN">在均值 $m_i$ 处经自动微分求状态雅可比 $J_i^x$。小模型上精确，但在深层 VLA 上局部切线误差累积且反传开销大。</span></p>
 </div>
-<div class="comp-rule-block comp-mode-panel" data-active="neutral" data-mode-panel="ukf">
+<div class="paper-panel comp-mode-panel" data-active="neutral" data-mode-panel="ukf">
 <h3><span lang="en">CoMP-UKF · Deterministic sigma points (Alg. 2 · Preferred)</span><span lang="zh-CN">CoMP-UKF · 无迹变换 $2D+1$ 个 sigma 点（Alg. 2 · 首选）</span></h3>
 <div class="formula">$$y_j = h_i(\chi_j),\quad (P_i + \varepsilon_i I)A_i^\top = \Sigma_i^{xy},\quad P_{i+1} = \Sigma_i^{yy} + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
 <p><span lang="en">Passes $2D+1$ sigma points through nonlinear $h_i$ in <strong>one batched forward pass</strong>—capturing curvature $\Sigma_i^{yy}$ without backprop, while $B_i = \Delta t J_i^\theta$ stays analytic (no weight sigma points).</span><span lang="zh-CN">将 $2D+1$ 个确定性 sigma 点经<strong>单批前向</strong>送入非线性欧拉步 $h_i$，免反传即可捕获曲率 $\Sigma_i^{yy}$ 并求得 $A_i$；线性末层使 $B_i = \Delta t J_i^\theta$ 依然解析可得，无需对权重采样。</span></p>

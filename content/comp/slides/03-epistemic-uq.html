@@ -6,18 +6,12 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-intuition-split">
-<div class="comp-intuition-stage" data-comp-intuition="">
-<div class="comp-stage-top">
-<span class="comp-stage-eyebrow"><span lang="en">EPISTEMIC UNCERTAINTY</span><span lang="zh-CN">认知不确定性机理</span></span>
-<div class="comp-stage-badges">
-<span class="comp-stage-tag"><span lang="en">Conceptual illustration</span><span lang="zh-CN">机理示意图</span></span>
-<button aria-pressed="false" class="comp-stage-btn" data-intuition-toggle="" type="button">❚❚ Pause</button>
-</div>
-</div>
-<div class="comp-stage-copy">
+<div class="comp-inspector-box comp-intuition-stage" data-comp-intuition="">
+<div class="comp-inspector-head">
 <h3><span lang="en">Same initial noise · Different weights, different actions</span><span lang="zh-CN">同一初始噪声 · 不同权重，不同动作</span></h3>
-<p><span lang="en">Uncertainty in the policy’s weights produces different action trajectories, even from the same initial noise. Their spread reflects epistemic uncertainty.</span><span lang="zh-CN">即使从同一初始噪声出发，策略权重的不确定性也会生成不同的动作轨迹，其离散程度即反映认知不确定性。</span></p>
+<button aria-pressed="false" class="comp-btn" data-intuition-toggle="" type="button">❚❚ Pause</button>
 </div>
+<p class="comp-inspector-sub"><span lang="en">Uncertainty in the policy’s weights produces different action trajectories even from one fixed noise sample; their spread reflects epistemic uncertainty.</span><span lang="zh-CN">即使从同一初始噪声出发，策略权重的不确定性也会生成不同的动作轨迹，其离散程度即反映认知不确定性。</span></p>
 <canvas aria-label="Conceptual illustration: different fixed posterior weight draws produce different action trajectories from one initial noise" data-intuition-canvas=""></canvas>
 <div class="comp-stage-controls">
 <div class="comp-stage-control-head">
@@ -30,25 +24,24 @@
 <span><span lang="en">Less training support</span><span lang="zh-CN">训练数据覆盖稀缺</span></span>
 </div>
 </div>
-<p class="comp-stage-credit"><span lang="en">Adapted from the CoMP project page (Saavedra-Ruiz et al.).</span><span lang="zh-CN">改编自 CoMP 官方项目页动态示意（Saavedra-Ruiz 等）。</span></p>
+<p class="comp-caption"><span lang="en">Conceptual illustration adapted from the CoMP project page (Saavedra-Ruiz et al.).</span><span lang="zh-CN">机理示意图，改编自 CoMP 官方项目页（Saavedra-Ruiz 等）。</span></p>
 </div>
-<div class="comp-editorial-stack">
-<div class="comp-rule-block">
+<div class="comp-prose-stack">
+<div class="comp-section-block">
 <h3><span lang="en">Flow-matching VLA setup (Eq. 2–3)</span><span lang="zh-CN">流匹配策略设定（Eq. 2–3）</span></h3>
-<p><span lang="en">A VLM backbone encodes observation $o=(s, I, \ell)$ once into $c(o)$, held fixed while an action expert integrates $T$ Euler steps ($\Delta t = 1/T$) from noise $x_0$ to an action chunk $x_T = a_{1:H} \in \mathbb{R}^D$:</span><span lang="zh-CN">视觉语言主干先将观测 $o=(s, I, \ell)$ 一次编码为固定条件 $c(o)$，动作专家再从初始噪声 $x_0$ 经 $T$ 步欧拉积分（$\Delta t = 1/T$）生成动作块 $x_T = a_{1:H} \in \mathbb{R}^D$：</span></p>
+<p><span lang="en">A VLM backbone encodes observation $o=(s, I, \ell)$ once into $c(o)$, held fixed while an action expert integrates $T$ Euler steps ($\Delta t = 1/T$) from noise $x_0$ to action chunk $x_T = a_{1:H} \in \mathbb{R}^D$:</span><span lang="zh-CN">视觉语言主干先将观测 $o=(s, I, \ell)$ 一次编码为固定条件 $c(o)$，动作专家再从初始噪声 $x_0$ 经 $T$ 步欧拉积分（$\Delta t = 1/T$）生成动作块 $x_T = a_{1:H} \in \mathbb{R}^D$：</span></p>
 <div class="formula">$$x_{i+1} = x_i + \Delta t\,u_\theta\big(x_i, t_i, c(o)\big)$$</div>
 </div>
-<div class="comp-rule-block">
+<div class="comp-section-block comp-dashed-top">
 <h3><span lang="en">Varying $x_0$ vs. varying $\theta \mid \mathcal{D}$</span><span lang="zh-CN">改变 $x_0$ 与改变 $\theta \mid \mathcal{D}$ 的区别</span></h3>
 <ul>
 <li><span lang="en"><strong>Varying $x_0$ (fixed $\theta$):</strong> reflects inherent multimodality in the learned action distribution, persisting even on familiar scenes.</span><span lang="zh-CN"><strong>改变 $x_0$（固定 $\theta$）：</strong>反映所学动作分布固有的多模态性，在完全熟悉的场景下同样存在。</span></li>
-<li><span lang="en"><strong>Fixing $x_0$, varying $\theta \mid \mathcal{D}$:</strong> measures <strong>epistemic uncertainty</strong>—how much predictions vary across parameter settings consistent with the training data $\mathcal{D}$, propagated through all $T$ ODE steps.</span><span lang="zh-CN"><strong>固定 $x_0$、改变 $\theta \mid \mathcal{D}$：</strong>衡量<strong>认知不确定性</strong>——在训练数据 $\mathcal{D}$ 约束下不同合理权重引起的预测分歧，必须沿全部 $T$ 步 ODE 求解链传播。</span></li>
+<li><span lang="en"><strong>Fixing $x_0$, varying $\theta \mid \mathcal{D}$:</strong> measures <strong>epistemic uncertainty</strong>—how much predictions vary across parameter settings consistent with training data $\mathcal{D}$, propagated through all $T$ ODE steps.</span><span lang="zh-CN"><strong>固定 $x_0$、改变 $\theta \mid \mathcal{D}$：</strong>衡量<strong>认知不确定性</strong>——在训练数据 $\mathcal{D}$ 约束下不同合理权重引起的预测分歧，必须沿全部 $T$ 步 ODE 求解链传播。</span></li>
 </ul>
 </div>
-<div class="comp-takeaway-strip">
-<span class="comp-takeaway-kicker"><span lang="en">WHY POST-HOC</span><span lang="zh-CN">为何做单模型事后估计</span></span>
-<p><span lang="en">Deep ensembles require training and storing $M$ foundation policies. <strong>Post-hoc Bayesian inference</strong> extracts epistemic spread from a single pre-trained model.</span><span lang="zh-CN">深度集成需独立训练并存储多份基础策略；<strong>事后贝叶斯推断</strong>可从单个预训练模型直接获取认知不确定性。</span></p>
-</div>
+<aside class="paper-highlight paper-highlight-blue">
+<p><span lang="en"><strong>Why post-hoc inference:</strong> Training and storing $M$ foundation-policy ensembles is prohibitive; post-hoc Bayesian inference estimates epistemic spread from one pre-trained model.</span><span lang="zh-CN"><strong>为何做单模型事后估计：</strong>基础策略规模下训练与存储多份集成代价过高；事后贝叶斯推断可直接从单个预训练模型提取认知不确定性。</span></p>
+</aside>
 </div>
 </div>
 </div>

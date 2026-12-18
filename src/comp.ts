@@ -135,27 +135,28 @@ if (intuitionRoot) {
       const at = Math.min(1, phase / 0.80);
       const fade = paused ? 1 : phase > 0.94 ? (1 - phase) / 0.06 : Math.min(1, phase / 0.06);
 
+      // Light Anncatto palette: transitions smoothly from cool teal (#2e856e) to muted terracotta (#be6a43)
       const rgb =
         q < 0.55
-          ? [149, 220, 184]
+          ? [46, 133, 110]
           : [
-              Math.round(149 + (96 * (q - 0.55)) / 0.45),
-              Math.round(220 - (107 * (q - 0.55)) / 0.45),
-              Math.round(184 - (73 * (q - 0.55)) / 0.45),
+              Math.round(46 + (144 * (q - 0.55)) / 0.45),
+              Math.round(133 - (27 * (q - 0.55)) / 0.45),
+              Math.round(110 - (43 * (q - 0.55)) / 0.45),
             ];
       const rgba = (a: number) => `rgba(${rgb[0]},${rgb[1]},${rgb[2]},${a})`;
 
-      // Subtle dot matrix background
-      for (let x = 26; x < w - 10; x += 28) {
-        for (let y = 24; y < h - 22; y += 28) {
-          drawDot(ctx, x, y, 0.7, '#324f47');
+      // Subtle light dot matrix background matching Anncatto white/cool-slate theme
+      for (let x = 24; x < w - 10; x += 26) {
+        for (let y = 24; y < h - 22; y += 26) {
+          drawDot(ctx, x, y, 0.75, '#d3e1e1');
         }
       }
 
       // Dashed target terminal 2-sigma contour
       const end = geometry(w, h, q, 1);
-      ctx.setLineDash([4, 5]);
-      drawEllipse(ctx, end.cx, end.cy, end.rx, end.ry, rgba(0.32), null, 0, 1.1);
+      ctx.setLineDash([4, 4]);
+      drawEllipse(ctx, end.cx, end.cy, end.rx, end.ry, rgba(0.42), null, 0, 1.2);
       ctx.setLineDash([]);
 
       // Advancing trajectories + moving contour
@@ -168,61 +169,64 @@ if (intuitionRoot) {
           if (!k) ctx.moveTo(p.x, p.y);
           else ctx.lineTo(p.x, p.y);
         }
-        ctx.strokeStyle = rgba(j % 4 === 0 ? 0.65 : 0.28);
-        ctx.lineWidth = j % 4 === 0 ? 1.3 : 0.85;
+        ctx.strokeStyle = rgba(j % 4 === 0 ? 0.62 : 0.25);
+        ctx.lineWidth = j % 4 === 0 ? 1.35 : 0.9;
         ctx.stroke();
       });
 
       const cur = geometry(w, h, q, at);
-      drawEllipse(ctx, cur.cx, cur.cy, cur.rx, cur.ry, rgba(0.95), rgba(0.08), 0, 1.4);
+      drawEllipse(ctx, cur.cx, cur.cy, cur.rx, cur.ry, rgba(0.95), rgba(0.1), 0, 1.6);
       weights.forEach((theta, j) => {
         const p = geometry(w, h, q, at, theta);
-        drawDot(ctx, p.x, p.y, j % 4 === 0 ? 2.5 : 1.75, rgba(j % 4 === 0 ? 1 : 0.72));
+        drawDot(ctx, p.x, p.y, j % 4 === 0 ? 2.5 : 1.75, rgba(j % 4 === 0 ? 0.95 : 0.65));
       });
 
-      // MAP trajectory in crisp light ivory
+      // MAP trajectory in crisp deep ink
       ctx.beginPath();
       for (let k = 0; k <= 64; k++) {
         const p = geometry(w, h, q, (at * k) / 64);
         if (!k) ctx.moveTo(p.x, p.y);
         else ctx.lineTo(p.x, p.y);
       }
-      ctx.strokeStyle = '#e5f7e0';
-      ctx.lineWidth = 2.0;
+      ctx.strokeStyle = '#1f3a42';
+      ctx.lineWidth = 2.1;
       ctx.stroke();
-      drawDot(ctx, cur.cx, cur.cy, 3.3, '#f2fceb');
+      drawDot(ctx, cur.cx, cur.cy, 3.3, '#1f3a42');
       ctx.restore();
 
-      // Fixed initial noise origin + bilingual labels
+      // Fixed initial noise origin + legible dark labels
       const start = geometry(w, h, q, 0);
-      drawDot(ctx, start.x, start.y, 4.5, '#e8f9dc');
-      const small = w < 420 ? 10 : 11;
+      drawDot(ctx, start.x, start.y, 4.5, '#28645b');
+      const small = w < 420 ? 10 : 11.5;
       drawText(
         ctx,
         isZh() ? '同一初始噪声 x₀' : 'One initial noise x₀',
-        Math.max(54, start.x),
-        h - 14,
-        '#a8c9b7',
+        Math.max(58, start.x),
+        h - 12,
+        '#4c676e',
         small,
         'center',
+        600,
       );
       drawText(
         ctx,
         isZh() ? '不同权重生成的动作轨迹' : 'Possible actions x_T',
-        Math.min(w - 72, end.cx),
-        h - 14,
-        '#a8c9b7',
+        Math.min(w - 78, end.cx),
+        h - 12,
+        '#4c676e',
         small,
         'center',
+        600,
       );
       drawText(
         ctx,
         isZh() ? '每条路径在 ODE 全程保持同一组后验权重抽样' : 'Each path keeps one fixed weight draw through ODE integration',
         w / 2,
-        22,
-        '#cce6d0',
-        w < 440 ? 10 : 11.5,
+        20,
+        '#36555c',
+        w < 440 ? 10 : 12,
         'center',
+        600,
       );
     };
 
@@ -431,17 +435,19 @@ if (collapseRoot) {
       const midX = (lo[0] + hi[0]) / 2;
       const midY = (lo[1] + hi[1]) / 2;
 
-      // Subtle center divider line
+      // Subtle center dashed divider matching Anncatto paper-divided style
       ctx.beginPath();
+      ctx.setLineDash([4, 4]);
       ctx.moveTo(pw + gap / 2, 10);
       ctx.lineTo(pw + gap / 2, h - 10);
-      ctx.strokeStyle = '#e1eae5';
-      ctx.lineWidth = 1;
+      ctx.strokeStyle = '#c8d9d9';
+      ctx.lineWidth = 1.1;
       ctx.stroke();
+      ctx.setLineDash([]);
 
       for (let side = 0; side < 2; side++) {
         const m = side === 0 ? state.bayesdiff : state.ukf;
-        const color = side === 0 ? '#b96742' : '#007a69';
+        const color = side === 0 ? '#be6a43' : '#2e856e';
         const offset = side * (pw + gap);
         const cx = offset + pw / 2;
         const cy = h / 2;
@@ -775,14 +781,13 @@ if (ukfRoot) {
           ctx.beginPath();
           ctx.moveTo(p0[0], p0[1]);
           ctx.quadraticCurveTo(ctrlX, ctrlY, p1[0], p1[1]);
-          ctx.strokeStyle = j === 0 ? '#007a6955' : '#007a6940';
+          ctx.strokeStyle = j === 0 ? '#2e856e66' : '#2e856e48';
           ctx.lineWidth = j === 0 ? 1.5 : 1.15;
           ctx.setLineDash([4, 4]);
           ctx.stroke();
           ctx.setLineDash([]);
         });
       } else {
-        // Single tangent center arrow for EKF-only view
         const p0 = xy([0, 0]);
         const p1 = xy(mEkf);
         ctx.beginPath();
@@ -814,15 +819,15 @@ if (ukfRoot) {
         covEllipse(
           yBar,
           Syy,
-          '#007a69',
-          mode === 'ukf' ? '#007a691e' : '#007a6912',
+          '#2e856e',
+          mode === 'ukf' ? '#2e856e1e' : '#2e856e12',
           mode === 'ukf' ? 2.4 : 2.0,
         );
         sigmas.forEach((s, j) => {
           const p0 = xy(s);
           const p1 = xy(ySig[j]);
-          drawDot(ctx, p0[0], p0[1], j === 0 ? 3.8 : 3.2, '#007a69');
-          drawDot(ctx, p1[0], p1[1], j === 0 ? 3.8 : 3.4, '#007a69');
+          drawDot(ctx, p0[0], p0[1], j === 0 ? 3.8 : 3.2, '#2e856e');
+          drawDot(ctx, p1[0], p1[1], j === 0 ? 3.8 : 3.4, '#2e856e');
         });
       }
 
@@ -864,7 +869,7 @@ if (ukfRoot) {
       }
       if (showUkf) {
         const lbl = xy([yBar[0] + 0.1, yBar[1] + 1.08]);
-        drawText(ctx, isZh() ? 'UKF 无迹传播 (2D+1 点)' : 'UKF unscented (2D+1 pts)', lbl[0], Math.max(36, lbl[1]), '#007a69', fs, 'center', 600);
+        drawText(ctx, isZh() ? 'UKF 无迹传播 (2D+1 点)' : 'UKF unscented (2D+1 pts)', lbl[0], Math.max(36, lbl[1]), '#28645b', fs, 'center', 600);
       }
     };
 
@@ -953,8 +958,8 @@ if (langRoot) {
     const renderLang = () => {
       const task = COMP_LANGUAGE[taskIdx] || COMP_LANGUAGE[0];
       quoteEl.textContent = `“${task.instructions[wordingIdx]}”`;
-      drawSpark(plainSvg, task.plain, '#84978d');
-      drawSpark(augSvg, task.augmented, '#007a69');
+      drawSpark(plainSvg, task.plain, '#7f939a');
+      drawSpark(augSvg, task.augmented, '#2e856e');
 
       const drop = task.success[0] - task.success[2];
       if (isZh()) {

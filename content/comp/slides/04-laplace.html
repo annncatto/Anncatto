@@ -6,16 +6,16 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:laplace-bayesdiff}}<figcaption><span lang="en">Left: fit a Gaussian Laplace posterior only on the linear velocity head. Right: a true posterior trajectory holds one $\delta\theta$ fixed across all steps, whereas BayesDiff marginalizes $\theta$ out at every step.</span><span lang="zh-CN">左：仅在线性速度输出头上拟合高斯 Laplace 后验。右：真实后验轨迹全程共享同一组 $\delta\theta$，而 BayesDiff 在每一步先把 $\theta$ 边缘化积分。</span></figcaption></figure>
-<div class="comp-editorial-two">
-<div class="comp-rule-block">
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
 <h3><span lang="en">Last-layer Laplace posterior (Eq. 4)</span><span lang="zh-CN">末层 Laplace 近似（Eq. 4）</span></h3>
 <div class="formula">$$p(\theta \mid \mathcal{D}) \approx \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta), \quad \Sigma_\theta = \big(\nabla^2_\theta \mathcal{L}\big|_{\theta_{\mathrm{MAP}}}\big)^{-1}$$</div>
 <p><span lang="en">Freeze the backbone and fit KFAC curvature on the linear head $u_\theta = \theta\phi(x,t)$ (standard in $\pi_{0.5}$, GR00T, SmolVLA). Because $u_\theta$ is affine in $\theta$, the weight Jacobian $J^\theta$ is available analytically.</span><span lang="zh-CN">冻结整个主干，仅在线性末层 $u_\theta = \theta\phi(x,t)$（$\pi_{0.5}$、GR00T、SmolVLA 均采用）上拟合 KFAC 曲率；速度对权重线性，故权重雅可比 $J^\theta$ 解析可得。</span></p>
 </div>
-<div class="comp-rule-block is-coral">
+<div class="paper-panel">
 <h3><span lang="en">BayesDiff’s key limitation (Eq. 6–8)</span><span lang="zh-CN">BayesDiff 的核心局限（Eq. 6–8）</span></h3>
 <div class="formula">$$P_{i+1} = P_i + 2\Delta t\,\operatorname{diag}\operatorname{Cov}(x_i, u_i) + \Delta t^2\,\operatorname{diag}\operatorname{Cov}(u_i)$$</div>
-<p><span lang="en">Every expectation is taken under $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ with $\theta$ integrated out first. This marginalization <strong>treats the weights as independent of the state they generate</strong>—discarding $\operatorname{Cov}(x_i, \delta\theta)$.</span><span lang="zh-CN">递推中所有期望均在乘积分布 $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ 下计算（先积分消去 $\theta$）。这种边缘化<strong>把权重当成与其生成的状态彼此独立</strong>，丢失了 $\operatorname{Cov}(x_i, \delta\theta)$。</span></p>
+<p><span lang="en">Every expectation is taken under $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ with $\theta$ integrated out first. This marginalization <strong>treats the weights as independent of the state they generate</strong>—discarding $\operatorname{Cov}(x_i, \delta\theta)$.</span><span lang="zh-CN">递推中所有期望均在乘积分布 $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ 下计算（先积分消去 $\theta$），相当于<strong>把权重当成与状态彼此独立</strong>，丢失了 $\operatorname{Cov}(x_i, \delta\theta)$。</span></p>
 </div>
 </div>
 </div>

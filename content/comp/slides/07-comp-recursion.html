@@ -4,8 +4,7 @@
 <nav aria-label="The Method" class="paper-section-path"><strong><span lang="en">The Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-comp"><span lang="en">4-step flow</span><span lang="zh-CN">四步流程</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Theorem 2</span><span lang="zh-CN">定理 2</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF / UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="07 · §3 · Joint linearization &amp; four-step CoMP workflow">07 · §3 · Eq. 11–14 ↗</a>
 </header>
-<div class="brief-body paper-body comp-body">
-<div class="comp-method-card" data-comp-method="">
+<div class="brief-body paper-body comp-body" data-comp-method="">
 <div class="comp-method-top">
 <dl class="comp-notation" aria-label="CoMP state and weight notation">
 <div><dt>$m_i$</dt><dd><span lang="en">State mean</span><span lang="zh-CN">状态均值</span></dd></div>
@@ -13,7 +12,7 @@
 <div><dt>$C_i = \operatorname{Cov}(x_i, \theta)$</dt><dd><span lang="en">State–weight cross-cov.</span><span lang="zh-CN">状态—权重互协方差</span></dd></div>
 <div><dt>$\Sigma_\theta$</dt><dd><span lang="en">Fixed weight cov.</span><span lang="zh-CN">固定权重协方差</span></dd></div>
 </dl>
-<span class="comp-explore-pill"><span lang="en">Select a step to inspect</span><span lang="zh-CN">点击步骤切换公式与说明</span></span>
+<span class="comp-caption"><span lang="en">Click a step below to inspect its equation</span><span lang="zh-CN">点击下方步骤查看对应公式与说明</span></span>
 </div>
 <div class="comp-method-flow" role="group" aria-label="The four steps of CoMP">
 <button aria-pressed="false" class="comp-method-step" data-method-step="0" type="button">
@@ -30,7 +29,7 @@
 <span aria-hidden="true" class="comp-flow-arrow">→</span>
 <button aria-pressed="true" class="comp-method-step" data-method-step="2" type="button">
 <span class="comp-step-num"><span lang="en">3. Propagate</span><span lang="zh-CN">3. 联合传播矩</span></span>
-<svg aria-hidden="true" viewBox="0 0 240 112"><path class="cm-bracket" d="M58 10H48V100H58M182 10H192V100H182"/><rect class="cm-mat-state" height="36" rx="5" width="52" x="63" y="15"/><rect class="cm-mat-cross" height="36" rx="5" width="52" x="123" y="15"/><rect class="cm-mat-cross" height="36" rx="5" width="52" x="63" y="59"/><rect class="cm-mat-weight" height="36" rx="5" width="52" x="123" y="59"/><text class="cm-sym" text-anchor="middle" x="89" y="40">P</text><text class="cm-sym is-light" text-anchor="middle" x="149" y="40">C</text><text class="cm-sym is-light" text-anchor="middle" x="89" y="84">Cᵀ</text><text class="cm-sym" text-anchor="middle" x="149" y="84">Σ<tspan baseline-shift="sub" font-size="13">θ</tspan></text></svg>
+<svg aria-hidden="true" viewBox="0 0 240 112"><path class="cm-bracket" d="M58 10H48V100H58M182 10H192V100H182"/><rect class="cm-mat-state" height="36" rx="4" width="52" x="63" y="15"/><rect class="cm-mat-cross" height="36" rx="4" width="52" x="123" y="15"/><rect class="cm-mat-cross" height="36" rx="4" width="52" x="63" y="59"/><rect class="cm-mat-weight" height="36" rx="4" width="52" x="123" y="59"/><text class="cm-sym" text-anchor="middle" x="89" y="40">P</text><text class="cm-sym is-light" text-anchor="middle" x="149" y="40">C</text><text class="cm-sym is-light" text-anchor="middle" x="89" y="84">Cᵀ</text><text class="cm-sym" text-anchor="middle" x="149" y="84">Σ<tspan baseline-shift="sub" font-size="13">θ</tspan></text></svg>
 <span class="comp-step-sub"><span lang="en">Carry $P_i$ and cross-covariance $C_i$ jointly.</span><span lang="zh-CN">在每一步同步更新 $P_i$ 与 $C_i$。</span></span>
 </button>
 <span aria-hidden="true" class="comp-flow-arrow">→</span>
@@ -43,20 +42,18 @@
 <div aria-live="polite" class="comp-method-detail">
 <div class="comp-detail-pane" data-method-detail="0" hidden="">
 <div class="comp-detail-text">
-<span class="comp-detail-tag"><span lang="en">1. Fit Laplace posterior</span><span lang="zh-CN">1. 拟合 Laplace 后验</span></span>
-<h3><span lang="en">Fit uncertainty around the pre-trained weights</span><span lang="zh-CN">围绕预训练权重拟合高斯后验</span></h3>
-<p><span lang="en">Fit a last-layer Laplace posterior on a data subset centered at the pre-trained MAP weights. The rest of the policy stays frozen, and $\Sigma_\theta$ stays fixed throughout integration.</span><span lang="zh-CN">在数据子集上围绕预训练权重 $\theta_{\mathrm{MAP}}$ 拟合末层 Laplace 后验。策略其余部分完全冻结，$\Sigma_\theta$ 在积分全程保持不变。</span></p>
+<h3><span lang="en">1 · Fit uncertainty around pre-trained weights</span><span lang="zh-CN">1 · 围绕预训练权重拟合高斯后验</span></h3>
+<p><span lang="en">Fit a last-layer Laplace posterior on a data subset centered at $\theta_{\mathrm{MAP}}$. The rest of the policy stays frozen, and $\Sigma_\theta$ stays fixed throughout integration.</span><span lang="zh-CN">在数据子集上围绕预训练权重 $\theta_{\mathrm{MAP}}$ 拟合末层 Laplace 后验。策略其余部分完全冻结，$\Sigma_\theta$ 在积分全程保持不变。</span></p>
 </div>
 <div class="comp-detail-eq">
 <div class="formula">$$\theta \sim \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta)$$</div>
-<p><span lang="en">Appending observation embeddings with zero weights widens $\Sigma_\theta$ without changing MAP predictions.</span><span lang="zh-CN">零权重拼接观测嵌入可进一步拓宽后验感知，且完全不改原策略输出。</span></p>
+<p><span lang="en">Appending observation embeddings with zero weights widens $\Sigma_\theta$ without changing MAP predictions.</span><span lang="zh-CN">零权重拼接观测嵌入可拓宽后验感知，且完全不改变原策略动作。</span></p>
 </div>
 </div>
 <div class="comp-detail-pane" data-method-detail="1" hidden="">
 <div class="comp-detail-text">
-<span class="comp-detail-tag"><span lang="en">2. Initialize</span><span lang="zh-CN">2. 初始化</span></span>
-<h3><span lang="en">Fix the noise so spread comes strictly from weights</span><span lang="zh-CN">锁定初始噪声，使离散度纯粹来自权重</span></h3>
-<p><span lang="en">Draw one initial noise sample $x_0$ and hold both $x_0$ and observation $c(o)$ fixed. Before integration begins, state variance and state–weight coupling are both zero.</span><span lang="zh-CN">采样单个初始噪声 $x_0$ 并在本次评估中固定 $x_0$ 与观测条件 $c(o)$。积分开始前，状态尚未受权重影响，故初始协方差与互协方差均为零。</span></p>
+<h3><span lang="en">2 · Fix the noise so spread comes strictly from weights</span><span lang="zh-CN">2 · 锁定初始噪声，使离散度纯粹来自权重</span></h3>
+<p><span lang="en">Draw one initial noise sample $x_0$ and hold both $x_0$ and observation $c(o)$ fixed. Before integration starts, state variance and state–weight coupling are zero.</span><span lang="zh-CN">采样单个初始噪声 $x_0$ 并固定 $x_0$ 与观测条件 $c(o)$。积分开始前，状态尚未受权重影响，初始协方差与互协方差均为零。</span></p>
 </div>
 <div class="comp-detail-eq">
 <div class="formula">$$m_0 = x_0, \quad P_0 = 0, \quad C_0 = 0$$</div>
@@ -65,9 +62,8 @@
 </div>
 <div class="comp-detail-pane" data-method-detail="2">
 <div class="comp-detail-text">
-<span class="comp-detail-tag"><span lang="en">3. Propagate (Eq. 11–14)</span><span lang="zh-CN">3. 联合传播（Eq. 11–14）</span></span>
-<h3><span lang="en">Jointly linearize $(x_i, \theta)$ so $\delta\theta$ stays locked across steps</span><span lang="zh-CN">对 $(x_i, \theta)$ 联合线性化，显式保留跨步状态—权重依赖</span></h3>
-<p><span lang="en">Stack $z_i = (\delta x_i, \delta\theta)$ with transition $\begin{pmatrix}A_i &amp; B_i\\ 0 &amp; I\end{pmatrix}$: the bottom-right identity block $I$ carries the same $\delta\theta$ unchanged, updating $(m_i, P_i, C_i)$ together in closed form.</span><span lang="zh-CN">将状态与权重偏离拼为联合向量 $z_i = (\delta x_i, \delta\theta)$，转移块矩阵右下角的单位块 $I$ 锁定同一 $\delta\theta$ 贯穿全程，同步闭式更新 $(m_i, P_i, C_i)$。</span></p>
+<h3><span lang="en">3 · Jointly linearize $(x_i, \theta)$ so $\delta\theta$ stays locked across steps (Eq. 11–14)</span><span lang="zh-CN">3 · 联合线性化 $(x_i, \theta)$，显式保留跨步依赖（Eq. 11–14）</span></h3>
+<p><span lang="en">Stack $z_i = (\delta x_i, \delta\theta)$ with transition $\begin{pmatrix}A_i &amp; B_i\\ 0 &amp; I\end{pmatrix}$: the identity block $I$ carries the same $\delta\theta$ unchanged, updating $(m_i, P_i, C_i)$ together in closed form.</span><span lang="zh-CN">将状态与权重偏离拼为联合向量 $z_i = (\delta x_i, \delta\theta)$，转移块矩阵右下角单位块 $I$ 锁定同一 $\delta\theta$ 贯穿全程，同步闭式更新 $(m_i, P_i, C_i)$。</span></p>
 </div>
 <div class="comp-detail-eq">
 <div class="formula">$$\begin{aligned}C_{i+1} &amp;= A_i C_i + B_i \Sigma_\theta\\ A_i &amp;= I + \Delta t J_i^x,\quad B_i = \Delta t J_i^\theta\end{aligned}$$</div>
@@ -76,14 +72,12 @@
 </div>
 <div class="comp-detail-pane" data-method-detail="3" hidden="">
 <div class="comp-detail-text">
-<span class="comp-detail-tag"><span lang="en">4. Final uncertainty</span><span lang="zh-CN">4. 终点不确定性评分</span></span>
-<h3><span lang="en">Read epistemic spread from the final state covariance</span><span lang="zh-CN">由终点动作块协方差 $P_T$ 量化不确定性</span></h3>
-<p><span lang="en">After $T$ Euler steps, CoMP returns a Gaussian approximation $\mathcal{N}(m_T, P_T)$ for the generated action chunk. Total variance is $\operatorname{tr}(P_T)$, or accumulated-displacement trace for robot control.</span><span lang="zh-CN">完成 $T$ 步欧拉积分后得到动作块的高斯近似 $\mathcal{N}(m_T, P_T)$。总方差为 $\operatorname{tr}(P_T)$；机器人操作任务进一步使用计入跨步相关性的末端位移迹 $U_{\mathrm{endpoint}}$。</span></p>
+<h3><span lang="en">4 · Read epistemic spread from final state covariance</span><span lang="zh-CN">4 · 由终点动作块协方差 $P_T$ 量化不确定性</span></h3>
+<p><span lang="en">After $T$ Euler steps, CoMP returns a Gaussian approximation $\mathcal{N}(m_T, P_T)$ for the generated action chunk. Robot control uses accumulated-displacement trace $U_{\mathrm{end}}$ (App. A.5).</span><span lang="zh-CN">完成 $T$ 步欧拉积分后得到动作块的高斯近似 $\mathcal{N}(m_T, P_T)$。机器人操作进一步采用计入跨步相关性的累积位移迹 $U_{\mathrm{end}}$（附录 A.5）。</span></p>
 </div>
 <div class="comp-detail-eq">
 <div class="formula">$$U_{\mathrm{chunk}} = \operatorname{tr}(P_T), \quad U_{\mathrm{end}} = \operatorname{tr}\!\Big(\sum_{k,k'} [P_T]_{kk'}\Big)$$</div>
-<p><span lang="en">Adapted from the CoMP project page interactive workflow (Paper §3, App. A.5).</span><span lang="zh-CN">改编自 CoMP 官方项目页四步工作流（论文 §3、附录 A.5）。</span></p>
-</div>
+<p><span lang="en">Workflow adapted from the CoMP project page (Paper §3, App. A.5).</span><span lang="zh-CN">流程改编自 CoMP 官方项目页（论文 §3、附录 A.5）。</span></p>
 </div>
 </div>
 </div>

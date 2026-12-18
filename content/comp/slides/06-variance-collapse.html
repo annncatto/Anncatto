@@ -6,15 +6,15 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-thm-split">
-<div class="comp-editorial-stack">
-<div class="comp-rule-block">
+<div class="comp-prose-stack">
+<div class="comp-section-block">
 <h3><span lang="en">BayesDiff total-variance recursion (Eq. 9)</span><span lang="zh-CN">BayesDiff 单步总方差递推（Eq. 9）</span></h3>
 <div class="formula" lang="en">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x\!\big[x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i, t_i)\big]}_{\text{transport of belief } \le (1 + \Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\text{epistemic injection}}$$</div>
 <div class="formula" lang="zh-CN">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x\!\big[x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i, t_i)\big]}_{\text{已有信念经欧拉步拉伸 } \le (1 + \Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\text{单步认知方差注入}}$$</div>
 <p><span lang="en">Under <strong>(A1)</strong> $L$-Lipschitz velocity $u_{\theta_{\mathrm{MAP}}}$ and <strong>(A2)</strong> bounded predictive variance $\sum_d \gamma_d^2 \le \bar\sigma_{\max}^2$, the chain accumulates $T = 1/\Delta t$ independent injections of size $\Delta t^2$:</span><span lang="zh-CN">在常规假设 <strong>(A1)</strong> 速度场 $L$-Lipschitz 连续与 <strong>(A2)</strong> 单步预测方差有界 $\sum_d \gamma_d^2 \le \bar\sigma_{\max}^2$ 下，整条链仅累积 $T=1/\Delta t$ 次 $\Delta t^2$ 量级的注入：</span></p>
 <div class="formula is-primary">$$\operatorname{tr} P_T \;\le\; e^{2L}\frac{\bar\sigma_{\max}^2}{T} \;=\; O\!\left(\frac{1}{T}\right)$$</div>
 </div>
-<div class="comp-rule-block is-coral">
+<div class="comp-section-block comp-dashed-top">
 <h3><span lang="en">Artificial tradeoff &amp; scope (Corollaries 1–2)</span><span lang="zh-CN">人为矛盾与适用范围（推论 1–2）</span></h3>
 <ul>
 <li><span lang="en"><strong>Tradeoff:</strong> Finer integration better approximates the ODE solution, yet drives reported epistemic uncertainty toward zero.</span><span lang="zh-CN"><strong>人为矛盾：</strong>网格越细、ODE 求解越准确，报告的认知不确定性反而趋近于零。</span></li>
