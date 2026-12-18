@@ -2,58 +2,58 @@
 <header class="slide-header"><h2 id="c-overview-title"><span lang="en">Problem and Three Contributions</span><span lang="zh-CN">研究问题与三项贡献</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
 <div class="brief-body paper-body">
 <div class="overview-question-box">
-<p><span lang="en"><strong>Core question:</strong> How to get reliable, step-invariant epistemic uncertainty from a <strong>single frozen pre-trained flow policy</strong>—no retraining, no ensembles?</span><span lang="zh-CN"><strong>核心问题：</strong><strong>不重训、不训练多模型集成</strong>，如何从单个冻结的预训练流匹配策略中提取准确且步数无关的认知不确定性？</span></p>
+<p><span lang="en"><strong>Core question:</strong> Flow-matching policies ($\pi_{0.5}$, GR00T, SmolVLA) still output smooth actions on unfamiliar scenes or vague instructions. Without retraining or deep ensembles, <strong>how can a single pre-trained policy quantify its epistemic uncertainty?</strong></span><span lang="zh-CN"><strong>研究问题：</strong>流匹配机器人策略（$\pi_{0.5}$、GR00T、SmolVLA）在陌生场景或模糊指令下仍会输出平滑动作。在不重训策略、不构建多模型集成的前提下，<strong>如何从单个预训练策略中可靠估计其认知不确定性？</strong></span></p>
 </div>
 <div class="overview-research-grid">
 <div class="overview-stack">
 <div class="overview-contributions">
 <div class="overview-contribution">
-<h3><span lang="en">1 · Collapse Proof</span><span lang="zh-CN">1 · 坍缩定理</span></h3>
+<h3><span lang="en">1 · Why It Fails</span><span lang="zh-CN">1 · 揭示失真根源</span></h3>
 <ul>
-<li><span lang="en">BayesDiff marginalizes $\theta$ per step</span><span lang="zh-CN">定位每步边缘化的根因</span></li>
-<li><span lang="en">Proves $O(1/T)$ decay on ODEs</span><span lang="zh-CN">证明 $O(1/T)$ 方差坍缩</span></li>
-<li><span lang="en">Holds for full $\Sigma$ &amp; SDEs</span><span lang="zh-CN">涵盖满协方差与扩散 SDE</span></li>
+<li><span lang="en">Finds a flaw in existing single-model propagation (BayesDiff)</span><span lang="zh-CN">发现现有单模型传播方法（BayesDiff）的理论漏洞</span></li>
+<li><span lang="en">Finer integration steps shrink reported uncertainty to zero</span><span lang="zh-CN">积分步数切得越细，报告的不确定性反而趋近于零</span></li>
+<li><span lang="en">Creates a paradox: better solver accuracy, worse confidence</span><span lang="zh-CN">形成“轨迹越准、估计越假”的人为矛盾</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Why BayesDiff fails</span><span lang="zh-CN">揭示坍缩根因</span></p>
+<p class="overview-deliverable"><span lang="en">Diagnose collapse</span><span lang="zh-CN">定位方差坍缩</span></p>
 </div>
 <div class="overview-contribution">
-<h3><span lang="en">2 · CoMP Estimators</span><span lang="zh-CN">2 · 相干矩传播</span></h3>
+<h3><span lang="en">2 · CoMP Method</span><span lang="zh-CN">2 · 跨步一致传播</span></h3>
 <ul>
-<li><span lang="en">Carry cross-covariance $C_i$</span><span lang="zh-CN">显式携带互协方差 $C_i$</span></li>
-<li><span lang="en">Restores $O(1)$ variance bound</span><span lang="zh-CN">恢复步数无关 $O(1)$ 上界</span></li>
-<li><span lang="en">CoMP-EKF &amp; CoMP-UKF</span><span lang="zh-CN">提出 EKF / UKF 两种实现</span></li>
+<li><span lang="en">Keeps state–weight coupling across every integration step</span><span lang="zh-CN">在多步积分中保留状态与权重之间的联动关系</span></li>
+<li><span lang="en">Uncertainty stays stable no matter how many steps are used</span><span lang="zh-CN">让不确定性不再随积分步数增多而衰减消失</span></li>
+<li><span lang="en">Provides two estimators scaling from small nets to large VLAs</span><span lang="zh-CN">给出适配小模型与大型 VLA 的两种传播实现</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Step-invariant UQ</span><span lang="zh-CN">步数无关传播</span></p>
+<p class="overview-deliverable"><span lang="en">Step-invariant UQ</span><span lang="zh-CN">修好跨步传播</span></p>
 </div>
 <div class="overview-contribution">
-<h3><span lang="en">3 · Augmented Head</span><span lang="zh-CN">3 · 观测增强头</span></h3>
+<h3><span lang="en">3 · Input Boost</span><span lang="zh-CN">3 · 零重训感知增强</span></h3>
 <ul>
-<li><span lang="en">Append existing VLM $c(o)$</span><span lang="zh-CN">拼接现成 VLM 嵌入 $c(o)$</span></li>
-<li><span lang="en">Zero weights: same actions</span><span lang="zh-CN">补零权重：动作逐位不变</span></li>
-<li><span lang="en">1-pass fit, no OOD data</span><span lang="zh-CN">单遍拟合，无需 OOD 集</span></li>
+<li><span lang="en">Action-head features alone can miss visual or language shifts</span><span lang="zh-CN">仅靠动作头末层特征容易忽略视觉与语言歧义</span></li>
+<li><span lang="en">Reuses observation features the policy already computes</span><span lang="zh-CN">直接复用策略原本算好的观测表征，不改变原动作</span></li>
+<li><span lang="en">Needs no policy retraining and no external OOD dataset</span><span lang="zh-CN">无需重训策略，也不依赖额外的分布外数据</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Fixes feature collapse</span><span lang="zh-CN">消除特征坍缩</span></p>
+<p class="overview-deliverable"><span lang="en">Restore awareness</span><span lang="zh-CN">补齐输入敏感度</span></p>
 </div>
 </div>
 <div aria-label="Problem to method workflow" class="overview-workflow">
-<p><span lang="en">Diagnose $O(1/T)$</span><span lang="zh-CN">定位坍缩根因</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Carry $C_i$</span><span lang="zh-CN">补回互协方差 $C_i$</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Reuse $c(o)$</span><span lang="zh-CN">拼接观测嵌入 $c(o)$</span></p>
+<p><span lang="en">Find why it fails</span><span lang="zh-CN">揭示为何失真</span></p><span aria-hidden="true">→</span>
+<p><span lang="en">Fix propagation</span><span lang="zh-CN">修好跨步传播</span></p><span aria-hidden="true">→</span>
+<p><span lang="en">Boost perception</span><span lang="zh-CN">补强输入感知</span></p>
 </div>
 </div>
 <div aria-hidden="true" class="overview-discovery-arrow"><svg focusable="false" viewBox="0 0 100 140"><path d="M8 48H44V20L94 70L44 120V92H8Z" fill="#eef7f3" stroke="#87afa0" stroke-linejoin="round" stroke-width="1.4"></path></svg></div>
 <div class="overview-findings">
 <div class="overview-finding">
-<h3><span lang="en">1 · Same weights must stay coupled</span><span lang="zh-CN">洞见 1 · 恒定权重决定相干叠加</span></h3>
-<p><span lang="en">Dropping $C_i$ sums variances ($T\Delta t^2 = 1/T$); carrying $C_i$ <strong>sums amplitudes before squaring</strong> ($(T\Delta t)^2 = 1$).</span><span lang="zh-CN">丢弃 $C_i$ 是先平方再求和（$1/T$）；保留 $C_i$ 才能<strong>先叠加振幅再平方</strong>（$O(1)$）。</span></p>
+<h3><span lang="en">Why did uncertainty vanish?</span><span lang="zh-CN">为什么不确定性会消失？</span></h3>
+<p><span lang="en">One fixed set of model weights drives the entire action rollout. Treating it as <strong>independent noise at each step</strong> makes uncertainty average away as steps increase.</span><span lang="zh-CN">同一份模型参数贯穿整个动作生成过程；若错当成<strong>每一步彼此独立的随机噪声</strong>，不确定性就会随步数加密不断抵消。</span></p>
 </div>
 <div class="overview-finding">
-<h3><span lang="en">2 · UKF scales cleanly to deep VLAs</span><span lang="zh-CN">洞见 2 · 深层 VLA 优先用 UKF</span></h3>
-<p><span lang="en">Batched sigma points capture nonlinear curvature with <strong>zero backward passes</strong>, while linear-head $B_i$ stays analytic.</span><span lang="zh-CN">确定性 sigma 点单批前向即可保留曲率且<strong>免反传</strong>，线性末层 $B_i$ 依然解析可得。</span></p>
+<h3><span lang="en">How does CoMP fix it?</span><span lang="zh-CN">CoMP 的核心思路是什么？</span></h3>
+<p><span lang="en">By carrying how the evolving state depends on the shared weights, deviations <strong>accumulate coherently across steps</strong>—recovering true spread at any step count.</span><span lang="zh-CN">在多步积分中持续追踪状态与共享参数的联动，让各步偏差<strong>沿一致方向相干累积</strong>，无论切分多少步都能还原真实不确定性。</span></p>
 </div>
 <div class="overview-finding">
-<h3><span lang="en">3 · Propagation + features both matter</span><span lang="zh-CN">洞见 3 · 传播与特征缺一不可</span></h3>
-<p><span lang="en">Accurate ODE propagation still misses vague inputs if last-layer features collapse; <strong>reusing $c(o)$</strong> helps all Laplace estimators.</span><span lang="zh-CN">仅修传播仍会因特征坍缩漏掉语义模糊；<strong>复用 $c(o)$</strong> 免重训同时提升所有基线。</span></p>
+<h3><span lang="en">What else do large VLAs need?</span><span lang="zh-CN">落地到大型 VLA 还需要什么？</span></h3>
+<p><span lang="en">Even accurate propagation fails if final-layer features discard novel cues. <strong>Reusing the backbone’s own observation features</strong> restores sensitivity without altering actions.</span><span lang="zh-CN">传播再准，若末层特征把分布外视觉和语言线索滤掉了也无济于事；<strong>复用主干现成的观测特征</strong>，不改原动作就能补回敏感度。</span></p>
 </div>
 </div>
 </div>

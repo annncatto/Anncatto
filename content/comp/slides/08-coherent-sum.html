@@ -2,12 +2,12 @@
 <header class="slide-header">
 <h2 id="c-coherent-title"><span lang="en">Theorem 2: Coherent Sum Restores $O(1)$</span><span lang="zh-CN">定理 2：相干叠加恢复 $O(1)$</span></h2>
 <nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="09 · §3 · Proposition 2 &amp; Theorem 2">09 · §3 · Prop. 2 · Thm. 2 ↗</a>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="08 · §3 · Proposition 2 &amp; Theorem 2">08 · §3 · Prop. 2 · Thm. 2 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-proof-top">
 <div class="paper-panel comp-proof-card is-scalar">
-<h3><span lang="en">5-second 1D intuition ($\Delta t = 1/T$, error $\delta u \sim \mathcal{N}(0,\sigma^2)$)</span><span lang="zh-CN">5 秒 1D 标量直觉（步长 $\Delta t = 1/T$，速度误差方差 $\sigma^2$）</span></h3>
+<h3><span lang="en">1D scalar intuition ($\Delta t = 1/T$, velocity variance $\sigma^2$)</span><span lang="zh-CN">一维标量直觉（步长 $\Delta t = 1/T$，速度误差方差 $\sigma^2$）</span></h3>
 <div class="formula" lang="en">$$\begin{aligned}\text{Indep. }\delta u_i:\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{Same }\delta u:\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
 <div class="formula" lang="zh-CN">$$\begin{aligned}\text{独立噪声 } \delta u_i:\;\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{同一偏置 } \delta u:\;\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
 <p><span lang="en"><strong>Essence:</strong> Square-then-sum gives $1/T$; coherent sum-then-square stays $O(1)$.</span><span lang="zh-CN"><strong>本质：</strong>先平方再求和必缩成 $1/T$；先叠加振幅再平方恒为 $O(1)$。</span></p>

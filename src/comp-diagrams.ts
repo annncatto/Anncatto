@@ -71,28 +71,6 @@ function frame(id: string, title: string, content: string, width = 1260, height 
 export function renderCompDiagram(name: string): string {
   const id = `comp-${name}`;
 
-  if (name === 'flow-policy') {
-    return frame(
-      id,
-      'Flow-matching robot policy pipeline from observation and noise to action chunk',
-      box(12, 10, 276, 80, 'Observation o = (s, I, ℓ)|State · cameras · language', '观测 o = (s, I, ℓ)|本体状态 · 相机 · 语言指令', 'blue', 19) +
-        arrow(id, 'M296 50H358', blue) +
-        box(368, 10, 326, 80, 'Frozen VLM Backbone|Encodes o once into c(o)', '冻结 VLM 主干|一次编码为条件 c(o)', 'gray', 19) +
-        arrow(id, 'M531 90V128', blue) +
-        box(12, 136, 276, 80, 'Initial Noise x_{0} ~ N(0, I)|Fixed seed for one rollout', '初始噪声 x_{0} ~ N(0, I)|单次采样起点', 'gray', 19) +
-        arrow(id, 'M296 176H358', muted) +
-        box(368, 136, 326, 80, 'Action Expert u_{θ}(x_{i}, t_{i}, c(o))|T Euler steps (Δt = 1/T)', '动作专家 u_{θ}(x_{i}, t_{i}, c(o))|T 步欧拉积分（Δt = 1/T）', 'blue', 19) +
-        `<path d="M485 216C485 244 577 244 577 218" fill="none" stroke="${blue}" stroke-width="2" marker-end="url(#${id}-arrow)"/>` +
-        label(531, 255, 'x_{i+1} = x_{i} + Δt · u_{θ}', 'x_{i+1} = x_{i} + Δt · u_{θ}', 17.5, blue, 600) +
-        arrow(id, 'M702 176H812', green) +
-        box(822, 128, 426, 96, 'Action Chunk x_{T} = a_{1:H} ∈ R^{D}|Horizon H × action dim d_{a} (D = H d_{a})', '动作块 x_{T} = a_{1:H} ∈ R^{D}|预测步长 H × 单步维数 d_{a}（D = H d_{a}）', 'green', 19) +
-        arrow(id, 'M1035 128V96', amber, true) +
-        box(822, 10, 426, 80, 'Deployment Blind Spot|Smooth actions even on OOD / vague inputs', '部署盲区|即使面对分布外场景或模糊指令仍输出平滑动作', 'amber', 18.5),
-      1260,
-      272,
-    );
-  }
-
   if (name === 'last-layer-laplace') {
     return frame(
       id,

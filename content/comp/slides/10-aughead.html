@@ -2,11 +2,11 @@
 <header class="slide-header">
 <h2 id="c-aughead-title"><span lang="en">Zero-Retraining Augmented Head</span><span lang="zh-CN">零重训观测增强末层</span></h2>
 <nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="11 · §§2–3 &amp; App. A.3 · Augmented last-layer Laplace">11 · §§2–3 · Eq. 5 · App. A.3 ↗</a>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="10 · §§2–3 &amp; App. A.3 · Augmented last-layer Laplace">10 · §§2–3 · Eq. 5 · App. A.3 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-hook is-amber">
-<p><span lang="en"><strong>Is fixing ODE propagation enough?</strong> No—last-layer features $\phi(x, t)$ only learn to regress velocity and compress away OOD visual/language cues (<strong>feature collapse</strong>).</span><span lang="zh-CN"><strong>只修好 ODE 传播就够了吗？</strong>不够——末层特征 $\phi(x, t)$ 只拟合速度，会压扁分布外视觉与语义线索（<strong>特征坍缩</strong>）：源头失明，传播再准也盲。</span></p>
+<p><span lang="en"><strong>Second bottleneck — feature collapse:</strong> Fixing ODE propagation alone cannot detect unfamiliar inputs when last-layer features $\phi(x, t)$, trained only for velocity regression, compress away visual and language cues.</span><span lang="zh-CN"><strong>第二项瓶颈（特征坍缩）：</strong>仅修复 ODE 传播仍不足以识别分布外输入——只受速度回归监督的末层特征 $\phi(x, t)$ 会压缩掉训练分布内用不到的视觉与语言线索。</span></p>
 </div>
 <figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:augmented-head}}<figcaption><span lang="en">Append pre-computed VLM embeddings $c(o)$ with zero weights: exact same actions, strictly wider posterior.</span><span lang="zh-CN">零权重拼接策略已算好的 VLM 观测嵌入 $c(o)$：动作逐位不变，后验敏感度严格拓宽。</span></figcaption></figure>
 <div class="paper-columns paper-divided">
@@ -14,7 +14,7 @@
 <h3><span lang="en">Why reuse $c(o)$ instead of LULA?</span><span lang="zh-CN">对比 LULA：为什么直接复用 $c(o)$？</span></h3>
 <ul>
 <li><span lang="en"><strong>LULA gap:</strong> Trains auxiliary zero-weighted units on an <em>external OOD dataset</em>—unavailable for frozen foundation policies.</span><span lang="zh-CN"><strong>LULA 缺口：</strong>需要外部 OOD 数据集训练辅助单元，预训练冻结策略不具备该条件。</span></li>
-<li><span lang="en"><strong>CoMP shortcut:</strong> VLAs already compute rich $c(o)$; one KFAC curvature pass suffices, improving <strong>CoMP and all Laplace baselines alike</strong>.</span><span lang="zh-CN"><strong>CoMP 巧解：</strong>VLA 本已算出 $c(o)$，单遍重算 KFAC 即可，同时惠及 <strong>CoMP 与全部末层 Laplace 基线</strong>。</span></li>
+<li><span lang="en"><strong>CoMP design:</strong> VLAs already compute rich $c(o)$; one KFAC curvature pass suffices, improving <strong>CoMP and all Laplace baselines alike</strong>.</span><span lang="zh-CN"><strong>本文方案：</strong>VLA 主干本已算出 $c(o)$，单遍重算 KFAC 即可，同时惠及 <strong>CoMP 与全部末层 Laplace 基线</strong>。</span></li>
 </ul>
 </div>
 <div class="paper-panel">

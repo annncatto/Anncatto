@@ -2,7 +2,7 @@
 <header class="slide-header">
 <h2 id="c-validation-title"><span lang="en">Validation: Four Core Findings</span><span lang="zh-CN">实验验证：四项核心结论</span></h2>
 <nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心验证</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-takeaways"><span lang="en">Boundaries</span><span lang="zh-CN">边界与总结</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="12 · §4 · Evaluation Q1–Q4">12 · §4 · Q1–Q4 ↗</a>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="11 · §4 · Evaluation Q1–Q4">11 · §4 · Q1–Q4 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-val-grid">
@@ -13,7 +13,7 @@
 </div>
 <p class="comp-val-setup"><span lang="en">robomimic · Diffusion Policy · vs. posterior reference across $T$</span><span lang="zh-CN">robomimic · 跨步数 $T$ 对照后验抽样真值</span></p>
 <p class="comp-val-verdict"><span lang="en">BayesDiff collapses spread AND scrambles sample rankings as $T$ grows; CoMP matches both scale and ordering across all $T$.</span><span lang="zh-CN">BayesDiff 不只缩尺度，还随 $T$ 打乱样本排位；CoMP 尺度与排序全程步数无关。</span></p>
-<p class="comp-val-why"><span lang="en">→ Simple quantile/rank rescaling cannot fix BayesDiff (full $\Sigma$ still fails).</span><span lang="zh-CN">→ 单靠分位数或排名阈值救不了 BayesDiff（保留满协方差亦然）。</span></p>
+<p class="comp-val-why"><span lang="en">→ Simple quantile or rank rescaling cannot rescue BayesDiff (full $\Sigma$ still fails).</span><span lang="zh-CN">→ 单靠分位数或排名阈值无法补救 BayesDiff（保留满协方差亦然）。</span></p>
 </div>
 <div class="paper-panel comp-val-card">
 <div class="comp-val-head">

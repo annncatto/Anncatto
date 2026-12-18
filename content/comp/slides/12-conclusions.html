@@ -2,7 +2,7 @@
 <header class="slide-header">
 <h2 id="c-takeaways-title"><span lang="en">Boundaries and Takeaways</span><span lang="zh-CN">适用边界与全篇总结</span></h2>
 <nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心验证</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-takeaways"><span lang="en">Boundaries</span><span lang="zh-CN">边界与总结</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=9" rel="noopener" target="_blank" title="13 · §§6–7 · Limitations &amp; Conclusion">13 · §§6–7 · Table 1 ↗</a>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=9" rel="noopener" target="_blank" title="12 · §§6–7 · Limitations &amp; Conclusion">12 · §§6–7 · Table 1 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-three">
@@ -24,14 +24,14 @@
 </div>
 <div class="paper-columns paper-divided comp-deploy-row">
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Offline fine-tuning curation</span><span lang="zh-CN">当前即插即用 · 离线微调数据筛选</span></h3>
-<p><span lang="en">Score candidate demos once before training—latency-insensitive, replacing multi-model ensembles with one lightweight posterior.</span><span lang="zh-CN">微调前离线打分不受实时延迟制约，单模型 + 轻量后验即可替代昂贵的多模型集成。</span></p>
+<h3><span lang="en">Deployment fit · Offline fine-tuning curation</span><span lang="zh-CN">适用场景 · 离线微调数据筛选</span></h3>
+<p><span lang="en">Score candidate demos once before training—latency-insensitive, replacing multi-model ensembles with one lightweight posterior.</span><span lang="zh-CN">微调前离线打分不受实时延迟制约，单模型 + 轻量后验即可替代多模型集成。</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Safety-critical alarms</span><span lang="zh-CN">当前即插即用 · 安全关键低频预警</span></h3>
-<p><span lang="en">Combine <strong>CoMP-UKF + $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with conformal thresholds when missed failures outweigh extra compute.</span><span lang="zh-CN"><strong>CoMP-UKF + 增强头 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 配合保形阈值，适合漏报代价高的安全监控。</span></p>
+<h3><span lang="en">Deployment fit · Safety-critical monitoring</span><span lang="zh-CN">适用场景 · 安全关键低频监控</span></h3>
+<p><span lang="en">Combine <strong>CoMP-UKF + $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with conformal thresholds when missed failures outweigh extra compute.</span><span lang="zh-CN"><strong>CoMP-UKF + 增强头 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 配合保形阈值，适合漏报代价高的安全关键任务。</span></p>
 </div>
 </div>
-<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Takeaway:</strong> Trustworthy single-model epistemic UQ for flow policies needs <strong>coherent ODE propagation ($C_i$, via UKF)</strong> paired with <strong>uncollapsed observation features ($c(o)$)</strong>—fixing both step collapse and feature blindness without retraining.</span><span lang="zh-CN"><strong>一句话收束：</strong>单模型预训练流匹配策略的可靠认知不确定性 = <strong>跨步相干矩传播（$C_i$ + UKF）</strong> + <strong>零重训观测增强（$c(o)$）</strong>——不重训即同时消除步数坍缩与特征盲区。</span></p></aside>
+<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Conclusion:</strong> Reliable single-model epistemic uncertainty for flow policies requires <strong>coherent ODE propagation ($C_i$, via UKF)</strong> paired with <strong>uncollapsed observation embeddings ($c(o)$)</strong>—resolving both step collapse and feature collapse without retraining.</span><span lang="zh-CN"><strong>总结：</strong>单个预训练流匹配策略的可靠认知不确定性取决于<strong>跨步相干矩传播（$C_i$ + UKF）</strong>与<strong>零重训观测增强（$c(o)$）</strong>的协同——在不重训策略的前提下同时消除步数坍缩与特征坍缩。</span></p></aside>
 </div>
 </section>
