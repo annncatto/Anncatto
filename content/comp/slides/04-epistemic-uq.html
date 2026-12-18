@@ -1,53 +1,55 @@
 <section aria-labelledby="c-epistemic-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-epistemic">
 <header class="slide-header">
-<h2 id="c-epistemic-title"><span lang="en">Epistemic Uncertainty and Single-Model Routes</span><span lang="zh-CN">认知不确定性与单模型估计困境</span></h2>
+<h2 id="c-epistemic-title"><span lang="en">Single-Model Epistemic Uncertainty</span><span lang="zh-CN">单模型认知不确定性</span></h2>
 <nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-flow-policy"><span lang="en">Flow policy</span><span lang="zh-CN">流匹配策略</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">单模型困境</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank" title="04 · §§1 &amp; 5 · Epistemic UQ routes">04 · §§1, 5 ↗</a>
 </header>
-<div class="brief-body paper-body comp-table-body">
+<div class="brief-body paper-body comp-body">
+<div class="comp-hook">
+<p><span lang="en"><strong>Common question:</strong> Why not just sample multiple initial noises $x_0$ and measure action variance?</span><span lang="zh-CN"><strong>先答一个常见问题：</strong>流匹配本来就能随机采样，多抽几个噪声 $x_0$ 算动作方差不行吗？</span></p>
+</div>
 <div class="paper-columns paper-divided">
 <div class="paper-panel">
-<h3><span lang="en">Aleatoric uncertainty (varying $x_0$)</span><span lang="zh-CN">偶然不确定性（改变初始噪声 $x_0$）</span></h3>
-<p><span lang="en">Reflects inherent task multimodality—e.g., grasping a mug from left or right. Sampling multiple initial noises $x_0$ under one fixed weight $\theta$ only reveals data ambiguity, <strong>not whether the policy actually knows the scene</strong>.</span><span lang="zh-CN">反映任务固有的多模态性（如从左或从右抓取物体）。固定同一组权重 $\theta$ 重复抽样 $x_0$，只能看到多解分布，<strong>无法区分“合理多解”与“模型瞎猜”</strong>。</span></p>
+<h3><span lang="en">Varying $x_0$ → Aleatoric (task multimodality)</span><span lang="zh-CN">改变 $x_0$ → 偶然不确定性（任务多解）</span></h3>
+<p><span lang="en">Reflects valid alternative grasps (left vs. right) under <em>one fixed weight</em> $\theta$—cannot tell whether the policy actually knows the scene.</span><span lang="zh-CN">固定同一权重 $\theta$，只反映合法多解（如左抓/右抓），<strong>分不清“合理多解”还是“模型瞎猜”</strong>。</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">Epistemic uncertainty (varying $\theta \mid \mathcal{D}$)</span><span lang="zh-CN">认知不确定性（改变后验权重 $\theta \mid \mathcal{D}$）</span></h3>
-<p><span lang="en">Measures <strong>model ignorance</strong>: holding $x_0$ fixed, how much does the ODE endpoint $x_T$ diverge across weight settings $\theta$ consistent with training data $\mathcal{D}$? Because actions come from $T$ Euler steps, weight uncertainty must propagate through the entire ODE chain.</span><span lang="zh-CN">度量<strong>模型自身的无知程度</strong>：固定同一噪声 $x_0$，与训练数据 $\mathcal{D}$ 一致的不同权重 $\theta$ 会把终点 $x_T$ 推开多远？由于动作由 $T$ 步 ODE 积分产生，必须把权重不确定性沿整条积分链传播到末端。</span></p>
+<h3><span lang="en">Fixing $x_0$, varying $\theta \mid \mathcal{D}$ → Epistemic (ignorance)</span><span lang="zh-CN">固定 $x_0$、改变 $\theta \mid \mathcal{D}$ → 认知不确定性（模型无知）</span></h3>
+<p><span lang="en">Measures how far posterior weights consistent with $\mathcal{D}$ pull the ODE endpoint $x_T$ apart—<strong>must propagate through all $T$ steps</strong>.</span><span lang="zh-CN">衡量与训练数据一致的不同权重会把终点 $x_T$ 推开多远——<strong>必须沿全部 $T$ 步 ODE 传播</strong>。</span></p>
 </div>
 </div>
 <div class="slide-table comp-routes-table">
 <table>
-<colgroup><col style="width:18%"/><col style="width:36%"/><col style="width:18%"/><col style="width:28%"/></colgroup>
+<colgroup><col style="width:20%"/><col style="width:36%"/><col style="width:18%"/><col style="width:26%"/></colgroup>
 <thead>
 <tr>
-<th scope="col"><span lang="en">Approach family</span><span lang="zh-CN">估计路线</span></th>
-<th scope="col"><span lang="en">How it works</span><span lang="zh-CN">核心机制</span></th>
-<th scope="col"><span lang="en">Pre-trained fit</span><span lang="zh-CN">大模型适配</span></th>
-<th scope="col"><span lang="en">Key limitation</span><span lang="zh-CN">主要瓶颈</span></th>
+<th scope="col"><span lang="en">Route</span><span lang="zh-CN">估计路线</span></th>
+<th scope="col"><span lang="en">Mechanism</span><span lang="zh-CN">做法</span></th>
+<th scope="col"><span lang="en">Retraining?</span><span lang="zh-CN">大模型适配</span></th>
+<th scope="col"><span lang="en">Core bottleneck</span><span lang="zh-CN">核心瓶颈</span></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<th scope="row"><span lang="en">Deep ensembles</span><span lang="zh-CN">深度集成（训练多模型）</span></th>
-<td><span lang="en">Train $M$ independent copies; compare their rollouts or velocity fields (e.g., VFD-ens, DECU-ens).</span><span lang="zh-CN">独立训练 $M$ 份策略权重，比较各成员轨迹或速度场分歧（如 VFD-ens）。</span></td>
-<td><span lang="en">Requires full retraining &amp; $M\times$ storage</span><span lang="zh-CN">需重训并存储多份大模型</span></td>
-<td><span lang="en">Prohibitive at VLA foundation-model scale.</span><span lang="zh-CN">对十亿级 VLA 策略训练与部署成本过高。</span></td>
+<th scope="row"><span lang="en">Deep ensembles</span><span lang="zh-CN">深度集成</span></th>
+<td><span lang="en">Train $M$ independent copies (VFD-ens / DECU-ens)</span><span lang="zh-CN">独立训练 $M$ 份大模型比较分歧</span></td>
+<td><span lang="en">Full retrain × $M$</span><span lang="zh-CN">重训 + $M$ 倍存储</span></td>
+<td><span lang="en">Prohibitive at VLA scale</span><span lang="zh-CN">基础策略成本过高</span></td>
 </tr>
 <tr>
 <th scope="row"><span lang="en">Post-hoc sampling</span><span lang="zh-CN">事后后验采样</span></th>
-<td><span lang="en">Fit a weight posterior after training; draw $M$ weights and run multiple ODE paths or queries (GU, DEUA, DECU, VFD).</span><span lang="zh-CN">冻结主干拟合后验，抽样 $M$ 组权重运行多条积分或速度查询（GU / DEUA / DECU / VFD）。</span></td>
-<td><span lang="en">Single pre-trained model, no retraining</span><span lang="zh-CN">单模型免重训</span></td>
-<td><span lang="en">Monte Carlo sampling variance or heuristic proxies instead of analytic full-chunk covariance.</span><span lang="zh-CN">受限于有限样本随机误差，或仅用启发式代理而非解析动作块协方差。</span></td>
+<td><span lang="en">Draw $M$ posterior weights, run multiple paths (GU / VFD / DECU)</span><span lang="zh-CN">拟合后验后抽 $M$ 组权重跑多条路径</span></td>
+<td><span lang="en">Frozen single model</span><span lang="zh-CN">单模型免重训</span></td>
+<td><span lang="en">MC variance or heuristic proxies</span><span lang="zh-CN">采样方差或仅启发式代理</span></td>
 </tr>
 <tr class="is-ours">
 <th scope="row"><span lang="en">Moment propagation<br/>(BayesDiff → CoMP)</span><span lang="zh-CN">事后矩传播<br/>（BayesDiff → CoMP）</span></th>
-<td><span lang="en">Place a compact last-layer Laplace posterior on the velocity head and propagate $(m_i, P_i)$ analytically through the ODE.</span><span lang="zh-CN">在速度末层拟合轻量 Laplace 后验，沿单条 ODE 积分链解析传播均值与协方差。</span></td>
-<td><span lang="en">Single frozen policy, compact posterior</span><span lang="zh-CN">单冻结策略 + 轻量后验</span></td>
-<td><span lang="en">BayesDiff drops state–weight correlation ($O(1/T)$ collapse); <strong>CoMP fixes this root cause</strong>.</span><span lang="zh-CN">BayesDiff 丢弃跨步相关性导致 $O(1/T)$ 坍缩；<strong>本文 CoMP 从根源修复</strong>。</span></td>
+<td><span lang="en">Analytically propagate $(m_i, P_i)$ along one ODE chain</span><span lang="zh-CN">单条 ODE 链解析传播均值与协方差</span></td>
+<td><span lang="en">Frozen + compact head</span><span lang="zh-CN">单模型 + 轻量后验</span></td>
+<td><span lang="en">BayesDiff collapses at $O(1/T)$ → <strong>CoMP fixes it</strong></span><span lang="zh-CN">BayesDiff 存在 $O(1/T)$ 坍缩 → <strong>CoMP 修复</strong></span></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><span lang="en"><strong>Next step:</strong> To build a single-model moment propagator, we first attach a lightweight weight posterior to a frozen policy—via <strong>last-layer Laplace</strong>.</span><span lang="zh-CN"><strong>承接：</strong>要从单个冻结策略出发做矩传播，第一步是在不重训的前提下构造轻量权重后验——即<strong>末层 Laplace 近似</strong>。</span></p>
 </div>
 </section>

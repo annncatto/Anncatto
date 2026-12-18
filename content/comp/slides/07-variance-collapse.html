@@ -4,21 +4,17 @@
 <nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-flow-policy"><span lang="en">Flow policy</span><span lang="zh-CN">流匹配策略</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">单模型困境</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=4" rel="noopener" target="_blank" title="07 · §3 · Theorem 1 &amp; Corollaries 1–2">07 · §3 · Thm. 1 · App. A.1 ↗</a>
 </header>
-<div class="brief-body paper-body comp-theory-body">
+<div class="brief-body paper-body comp-body">
 <div class="comp-collapse-split">
 <div class="paper-copy">
 <div class="paper-panel">
-<h3><span lang="en">1 · Trace identity splits transport from injection (Prop. 1)</span><span lang="zh-CN">1 · 迹恒等式分离“信念传播”与“认知注入”（Prop. 1）</span></h3>
+<h3><span lang="en">One-step trace split → $T$-step collapse (Thm. 1)</span><span lang="zh-CN">单步迹分解 → $T$ 步坍缩上界（Thm. 1）</span></h3>
 <div class="formula">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x[h_i(x_i)]}_{\le (1+\Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\le \Delta t^2 \bar\sigma_{\max}^2}$$</div>
-<p><span lang="en">With $h_i(x_i) = x_i + \Delta t\, u_{\theta_{\mathrm{MAP}}}(x_i, t_i)$, under Lipschitz velocity (A1) and bounded predictive variance (A2), each step stretches existing spread by at most $(1+\Delta t L)^2$ and adds an independent injection of size $\Delta t^2 = 1/T^2$.</span><span lang="zh-CN">令 $h_i(x_i) = x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i,t_i)$。在速度场 Lipschitz（A1）与预测方差有界（A2）条件下，每步最多将旧方差拉伸 $(1+\Delta t L)^2$ 倍，再注入一次 $\Delta t^2 = 1/T^2$ 量级的独立方差。</span></p>
-</div>
-<div class="paper-panel">
-<h3><span lang="en">2 · Unrolling $T$ steps drives variance to zero (Theorem 1)</span><span lang="zh-CN">2 · 展开 $T$ 步导致总方差趋向零（Theorem 1）</span></h3>
 <div class="formula is-primary">$$\operatorname{tr} P_T \;\le\; T \cdot \Delta t^2 \cdot e^{2L}\bar\sigma_{\max}^2 \;=\; e^{2L}\frac{\bar\sigma_{\max}^2}{T} \;=\; O\!\left(\frac{1}{T}\right)$$</div>
-<ul>
-<li><span lang="en"><strong>Cor. 1 (Full covariance):</strong> Carrying the full $D\times D$ state covariance $P_i$ leaves the trace identity unchanged—variance collapse persists.</span><span lang="zh-CN"><strong>推论 1（满协方差无效）：</strong>即使保留完整 $D\times D$ 状态协方差 $P_i$，迹递推完全相同，依然按 $O(1/T)$ 坍缩。</span></li>
-<li><span lang="en"><strong>Cor. 2 (Diffusion SDEs):</strong> Brownian noise scales as $\sqrt{\Delta t}$ ($O(1)$ aleatoric), while weight drift scales as $\Delta t$ ($O(1/T)$ epistemic)—so epistemic spread still vanishes.</span><span lang="zh-CN"><strong>推论 2（扩散 SDE 同样受影响）：</strong>布朗运动项按 $\sqrt{\Delta t}$ 进入（$O(1)$ 偶然项），而权重漂移按 $\Delta t$ 进入（$O(1/T)$ 认知项），认知信号依然消失。</span></li>
-</ul>
+<p><span lang="en"><strong>Paradox:</strong> Finer ODE grids give more accurate trajectories yet drive reported epistemic uncertainty to zero. (Cor. 1: full $P_i$ still collapses.)</span><span lang="zh-CN"><strong>人为矛盾：</strong>网格越细轨迹越准，不确定性却趋于零。（推论 1：保留满协方差 $P_i$ 同样坍缩。）</span></p>
+</div>
+<div class="comp-hook is-amber">
+<p><span lang="en"><strong>Why wasn’t this obvious in diffusion SDEs? (Cor. 2)</strong> Brownian noise enters at $\sqrt{\Delta t}$ → $O(1)$ <em>aleatoric</em> variance, hiding the $O(1/T)$ decay of the <em>epistemic</em> drift term ($\propto \Delta t$).</span><span lang="zh-CN"><strong>组会追问：为何 BayesDiff 在原论文扩散模型里没露馅？（推论 2）</strong>扩散 SDE 的布朗噪声按 $\sqrt{\Delta t}$ 注入（$O(1)$ 偶然方差），把按 $\Delta t$ 进入的认知项 $O(1/T)$ 坍缩盖住了！</span></p>
 </div>
 </div>
 <div class="comp-collapse-figure">
@@ -28,11 +24,11 @@
 <image clip-path="url(#c-s7-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
 <line data-step-marker="" stroke="#237ab2" stroke-dasharray="6 4" stroke-width="3.2" x1="1427.5" x2="1427.5" y1="50" y2="430"/>
 </svg>
-<figcaption><span lang="en">Fig. 1(d) · Refining the grid makes the ODE trajectory more accurate yet halves BayesDiff’s spread every time T doubles.</span><span lang="zh-CN">图 1(d) · 人为矛盾：步数越细 ODE 轨迹越准，BayesDiff 报出的不确定性却每翻倍步数减半。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
+<figcaption><span lang="en">Fig. 1(d) · Doubling $T$ halves BayesDiff; CoMP stays $O(1)$.</span><span lang="zh-CN">图 1(d) · 步数翻倍 BayesDiff 即腰斩，CoMP 恒定 $O(1)$。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
 </figure>
 <div class="comp-step-bar" data-comp-steps="">
 <div class="comp-step-head">
-<strong><span lang="en">Inspect integration grid $T$</span><span lang="zh-CN">切换积分步数 $T$ 观察曲线位置</span></strong>
+<strong><span lang="en">Inspect grid $T$</span><span lang="zh-CN">切换步数 $T$</span></strong>
 <div aria-label="Euler steps T" class="comp-pills" role="group">
 <button aria-pressed="false" data-step-t="10" type="button">10</button>
 <button aria-pressed="false" data-step-t="25" type="button">25</button>

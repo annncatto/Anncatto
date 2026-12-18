@@ -1,60 +1,59 @@
 <section aria-labelledby="c-overview-title" class="slide brief-slide paper-slide paper-overview" data-slide="" id="c-overview">
-<header class="slide-header"><h2 id="c-overview-title"><span lang="en">The Problem and Three Contributions</span><span lang="zh-CN">研究问题与三项贡献</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
+<header class="slide-header"><h2 id="c-overview-title"><span lang="en">Problem and Three Contributions</span><span lang="zh-CN">研究问题与三项贡献</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
 <div class="brief-body paper-body">
-<p><span lang="en"><strong>Flow-matching robot policies generate smooth action chunks through an ODE solver, but never tell you when their predictions are unreliable.</strong> Training deep ensembles is too expensive at foundation-policy scale, while existing single-model moment propagation (BayesDiff) collapses as integration steps refine.</span><span lang="zh-CN"><strong>流匹配机器人策略通过 ODE 积分总能输出平滑动作块，却无法判断当前决策是否可信。</strong>对大模型训练多份集成代价过高，而现有的单模型矩传播方法（BayesDiff）在积分步数加密时会发生严重的方差坍缩。</span></p>
 <div class="overview-question-box">
-<p><span lang="en"><strong>Core question:</strong> How can we extract faithful, step-invariant epistemic uncertainty from a <em>single frozen pre-trained flow-matching policy</em>—without retraining or ensembles?</span><span lang="zh-CN"><strong>核心问题：</strong>如何在<strong>不重训策略、不训练多模型集成</strong>的前提下，从单个冻结的预训练流匹配策略中提取准确且与积分步数无关的认知不确定性？</span></p>
+<p><span lang="en"><strong>Core question:</strong> How to get reliable, step-invariant epistemic uncertainty from a <strong>single frozen pre-trained flow policy</strong>—no retraining, no ensembles?</span><span lang="zh-CN"><strong>核心问题：</strong><strong>不重训、不训练多模型集成</strong>，如何从单个冻结的预训练流匹配策略中提取准确且步数无关的认知不确定性？</span></p>
 </div>
 <div class="overview-research-grid">
 <div class="overview-stack">
 <div class="overview-contributions">
 <div class="overview-contribution">
-<h3><span lang="en">1 · Collapse Proof</span><span lang="zh-CN">1 · 坍缩定理证明</span></h3>
+<h3><span lang="en">1 · Collapse Proof</span><span lang="zh-CN">1 · 坍缩定理</span></h3>
 <ul>
-<li><span lang="en">Diagnose BayesDiff’s per-step marginalization</span><span lang="zh-CN">定位 BayesDiff 每步边缘化的结构缺陷</span></li>
-<li><span lang="en">Prove $O(1/T)$ decay on flow &amp; diffusion ODEs</span><span lang="zh-CN">证明流匹配与扩散 ODE 上 $O(1/T)$ 坍缩</span></li>
-<li><span lang="en">Extend to full covariance &amp; diffusion SDEs</span><span lang="zh-CN">推广至满协方差与扩散 SDE 采样器</span></li>
+<li><span lang="en">BayesDiff marginalizes $\theta$ per step</span><span lang="zh-CN">定位每步边缘化的根因</span></li>
+<li><span lang="en">Proves $O(1/T)$ decay on ODEs</span><span lang="zh-CN">证明 $O(1/T)$ 方差坍缩</span></li>
+<li><span lang="en">Holds for full $\Sigma$ &amp; SDEs</span><span lang="zh-CN">涵盖满协方差与扩散 SDE</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Root-cause diagnosis</span><span lang="zh-CN">揭示方差消失根因</span></p>
+<p class="overview-deliverable"><span lang="en">Why BayesDiff fails</span><span lang="zh-CN">揭示坍缩根因</span></p>
 </div>
 <div class="overview-contribution">
 <h3><span lang="en">2 · CoMP Estimators</span><span lang="zh-CN">2 · 相干矩传播</span></h3>
 <ul>
-<li><span lang="en">Carry state–weight cross-covariance $C_i$</span><span lang="zh-CN">显式携带状态—权重互协方差 $C_i$</span></li>
-<li><span lang="en">Restore step-invariant $O(1)$ variance bound</span><span lang="zh-CN">恢复与步数无关的 $O(1)$ 方差上界</span></li>
-<li><span lang="en">Realize via CoMP-EKF and CoMP-UKF</span><span lang="zh-CN">提出 EKF 与无迹变换 UKF 两种实现</span></li>
+<li><span lang="en">Carry cross-covariance $C_i$</span><span lang="zh-CN">显式携带互协方差 $C_i$</span></li>
+<li><span lang="en">Restores $O(1)$ variance bound</span><span lang="zh-CN">恢复步数无关 $O(1)$ 上界</span></li>
+<li><span lang="en">CoMP-EKF &amp; CoMP-UKF</span><span lang="zh-CN">提出 EKF / UKF 两种实现</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Coherent ODE propagation</span><span lang="zh-CN">步数无关后验传播</span></p>
+<p class="overview-deliverable"><span lang="en">Step-invariant UQ</span><span lang="zh-CN">步数无关传播</span></p>
 </div>
 <div class="overview-contribution">
-<h3><span lang="en">3 · Augmented Head</span><span lang="zh-CN">3 · 观测增强末层</span></h3>
+<h3><span lang="en">3 · Augmented Head</span><span lang="zh-CN">3 · 观测增强头</span></h3>
 <ul>
-<li><span lang="en">Reuse pre-computed VLM embeddings $c(o)$</span><span lang="zh-CN">复用策略已算好的 VLM 观测嵌入 $c(o)$</span></li>
-<li><span lang="en">Zero-pad weights: actions bit-identical</span><span lang="zh-CN">新增权重补零：动作输出逐位不变</span></li>
-<li><span lang="en">One-pass curvature fit, no OOD dataset</span><span lang="zh-CN">单遍曲率拟合，无需外部 OOD 数据集</span></li>
+<li><span lang="en">Append existing VLM $c(o)$</span><span lang="zh-CN">拼接现成 VLM 嵌入 $c(o)$</span></li>
+<li><span lang="en">Zero weights: same actions</span><span lang="zh-CN">补零权重：动作逐位不变</span></li>
+<li><span lang="en">1-pass fit, no OOD data</span><span lang="zh-CN">单遍拟合，无需 OOD 集</span></li>
 </ul>
-<p class="overview-deliverable"><span lang="en">Zero-retrain widening</span><span lang="zh-CN">消除末层特征坍缩</span></p>
+<p class="overview-deliverable"><span lang="en">Fixes feature collapse</span><span lang="zh-CN">消除特征坍缩</span></p>
 </div>
 </div>
 <div aria-label="Problem to method workflow" class="overview-workflow">
 <p><span lang="en">Diagnose $O(1/T)$</span><span lang="zh-CN">定位坍缩根因</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Restore $C_i$</span><span lang="zh-CN">补回互协方差 $C_i$</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Widen with $c(o)$</span><span lang="zh-CN">复用观测嵌入 $c(o)$</span></p>
+<p><span lang="en">Carry $C_i$</span><span lang="zh-CN">补回互协方差 $C_i$</span></p><span aria-hidden="true">→</span>
+<p><span lang="en">Reuse $c(o)$</span><span lang="zh-CN">拼接观测嵌入 $c(o)$</span></p>
 </div>
 </div>
 <div aria-hidden="true" class="overview-discovery-arrow"><svg focusable="false" viewBox="0 0 100 140"><path d="M8 48H44V20L94 70L44 120V92H8Z" fill="#eef7f3" stroke="#87afa0" stroke-linejoin="round" stroke-width="1.4"></path></svg></div>
 <div class="overview-findings">
 <div class="overview-finding">
-<h3><span lang="en">Insight 1 · Persistent weights must stay coupled</span><span lang="zh-CN">思路 1 · 恒定权重决定跨步相干性</span></h3>
-<p><span lang="en">One weight draw acts across all $T$ steps. Dropping $C_i$ sums variances ($1/T$); carrying $C_i$ <strong>sums amplitudes coherently before squaring</strong> ($O(1)$).</span><span lang="zh-CN">同一组权重偏离贯穿全部 $T$ 步。丢弃 $C_i$ 等于先平方再相加（$1/T$）；保留 $C_i$ 才能<strong>先相干叠加振幅再平方</strong>（$O(1)$）。</span></p>
+<h3><span lang="en">1 · Same weights must stay coupled</span><span lang="zh-CN">洞见 1 · 恒定权重决定相干叠加</span></h3>
+<p><span lang="en">Dropping $C_i$ sums variances ($T\Delta t^2 = 1/T$); carrying $C_i$ <strong>sums amplitudes before squaring</strong> ($(T\Delta t)^2 = 1$).</span><span lang="zh-CN">丢弃 $C_i$ 是先平方再求和（$1/T$）；保留 $C_i$ 才能<strong>先叠加振幅再平方</strong>（$O(1)$）。</span></p>
 </div>
 <div class="overview-finding">
-<h3><span lang="en">Insight 2 · Sigma points beat Jacobians on VLAs</span><span lang="zh-CN">思路 2 · 深层 VLA 优先用无迹变换 UKF</span></h3>
-<p><span lang="en"><strong>CoMP-UKF</strong> propagates deterministic sigma points in one batched forward pass, preserving nonlinear curvature while keeping linear-head weight terms analytic.</span><span lang="zh-CN"><strong>CoMP-UKF</strong> 以单批前向穿透非线性欧拉步，无需反传即可保留曲率，且线性末层的权重项仍解析可得。</span></p>
+<h3><span lang="en">2 · UKF scales cleanly to deep VLAs</span><span lang="zh-CN">洞见 2 · 深层 VLA 优先用 UKF</span></h3>
+<p><span lang="en">Batched sigma points capture nonlinear curvature with <strong>zero backward passes</strong>, while linear-head $B_i$ stays analytic.</span><span lang="zh-CN">确定性 sigma 点单批前向即可保留曲率且<strong>免反传</strong>，线性末层 $B_i$ 依然解析可得。</span></p>
 </div>
 <div class="overview-finding">
-<h3><span lang="en">Insight 3 · Two bottlenecks must both be fixed</span><span lang="zh-CN">思路 3 · 传播机制与特征表达缺一不可</span></h3>
-<p><span lang="en">Fixing ODE propagation alone still misses ambiguous inputs when last-layer features collapse; <strong>reusing $c(o)$</strong> restores input sensitivity for CoMP and baselines alike.</span><span lang="zh-CN">仅修好 ODE 传播仍可能因末层特征坍缩漏掉语义模糊；<strong>拼接 $c(o)$</strong> 无需重训即同时提升 CoMP 与各类基线。</span></p>
+<h3><span lang="en">3 · Propagation + features both matter</span><span lang="zh-CN">洞见 3 · 传播与特征缺一不可</span></h3>
+<p><span lang="en">Accurate ODE propagation still misses vague inputs if last-layer features collapse; <strong>reusing $c(o)$</strong> helps all Laplace estimators.</span><span lang="zh-CN">仅修传播仍会因特征坍缩漏掉语义模糊；<strong>复用 $c(o)$</strong> 免重训同时提升所有基线。</span></p>
 </div>
 </div>
 </div>

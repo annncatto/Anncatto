@@ -1,28 +1,34 @@
 <section aria-labelledby="c-coherent-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-coherent">
 <header class="slide-header">
-<h2 id="c-coherent-title"><span lang="en">Theorem 2: Coherent Amplitudes Restore $O(1)$</span><span lang="zh-CN">定理 2：相干振幅叠加为何消除 $1/T$ 坍缩</span></h2>
+<h2 id="c-coherent-title"><span lang="en">Theorem 2: Coherent Sum Restores $O(1)$</span><span lang="zh-CN">定理 2：相干叠加恢复 $O(1)$</span></h2>
 <nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="09 · §3 · Proposition 2 &amp; Theorem 2">09 · §3 · Prop. 2 · Thm. 2 ↗</a>
 </header>
-<div class="brief-body paper-body comp-coherent-body">
-<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:coherent-unroll}}<figcaption><span lang="en">Unrolling the recursion reveals the mechanism: omitting Cᵢ squares before summing (1/T), whereas carrying Cᵢ sums amplitudes coherently before squaring (O(1)).</span><span lang="zh-CN">展开整条递推链即可看清本质：丢弃 Cᵢ 是先平方再对 T 步求和（1/T），携带 Cᵢ 是先把 T 步振幅相干叠加再平方（O(1)）。</span></figcaption></figure>
-<div class="comp-coherent-bottom">
-<div class="comp-coherent-math">
-<div class="paper-panel">
-<h3><span lang="en">Exact unrolled terminal covariance (Prop. 2, $\Phi_i = A_{T-1}\cdots A_{i+1}$)</span><span lang="zh-CN">末端协方差闭式展开对照（Prop. 2，$\Phi_i = A_{T-1}\cdots A_{i+1}$）</span></h3>
-<div class="formula">$$\begin{aligned}C_i \equiv 0:\quad &amp;P_T = \Delta t^2 \sum_{i=0}^{T-1} \Phi_i J_i^\theta \Sigma_\theta (J_i^\theta)^\top \Phi_i^\top \;\implies\; \operatorname{tr} P_T \le \frac{e^{2L}\bar\sigma_{\max}^2}{T}\\[4pt]
-\text{CoMP}:\quad &amp;M_T = \Delta t \sum_{i=0}^{T-1} \Phi_i J_i^\theta,\;\; P_T = M_T \Sigma_\theta M_T^\top \;\implies\; \operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2\end{aligned}$$</div>
-<p><span lang="en">Both bounds use the <strong>exact same assumptions and constant $e^{2L}\bar\sigma_{\max}^2$</strong>, differing solely by $1/T$—proving omitted $C_i$ is the exact cause of variance collapse.</span><span lang="zh-CN">两项定理在<strong>完全相同的假设与常数 $e^{2L}\bar\sigma_{\max}^2$</strong> 下仅差一个 $1/T$ 因子，从理论上锁定丢弃 $C_i$ 就是方差坍缩的唯一根因。</span></p>
+<div class="brief-body paper-body comp-body">
+<div class="comp-proof-top">
+<div class="paper-panel comp-proof-card is-scalar">
+<h3><span lang="en">5-second 1D intuition ($\Delta t = 1/T$, error $\delta u \sim \mathcal{N}(0,\sigma^2)$)</span><span lang="zh-CN">5 秒 1D 标量直觉（步长 $\Delta t = 1/T$，速度误差方差 $\sigma^2$）</span></h3>
+<div class="formula" lang="en">$$\begin{aligned}\text{Indep. }\delta u_i:\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{Same }\delta u:\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
+<div class="formula" lang="zh-CN">$$\begin{aligned}\text{独立噪声 } \delta u_i:\;\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{同一偏置 } \delta u:\;\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
+<p><span lang="en"><strong>Essence:</strong> Square-then-sum gives $1/T$; coherent sum-then-square stays $O(1)$.</span><span lang="zh-CN"><strong>本质：</strong>先平方再求和必缩成 $1/T$；先叠加振幅再平方恒为 $O(1)$。</span></p>
+</div>
+<div class="paper-panel comp-proof-card">
+<h3><span lang="en">Exact matrix unrolling (Prop. 2 &amp; Thm. 2, $\Phi_i = A_{T-1}\cdots A_{i+1}$)</span><span lang="zh-CN">矩阵闭式展开对照（Prop. 2 &amp; Thm. 2，$\Phi_i = A_{T-1}\cdots A_{i+1}$）</span></h3>
+<div class="formula">$$\begin{aligned}C_i \equiv 0:\;\; &amp;P_T = \Delta t^2 \sum_{i=0}^{T-1} \Phi_i J_i^\theta \Sigma_\theta (J_i^\theta)^\top \Phi_i^\top \;\implies\; \operatorname{tr} P_T \le \frac{e^{2L}\bar\sigma_{\max}^2}{T}\\[4pt] \text{CoMP}:\;\; &amp;M_T = \Delta t \sum_{i=0}^{T-1} \Phi_i J_i^\theta,\; P_T = M_T\Sigma_\theta M_T^\top \;\implies\; \operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2\end{aligned}$$</div>
+<p><span lang="en"><strong>Exact same assumptions and constant $e^{2L}\bar\sigma_{\max}^2$</strong>—differing solely by $1/T$.</span><span lang="zh-CN"><strong>假设与常数 $e^{2L}\bar\sigma_{\max}^2$ 完全一致</strong>，仅差一个 $1/T$ 因子，锁定 $C_i$ 即唯一根因。</span></p>
 </div>
 </div>
+<div class="comp-proof-bottom">
 <figure class="brief-figure paper-main" data-enlarge-svg="true">
 <svg aria-label="Figure 1(a-c): Ground truth, collapsed BayesDiff dot, and recovered CoMP-EKF/UKF ellipse on 2D flow" role="img" viewBox="0 0 1136 525" xmlns="http://www.w3.org/2000/svg">
 <defs><clipPath id="c-s9-clip"><rect height="525" width="1136" x="0" y="0"/></clipPath></defs>
 <image clip-path="url(#c-s9-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
 </svg>
-<figcaption><span lang="en">Fig. 1(a–c) · On a 2D flow mixture, restoring Cᵢ recovers the full ground-truth 2σ ellipse.</span><span lang="zh-CN">图 1(a–c) · 二维流验证：补回 Cᵢ 后末端 2σ 椭圆完整贴合后验抽样真值。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
+<figcaption><span lang="en">Fig. 1(a–c) · 2D flow ($T=100$): restoring $C_i$ recovers the ground-truth $2\sigma$ ellipse.</span><span lang="zh-CN">图 1(a–c) · 二维流验证（$T=100$）：补回 $C_i$ 完整还原真实 $2\sigma$ 椭圆。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
 </figure>
+<div class="comp-hook is-green">
+<p><span lang="en"><strong>From theory to real VLAs:</strong> To run $(m_i, P_i, C_i)$ on deep nonlinear policies, we still need a scalable way to compute $A_i$ and $A_i P_i A_i^\top$ → <strong>CoMP-EKF &amp; CoMP-UKF</strong>.</span><span lang="zh-CN"><strong>走向深层 VLA 的下一步：</strong>理论闭环已完成，实际落地还需高效计算非线性状态传播 $A_i$ 与 $A_i P_i A_i^\top$ → 引出 <strong>CoMP-EKF 与 CoMP-UKF</strong>。</span></p>
 </div>
-<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Next challenge:</strong> Running CoMP on a deep nonlinear VLA still requires computing the state transition $A_i$ and transported spread $A_i P_i A_i^\top$ at each step—leading to CoMP-EKF and CoMP-UKF.</span><span lang="zh-CN"><strong>承接：</strong>理论闭环已经打通，但在深层非线性 VLA 上落地仍需解决每步如何计算状态传播算子 $A_i$ 与 $A_i P_i A_i^\top$——由此引出 CoMP-EKF 与 CoMP-UKF。</span></p></aside>
+</div>
 </div>
 </section>

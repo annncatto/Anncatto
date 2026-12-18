@@ -1,21 +1,21 @@
 <section aria-labelledby="c-bayesdiff-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-bayesdiff">
 <header class="slide-header">
-<h2 id="c-bayesdiff-title"><span lang="en">BayesDiff and Its Hidden Independence Assumption</span><span lang="zh-CN">BayesDiff 递推与隐含独立假设</span></h2>
+<h2 id="c-bayesdiff-title"><span lang="en">BayesDiff’s Hidden Flaw</span><span lang="zh-CN">BayesDiff 的隐含漏洞</span></h2>
 <nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-flow-policy"><span lang="en">Flow policy</span><span lang="zh-CN">流匹配策略</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">单模型困境</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=3" rel="noopener" target="_blank" title="06 · §2 · BayesDiff moment recursion">06 · §2 · Eq. 6–8 ↗</a>
 </header>
-<div class="brief-body paper-body comp-theory-body">
-<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:bayesdiff-vs-true}}<figcaption><span lang="en">Top: a true posterior trajectory reuses one fixed δθ at every step. Bottom: BayesDiff integrates θ out per step, acting as if fresh independent weights were drawn at each step.</span><span lang="zh-CN">上：真实后验轨迹全程复用同一权重偏离 δθ。下：BayesDiff 在每步先对权重做边缘化，等效于每步重新抽取独立权重噪声。</span></figcaption></figure>
+<div class="brief-body paper-body comp-body">
+<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:bayesdiff-vs-true}}<figcaption><span lang="en">Core contrast: a true posterior trajectory shares one δθ across all steps; BayesDiff marginalizes θ out at every step.</span><span lang="zh-CN">核心对照：真实轨迹全程共享同一组 δθ；BayesDiff 在每步先把权重积分边缘化，等效于每步重抽独立噪声。</span></figcaption></figure>
 <div class="paper-columns paper-divided">
 <div class="paper-panel">
-<h3><span lang="en">The BayesDiff moment recursion (Eq. 6–8)</span><span lang="zh-CN">BayesDiff 的逐阶矩递推（Eq. 6–8）</span></h3>
+<h3><span lang="en">BayesDiff recursion (Eq. 6–8)</span><span lang="zh-CN">BayesDiff 逐阶矩递推（Eq. 6–8）</span></h3>
 <div class="formula">$$\begin{aligned}m_{i+1} &amp;= m_i + \Delta t\,\mathbb{E}[u_i],\\ P_{i+1} &amp;= P_i + 2\Delta t\,\operatorname{diag}\operatorname{Cov}(x_i, u_i) + \Delta t^2\,\operatorname{diag}\operatorname{Cov}(u_i)\end{aligned}$$</div>
-<p><span lang="en">Starting from $(m_0, P_0) = (x_0, 0)$, BayesDiff replaces the weight posterior at each state with a marginal velocity Gaussian $p(u\mid x, t, \mathcal{D}) \approx \mathcal{N}(u_{\theta_{\mathrm{MAP}}}, \operatorname{diag}\gamma^2(x,t))$, where $\gamma^2 = \operatorname{diag}(J^\theta\Sigma_\theta(J^\theta)^\top)$.</span><span lang="zh-CN">从 $(x_0, 0)$ 出发，BayesDiff 先将权重积分掉得到每步边缘速度分布 $p(u\mid x, t, \mathcal{D}) \approx \mathcal{N}(u_{\theta_{\mathrm{MAP}}}, \operatorname{diag}\gamma^2(x,t))$（$\gamma^2 = \operatorname{diag}(J^\theta\Sigma_\theta(J^\theta)^\top)$），再递推状态均值与对角方差。</span></p>
+<p><span lang="en">Starts from $(x_0, 0)$ using diagonal velocity variance $\gamma^2 = \operatorname{diag}(J^\theta\Sigma_\theta(J^\theta)^\top)$.</span><span lang="zh-CN">从 $(x_0, 0)$ 出发，用对角速度方差 $\gamma^2 = \operatorname{diag}(J^\theta\Sigma_\theta(J^\theta)^\top)$ 向前推演。</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">Where the model breaks down</span><span lang="zh-CN">漏洞出在“每步先边缘化权重”</span></h3>
+<h3><span lang="en">The silent independence assumption</span><span lang="zh-CN">致命简化：把乘积当联合分布</span></h3>
 <div class="formula">$$p(u_i, x_i \mid \mathcal{D}) \;\approx\; \underbrace{\left(\int p(u_i \mid x_i, t_i, \theta)\,p(\theta\mid\mathcal{D})\,d\theta\right)}_{p(u_i \mid x_i, t_i, \mathcal{D})} \, p(x_i)$$</div>
-<p><span lang="en">Taking every expectation under the factored product $p(u_i \mid x_i, t_i, \mathcal{D})\,p(x_i)$ treats <strong>$\theta$ as independent of the state $x_i$ it just generated</strong> (implicitly setting $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$). Persistent parameter bias is misread as step-wise independent noise.</span><span lang="zh-CN">所有期望都在乘积分布 $p(u_i\mid x_i,t_i,\mathcal{D})\,p(x_i)$ 下计算，相当于假定<strong>当前权重 $\theta$ 与它刚生成出来的状态 $x_i$ 彼此独立</strong>（隐含令 $\operatorname{Cov}(x_i,\delta\theta)\equiv 0$），把持续同向的参数偏置当成了每步独立随机噪声。</span></p>
+<p><span lang="en"><strong>Bug:</strong> Integrating $\theta$ out before advancing $x_i$ silently enforces $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$—turning persistent bias into per-step independent noise.</span><span lang="zh-CN"><strong>症结：</strong>推进前先边缘化 $\theta$，隐含令 $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$——把持续同向的权重偏置错当成步间独立噪声。</span></p>
 </div>
 </div>
 </div>

@@ -1,124 +1,150 @@
-/* CoMP presentation: inherits OpenWAM's paper-slide system from slides.css with minimal deck-specific helpers. */
+/* CoMP presentation: inherits OpenWAM's clean paper-slide language while fixing fullscreen proportions and lab-meeting visual rhythm. */
 
-/* Slide 2: OpenWAM-style three-contribution stack -> arrow -> three-finding overview */
-#c-overview .overview-research-grid{grid-template-columns:minmax(0,1.45fr) 54px minmax(0,1fr);gap:12px;}
-#c-overview .overview-question-box{padding:11px 16px;background:#f3f8fb;border-left:4px solid #237ab2;border-radius:0 6px 6px 0;color:#21455b;flex-shrink:0;}
+/* Prevent orphan title wraps & keep comfortable width in wide / fullscreen viewports */
+.presentation-page:has(.c-deck){--slide-width:min(100%,1700px);}
+.c-deck .paper-compact-header h2{font-size:38px;line-height:1.18;}
+
+/* Slide 2: OpenWAM-style three-contribution stack -> arrow -> three insights */
+#c-overview .overview-research-grid{grid-template-columns:minmax(0,1.45fr) 52px minmax(0,1fr);gap:12px;}
+#c-overview .overview-question-box{padding:11px 16px;background:#f2f8fb;border-left:4px solid #237ab2;border-radius:0 6px 6px 0;color:#21455b;flex-shrink:0;}
 #c-overview .overview-question-box p{margin:0;}
 
-/* Consistent clean diagrams & equations on theory slides */
-.comp-theory-body{gap:12px;}
-.comp-theory-body .paper-explainer{flex:1;min-height:175px;}
-.comp-theory-body .paper-explainer svg{max-height:290px;}
-.comp-theory-body .formula{font-size:21px;padding:3px 0;}
-.comp-theory-body .formula.is-primary{font-size:24px;}
-.comp-theory-body .paper-columns .formula{font-size:19.5px;}
-.comp-theory-body .paper-columns.paper-divided{flex-shrink:0;}
-.comp-theory-body .paper-columns.paper-divided>.paper-panel{gap:8px;}
-.comp-theory-body .paper-panel ul{padding-left:20px;margin:0;}
-.comp-theory-body .paper-panel li+li{margin-top:8px;}
+/* Core body rhythm: centered, cohesive, ZERO SVG-to-caption chasm in fullscreen */
+.comp-body{display:flex;flex-direction:column;justify-content:center;gap:18px;flex:1;min-height:0;}
+.comp-diagram-figure{display:flex!important;flex-direction:column;gap:7px;flex:0 1 auto!important;min-height:0;overflow:visible!important;}
+.comp-diagram-figure>svg{display:block;width:100%;height:auto!important;max-height:330px;margin:0 auto;}
+.comp-diagram-figure>figcaption{margin:0;}
 
-/* Slide 4: Clean comparison table (matches OpenWAM Slide 3) */
-.comp-table-body{gap:14px;}
-.comp-routes-table{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.comp-body .formula{font-size:21px;padding:3px 0;}
+.comp-body .formula.is-primary{font-size:24px;}
+.comp-body .paper-columns .formula{font-size:19.5px;}
+.comp-body .paper-columns.paper-divided{flex-shrink:0;align-items:start;}
+.comp-body .paper-columns.paper-divided>.paper-panel{gap:8px;}
+.comp-body ul{padding-left:20px;margin:0;}
+.comp-body li+li{margin-top:8px;}
+
+/* Lab-meeting Q&A hook strip */
+.comp-hook{padding:10px 16px;background:#f2f7fa;border-left:4px solid #237ab2;border-radius:0 6px 6px 0;color:#22475e;flex-shrink:0;}
+.comp-hook.is-amber{background:#fdf6f0;border-left-color:#c97a3e;color:#633a1b;}
+.comp-hook.is-green{background:#eef7f3;border-left-color:#4b9c80;color:#1f513e;}
+.comp-hook p{margin:0;}
+
+/* Slide 4: Crisp comparison table */
+.comp-routes-table{flex:0 0 auto;}
 .comp-routes-table tbody th{background:transparent;color:var(--ink);font-weight:600;}
 .comp-routes-table tr.is-ours{background:#edf6f2;}
 .comp-routes-table tr.is-ours th{color:#1f5a44;}
 
-/* Slide 7: Theorem 1 split layout + clean step-count marker control */
-.comp-collapse-split{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:28px;flex:1;min-height:0;align-items:stretch;}
+/* Slide 5: Asymmetric left-diagram / right-derivation split */
+.comp-left-right{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:30px;align-items:center;flex:1;min-height:0;}
+.comp-left-right .comp-diagram-figure>svg{max-height:470px;}
+.comp-right-stack{display:flex;flex-direction:column;gap:14px;min-width:0;}
+
+/* Slide 7: Theorem 1 split + synced Fig 1(d) */
+.comp-collapse-split{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:28px;align-items:center;flex:1;min-height:0;}
 .comp-collapse-split>.paper-copy{justify-content:center;gap:12px;}
 .comp-collapse-figure{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0;}
-.comp-collapse-figure .paper-main{flex:1;min-height:200px;}
-.comp-step-bar{border:1px solid #cfdddf;border-radius:7px;padding:10px 14px;background:#f7fbfb;display:flex;flex-direction:column;gap:8px;flex-shrink:0;}
+.comp-collapse-figure .paper-main{flex:0 1 auto;display:flex;flex-direction:column;gap:6px;}
+.comp-collapse-figure .paper-main svg{width:100%;height:auto;max-height:430px;}
+.comp-step-bar{border:1px solid #cfdddf;border-radius:7px;padding:10px 14px;background:#f7fbfb;display:flex;flex-direction:column;gap:7px;flex-shrink:0;}
 .comp-step-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;}
 .comp-step-head>strong{color:#28645b;font-size:calc(var(--slide-font) - 2px);}
 .comp-pills{display:flex;flex-wrap:wrap;gap:6px;}
-.comp-pills button{font:inherit;font-size:calc(var(--slide-font) - 3px);line-height:1.3;padding:3px 9px;background:#fff;color:#3d5c66;border:1px solid #c8dadc;border-radius:5px;cursor:pointer;font-variant-numeric:tabular-nums;}
+.comp-pills button{font:inherit;font-size:calc(var(--slide-font) - 3px);line-height:1.3;padding:3px 10px;background:#fff;color:#3d5c66;border:1px solid #c8dadc;border-radius:5px;cursor:pointer;font-variant-numeric:tabular-nums;}
 .comp-pills button:hover{border-color:#8cb8cf;color:#237ab2;}
 .comp-pills button[aria-pressed=true]{background:#e5f2eb;border-color:#7fb59d;color:#1f5a44;font-weight:650;}
 .comp-pills button:focus-visible{outline:2px solid #237ab2;outline-offset:2px;}
-.comp-step-note{font-size:calc(var(--slide-font) - 2px);line-height:1.42;color:#35525c;}
+.comp-step-note{font-size:calc(var(--slide-font) - 2px);line-height:1.4;color:#35525c;}
 
-/* Slide 9: Coherent vs incoherent unrolling + Fig 1(a-c) strip */
-.comp-coherent-body{gap:11px;}
-.comp-coherent-body .paper-explainer{flex:0 0 auto;min-height:165px;}
-.comp-coherent-body .paper-explainer svg{max-height:225px;}
-.comp-coherent-bottom{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;flex:1;min-height:0;align-items:center;}
-.comp-coherent-bottom .paper-main{min-height:155px;}
-.comp-coherent-math{display:flex;flex-direction:column;gap:10px;min-width:0;}
-.comp-coherent-math .formula{font-size:18.5px;}
+/* Slide 9: 1D scalar intuition vs exact matrix proof + Fig 1(a-c) */
+.comp-proof-top{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.22fr);gap:24px;align-items:stretch;}
+.comp-proof-card{display:flex;flex-direction:column;gap:8px;justify-content:center;}
+.comp-proof-card.is-scalar{background:#f7fbfa;border-color:#bdd6cc;}
+.comp-proof-card .formula{font-size:19px;}
+.comp-proof-bottom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:center;}
+.comp-proof-bottom .paper-main{display:flex;flex-direction:column;gap:6px;flex:0 1 auto;}
+.comp-proof-bottom .paper-main svg{width:100%;height:auto;max-height:290px;}
 
-/* Slide 10: EKF vs UKF interactive highlight */
-.comp-mode-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:8px 14px;background:#f5f9fa;border:1px solid #d2e0e2;border-radius:7px;flex-shrink:0;}
-.comp-mode-bar p{margin:0;flex:1;min-width:260px;font-size:calc(var(--slide-font) - 1px);color:#2b4d57;}
+/* Slide 10: Compact EKF/UKF header bar (no duplicate prose!) */
+.comp-mode-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;flex-shrink:0;}
+.comp-mode-head>span{color:#506a73;font-size:calc(var(--slide-font) - 1px);}
 [data-comp-branch]{transition:opacity .18s ease;}
-[data-comp-branch][data-active=false]{opacity:.72;}
-.comp-mode-panel{transition:border-color .18s ease,background-color .18s ease;}
+[data-comp-branch][data-active=false]{opacity:.45;}
+.comp-mode-panel{transition:border-color .18s ease,background-color .18s ease,opacity .18s ease;}
 .comp-mode-panel[data-active=true]{background:#f3faf6;border-color:#8ec2ab;}
 .comp-mode-panel.is-blue[data-active=true]{background:#f2f8fc;border-color:#8bbad6;}
+.comp-mode-panel[data-active=false]{opacity:.58;}
 
-/* Slide 12: Clean 2x2 experimental validation findings (no giant result plots) */
-.comp-validation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:16px 20px;flex:1;min-height:0;}
-.comp-val-card{display:flex;flex-direction:column;gap:8px;justify-content:flex-start;}
-.comp-val-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px dashed #c8dada;padding-bottom:6px;}
+/* Slide 12: 3-second scannable 2x2 verdict grid */
+.comp-val-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 22px;align-items:stretch;}
+.comp-val-card{display:flex;flex-direction:column;gap:10px;padding:16px 20px!important;}
+.comp-val-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px dashed #c8dada;padding-bottom:7px;}
 .comp-val-head h3{color:#28645b;margin:0;}
 .comp-val-links{font-size:13px;white-space:nowrap;color:#65828b;flex-shrink:0;}
 .comp-val-links a{font-size:13px;white-space:nowrap;}
-.comp-val-setup{font-size:calc(var(--slide-font) - 2px);color:#506a73;line-height:1.4;}
+.comp-val-setup{font-size:calc(var(--slide-font) - 2px);color:#5d7680;line-height:1.35;}
+.comp-val-verdict{font-weight:650;color:#1e3a46;line-height:1.42;}
+.comp-val-why{font-size:calc(var(--slide-font) - 1.5px);color:#3b5761;line-height:1.42;}
 
-/* Slide 13: Three-column limitations + deployment regimes */
-.comp-conclusions-body{justify-content:space-between;gap:16px;}
-.comp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;flex:0 0 auto;align-items:stretch;}
-.comp-three>.paper-panel{gap:10px;justify-content:flex-start;}
+/* Slide 13: Cohesive closing layout without vertical chasms */
+.comp-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch;}
+.comp-three>.paper-panel{gap:10px;justify-content:flex-start;padding:15px 18px;}
 .comp-panel-tag{margin-top:auto!important;padding-top:9px;border-top:1px dashed #bfd3d4;color:#28645b;font-weight:600;font-size:calc(var(--slide-font) - 2px)!important;}
-.comp-deploy-row{flex:0 0 auto;padding:14px 0 6px;border-top:1px solid #dce7e6;}
+.comp-deploy-row{padding:14px 0 4px;border-top:1px solid #dce7e6;}
 
 /* Rights line inside Figures dialog */
 .comp-rights{padding:4px 24px 16px;color:var(--muted);font-size:13px;margin:0;}
 
-/* Wide / 1920x1080+ desktop */
+/* Wide & Fullscreen desktop (1920x1080+) */
 @media(min-width:1750px){
-  .comp-theory-body .paper-explainer svg{max-height:345px;}
-  .comp-theory-body .formula{font-size:25px;}
-  .comp-theory-body .formula.is-primary{font-size:28px;}
-  .comp-theory-body .paper-columns .formula{font-size:23px;}
-  .comp-coherent-body .paper-explainer svg{max-height:270px;}
-  .comp-coherent-math .formula{font-size:22px;}
+  .c-deck .paper-compact-header h2{font-size:42px;}
+  .comp-body{gap:24px;}
+  .comp-diagram-figure>svg{max-height:420px;}
+  .comp-left-right .comp-diagram-figure>svg{max-height:570px;}
+  .comp-collapse-figure .paper-main svg{max-height:510px;}
+  .comp-proof-bottom .paper-main svg{max-height:360px;}
+  .comp-body .formula{font-size:24px;}
+  .comp-body .formula.is-primary{font-size:27px;}
+  .comp-body .paper-columns .formula{font-size:22px;}
+  .comp-proof-card .formula{font-size:21.5px;}
+  .comp-val-grid{gap:22px 26px;}
+  .comp-val-card{padding:20px 24px!important;gap:12px;}
   .comp-val-links,.comp-val-links a{font-size:15px;}
+  .comp-three{gap:24px;}
+  .comp-three>.paper-panel{padding:18px 22px;}
 }
 
 /* Short desktop viewports (1280x800, 1366x768) */
 @media(min-width:901px) and (max-height:850px){
+  .c-deck .paper-compact-header h2{font-size:34px;}
   #c-overview .overview-research-grid{grid-template-columns:minmax(0,1.45fr) 44px minmax(0,1fr);gap:10px;}
   #c-overview .overview-question-box{padding:8px 13px;}
-  .comp-theory-body{gap:9px;}
-  .comp-theory-body .paper-explainer{min-height:140px;}
-  .comp-theory-body .paper-explainer svg{max-height:220px;}
-  .comp-theory-body .formula{font-size:18.5px;padding:1px 0;}
-  .comp-theory-body .formula.is-primary{font-size:21px;}
-  .comp-theory-body .paper-columns .formula{font-size:17px;}
-  .comp-collapse-split{gap:20px;}
-  .comp-collapse-split>.paper-copy{gap:8px;}
+  .comp-body{gap:11px;}
+  .comp-diagram-figure>svg{max-height:245px;}
+  .comp-left-right .comp-diagram-figure>svg{max-height:375px;}
+  .comp-collapse-figure .paper-main svg{max-height:330px;}
+  .comp-proof-bottom .paper-main svg{max-height:215px;}
+  .comp-body .formula{font-size:18.5px;padding:1px 0;}
+  .comp-body .formula.is-primary{font-size:21px;}
+  .comp-body .paper-columns .formula{font-size:17px;}
+  .comp-proof-card .formula{font-size:16.5px;}
+  .comp-hook{padding:7px 13px;}
   .comp-step-bar{padding:7px 11px;gap:5px;}
-  .comp-coherent-body{gap:8px;}
-  .comp-coherent-body .paper-explainer{min-height:130px;}
-  .comp-coherent-body .paper-explainer svg{max-height:185px;}
-  .comp-coherent-math .formula{font-size:16.5px;}
-  .comp-mode-bar{padding:6px 11px;}
-  .comp-validation-grid{gap:11px 16px;}
-  .comp-val-card{gap:5px;}
+  .comp-val-grid{gap:12px 16px;}
+  .comp-val-card{padding:11px 14px!important;gap:6px;}
   .comp-three{gap:14px;}
+  .comp-three>.paper-panel{padding:11px 14px;gap:6px;}
+  .comp-deploy-row{padding:10px 0 2px;}
 }
 
 /* Narrow / tablet / mobile */
 @media(max-width:900px){
+  .c-deck .paper-compact-header h2{font-size:30px;}
   #c-overview .overview-research-grid{grid-template-columns:1fr;gap:16px;}
-  .comp-collapse-split,.comp-coherent-bottom,.comp-validation-grid,.comp-three{grid-template-columns:1fr;grid-template-rows:auto;gap:16px;flex:auto;}
-  .comp-theory-body .paper-explainer,.comp-coherent-body .paper-explainer,.comp-collapse-figure .paper-main,.comp-coherent-bottom .paper-main{flex:auto;min-height:0;}
-  .comp-theory-body .paper-explainer svg,.comp-coherent-body .paper-explainer svg{max-height:none;height:auto;}
-  .comp-routes-table table{min-width:680px;}
-  .comp-mode-bar{flex-direction:column;align-items:flex-start;}
-  .comp-mode-bar p{min-width:0;}
+  .comp-body{justify-content:flex-start;gap:16px;}
+  .comp-left-right,.comp-collapse-split,.comp-proof-top,.comp-proof-bottom,.comp-val-grid,.comp-three{grid-template-columns:1fr;gap:16px;flex:auto;}
+  .comp-diagram-figure>svg,.comp-left-right .comp-diagram-figure>svg,.comp-collapse-figure .paper-main svg,.comp-proof-bottom .paper-main svg{max-height:none;height:auto!important;}
+  .comp-routes-table table{min-width:640px;}
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -127,8 +153,8 @@
 
 @media print{
   #c-overview .overview-research-grid{grid-template-columns:1.45fr 44px 1fr;}
-  .comp-collapse-split,.comp-coherent-bottom,.comp-validation-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .comp-left-right,.comp-collapse-split,.comp-proof-top,.comp-proof-bottom,.comp-val-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .comp-three{grid-template-columns:repeat(3,minmax(0,1fr));}
   .comp-pills{display:none;}
-  [data-comp-branch][data-active=false]{opacity:1;}
+  [data-comp-branch][data-active=false],.comp-mode-panel[data-active=false]{opacity:1;}
 }

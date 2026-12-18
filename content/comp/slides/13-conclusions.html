@@ -1,38 +1,37 @@
 <section aria-labelledby="c-takeaways-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-cost" id="c-takeaways">
 <header class="slide-header">
-<h2 id="c-takeaways-title"><span lang="en">Boundaries, Limitations and Takeaways</span><span lang="zh-CN">适用边界、局限与总结</span></h2>
+<h2 id="c-takeaways-title"><span lang="en">Boundaries and Takeaways</span><span lang="zh-CN">适用边界与全篇总结</span></h2>
 <nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心验证</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-takeaways"><span lang="en">Boundaries</span><span lang="zh-CN">边界与总结</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=9" rel="noopener" target="_blank" title="13 · §§6–7 · Limitations &amp; Conclusion">13 · §§6–7 · Table 1 ↗</a>
 </header>
-<div class="brief-body paper-body comp-theory-body comp-conclusions-body">
-<p><span lang="en">Understanding where CoMP scales smoothly—and where inference overhead still constrains deployment—clarifies how to apply it in practice today.</span><span lang="zh-CN">明确 CoMP 的结构前提与计算扩展边界，就能判断它当前最适合落在哪些环节，以及下一步演进方向。</span></p>
+<div class="brief-body paper-body comp-body">
 <div class="comp-three">
 <div class="paper-panel">
-<h3><span lang="en">1 · Linear-head reliance</span><span lang="zh-CN">1 · 依赖线性末层结构</span></h3>
-<p><span lang="en">Analytic weight Jacobians $B_i$ assume a linear final velocity projection. This matches current flow VLAs ($\pi_{0.5}$, GR00T, SmolVLA), whereas extending posteriors deeper into the backbone is substantially costlier.</span><span lang="zh-CN">解析计算权重雅可比 $B_i$ 依赖末层为线性投影。虽然主流流匹配 VLA 均满足这一前提，但若向更深网络层扩展后验，计算代价将明显增加。</span></p>
-<p class="comp-panel-tag"><span lang="en">Scope: linear action heads</span><span lang="zh-CN">适用前提：线性速度输出头</span></p>
+<h3><span lang="en">1 · Linear-head scope</span><span lang="zh-CN">1 · 依赖线性末层</span></h3>
+<p><span lang="en">Analytic $B_i$ assumes a linear output projection—standard in current flow VLAs, though deeper posteriors cost much more.</span><span lang="zh-CN">解析 $B_i$ 依赖线性速度输出头；主流流匹配 VLA 均满足，但向更深层扩展成本较高。</span></p>
+<p class="comp-panel-tag"><span lang="en">Scope: linear action heads</span><span lang="zh-CN">前提：线性末层</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">2 · Scaling with chunk dim $D = H d_a$</span><span lang="zh-CN">2 · 随动作块维数 $D$ 增长</span></h3>
-<p><span lang="en">State covariance storage scales as $O(D^2)$, and UKF batches $2D+1$ forward passes per step. On short chunks ($\pi_{0.5}$), CoMP-UKF matches strong sampling baselines (VFD); on long chunks (SmolVLA), it remains much faster than backward-pass EKF.</span><span lang="zh-CN">状态协方差存储为 $O(D^2)$，UKF 每步前向批大小为 $2D+1$。短动作块（$\pi_{0.5}$）上开销与强基线 VFD 接近；长动作块（SmolVLA）上仍明显快于逐维反传的 EKF。</span></p>
-<p class="comp-panel-tag"><span lang="en">Tradeoff: UKF preferred for large $D$</span><span lang="zh-CN">扩展取舍：长动作块优先用 UKF</span></p>
+<h3><span lang="en">2 · Scaling with $D = H d_a$</span><span lang="zh-CN">2 · 随块维数 $D$ 增长</span></h3>
+<p><span lang="en">$O(D^2)$ covariance storage and $2D+1$ UKF sigma points. Short chunks match VFD; long chunks stay far faster than EKF.</span><span lang="zh-CN">存储为 $O(D^2)$、UKF 批大小 $2D+1$。短动作块持平 VFD，长动作块显著快于 EKF。</span></p>
+<p class="comp-panel-tag"><span lang="en">Rule: prefer UKF on VLAs</span><span lang="zh-CN">取舍：大模型首选 UKF</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">3 · Real-time closed-loop gap</span><span lang="zh-CN">3 · 高频实时控制仍待突破</span></h3>
-<p><span lang="en">Every current post-hoc UQ baseline still adds non-trivial decision latency—too slow for high-frequency control loops. The authors highlight <strong>low-rank covariance propagation</strong> as the key path toward real-time control and world–action models.</span><span lang="zh-CN">所有现有事后不确定性估计方法都尚未达到高频实时控制延迟要求；论文明确指出<strong>低秩协方差传播</strong>与更轻量的深层后验是走向实时闭环与 WAM 的关键下一步。</span></p>
-<p class="comp-panel-tag"><span lang="en">Next step: low-rank propagation</span><span lang="zh-CN">演进方向：低秩协方差传播</span></p>
+<h3><span lang="en">3 · Real-time loop gap</span><span lang="zh-CN">3 · 实时控制仍待突破</span></h3>
+<p><span lang="en">All post-hoc UQ baselines remain too slow for high-frequency control—motivating <strong>low-rank covariance propagation</strong> next.</span><span lang="zh-CN">所有现有事后 UQ 均未达到高频闭环延迟，下一步关键是<strong>低秩协方差传播</strong>。</span></p>
+<p class="comp-panel-tag"><span lang="en">Next: low-rank CoMP / WAMs</span><span lang="zh-CN">方向：低秩传播与 WAM</span></p>
 </div>
 </div>
 <div class="paper-columns paper-divided comp-deploy-row">
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Offline fine-tuning data curation</span><span lang="zh-CN">当前即插即用 · 离线微调数据筛选</span></h3>
-<p><span lang="en">Scoring candidate demonstrations once before fine-tuning is insensitive to per-decision latency, while replacing multi-model ensembles with a single frozen policy plus a lightweight augmented Laplace head.</span><span lang="zh-CN">微调前离线打分不受单步实时延迟限制，可直接用<strong>单个冻结策略 + 轻量增强后验</strong>替代昂贵的多模型集成，高效挑出高价值示教。</span></p>
+<h3><span lang="en">Ready today · Offline fine-tuning curation</span><span lang="zh-CN">当前即插即用 · 离线微调数据筛选</span></h3>
+<p><span lang="en">Score candidate demos once before training—latency-insensitive, replacing multi-model ensembles with one lightweight posterior.</span><span lang="zh-CN">微调前离线打分不受实时延迟制约，单模型 + 轻量后验即可替代昂贵的多模型集成。</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Safety-critical runtime monitoring</span><span lang="zh-CN">当前即插即用 · 安全关键场景预警</span></h3>
-<p><span lang="en">Pairing <strong>CoMP-UKF + augmented head $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with conformal thresholds provides dependable early failure warnings when the cost of a missed failure outweighs extra inference compute.</span><span lang="zh-CN">将 <strong>CoMP-UKF + 观测增强头 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 与保形阈值结合，适合漏报代价远高于额外推理耗时的低频安全关键监控。</span></p>
+<h3><span lang="en">Ready today · Safety-critical alarms</span><span lang="zh-CN">当前即插即用 · 安全关键低频预警</span></h3>
+<p><span lang="en">Combine <strong>CoMP-UKF + $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with conformal thresholds when missed failures outweigh extra compute.</span><span lang="zh-CN"><strong>CoMP-UKF + 增强头 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 配合保形阈值，适合漏报代价高的安全监控。</span></p>
 </div>
 </div>
-<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Takeaway:</strong> Reliable epistemic uncertainty from a single pre-trained flow policy requires <strong>coherent ODE moment propagation</strong> (carrying $C_i$, preferably via UKF) paired with <strong>uncollapsed observation embeddings</strong> ($c(o)$)—fixing both the solver-refinement collapse and last-layer blindness without retraining.</span><span lang="zh-CN"><strong>全篇总结：</strong>要从单个预训练流匹配策略中获得可信的认知不确定性，必须同时补齐<strong>跨步相干矩传播（携带 $C_i$，深层策略优选 UKF）</strong>与<strong>无坍缩观测嵌入（零重训拼接 $c(o)$）</strong>——在不重训策略的前提下同时消除步数坍缩与特征盲区。</span></p></aside>
+<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Takeaway:</strong> Trustworthy single-model epistemic UQ for flow policies needs <strong>coherent ODE propagation ($C_i$, via UKF)</strong> paired with <strong>uncollapsed observation features ($c(o)$)</strong>—fixing both step collapse and feature blindness without retraining.</span><span lang="zh-CN"><strong>一句话收束：</strong>单模型预训练流匹配策略的可靠认知不确定性 = <strong>跨步相干矩传播（$C_i$ + UKF）</strong> + <strong>零重训观测增强（$c(o)$）</strong>——不重训即同时消除步数坍缩与特征盲区。</span></p></aside>
 </div>
 </section>
