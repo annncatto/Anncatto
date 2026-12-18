@@ -1,0 +1,23 @@
+<section aria-labelledby="c-flow-policy-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-setup" id="c-flow-policy">
+<header class="slide-header">
+<h2 id="c-flow-policy-title"><span lang="en">Flow-Matching Robot Policies</span><span lang="zh-CN">流匹配机器人策略与动作块生成</span></h2>
+<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-flow-policy"><span lang="en">Flow policy</span><span lang="zh-CN">流匹配策略</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">单模型困境</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=2" rel="noopener" target="_blank" title="03 · §2 · Flow matching &amp; VLA action chunks">03 · §2 · Eq. 1–3 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<p><span lang="en">Modern vision-language-action policies ($\pi_{0.5}$, GR00T, SmolVLA) separate perception from control: a vision-language backbone encodes the observation once, and a <strong>flow-matching action expert</strong> integrates an ODE to generate an action chunk.</span><span lang="zh-CN">现代 VLA 策略（$\pi_{0.5}$、GR00T、SmolVLA）通常将感知与控制分离：视觉语言主干先将观测编码一次，再由<strong>流匹配动作专家</strong>沿 ODE 积分生成一整段动作块。</span></p>
+<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:flow-policy}}<figcaption><span lang="en">Inference pipeline: observation encoding $c(o)$ stays fixed while the action expert runs $T$ Euler steps from Gaussian noise $x_0$ to action chunk $x_T$.</span><span lang="zh-CN">推理流程：观测条件 $c(o)$ 仅编码一次，动作专家从高斯噪声 $x_0$ 出发经 $T$ 步欧拉积分生成动作块 $x_T$。</span></figcaption></figure>
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
+<h3><span lang="en">Training: conditional flow matching (Eq. 1)</span><span lang="zh-CN">训练阶段：条件流匹配目标（Eq. 1）</span></h3>
+<div class="formula">$$x_t = (1-t)x_0 + t x_1, \quad \mathcal{L}_{\mathrm{CFM}}(\theta) = \mathbb{E}\!\left[\|u_\theta(x_t, t) - (x_1 - x_0)\|^2\right]$$</div>
+<p><span lang="en">Linearly interpolate noise $x_0 \sim \mathcal{N}(0, I)$ and demonstration chunk $x_1$ at $t \sim \mathcal{U}[0,1]$, training velocity field $u_\theta$ to point along $x_1 - x_0$.</span><span lang="zh-CN">在噪声 $x_0 \sim \mathcal{N}(0, I)$ 与示教动作块 $x_1$ 间线性插值，监督速度场 $u_\theta$ 拟合直线方向 $x_1 - x_0$。</span></p>
+</div>
+<div class="paper-panel">
+<h3><span lang="en">Sampling: $T$-step Euler integration (Eq. 2–3)</span><span lang="zh-CN">推理阶段：$T$ 步欧拉积分（Eq. 2–3）</span></h3>
+<div class="formula">$$x_{i+1} = x_i + \Delta t\, u_\theta(x_i, t_i, c(o)), \quad \Delta t = \frac{1}{T}, \quad x_T = a_{1:H} \in \mathbb{R}^D$$</div>
+<p><span lang="en">Starting from $x_0$, the ODE maps noise to a flattened $H$-step chunk ($D = H d_a$). Even under novel scenes or ambiguous instructions, it <strong>silently emits a smooth trajectory</strong>—providing no signal of whether to trust it.</span><span lang="zh-CN">从 $x_0$ 出发经 $T$ 步迭代得到展平的 $H$ 步动作块（$D = H d_a$）。即便进入未见过场景或收到模糊指令，它仍会<strong>静默输出平滑动作</strong>，缺乏可靠性自知。</span></p>
+</div>
+</div>
+</div>
+</section>

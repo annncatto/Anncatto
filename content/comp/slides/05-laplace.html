@@ -1,0 +1,22 @@
+<section aria-labelledby="c-laplace-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-laplace">
+<header class="slide-header">
+<h2 id="c-laplace-title"><span lang="en">Last-Layer Laplace Posterior</span><span lang="zh-CN">末层 Laplace 后验近似</span></h2>
+<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-flow-policy"><span lang="en">Flow policy</span><span lang="zh-CN">流匹配策略</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">单模型困境</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=3" rel="noopener" target="_blank" title="05 · §2 · Last-layer Laplace approximation">05 · §2 · Eq. 4 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:last-layer-laplace}}<figcaption><span lang="en">Post-hoc Bayesian head: freeze the entire VLA backbone and fit a Gaussian posterior only on the linear velocity projection layer.</span><span lang="zh-CN">事后贝叶斯输出头：冻结全部主干权重，仅在线性速度投影层上经单遍 KFAC 曲率拟合高斯后验。</span></figcaption></figure>
+<div class="formula is-primary">$$p(\theta \mid \mathcal{D}) \approx \mathcal{N}(\theta;\, \theta_{\mathrm{MAP}}, \Sigma_\theta), \qquad \Sigma_\theta \triangleq \left(\nabla^2_\theta \mathcal{L}(\mathcal{D}; \theta)\big|_{\theta_{\mathrm{MAP}}}\right)^{-1}$$</div>
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
+<h3><span lang="en">Why only the linear final layer?</span><span lang="zh-CN">为何只对线性末层做 Laplace？</span></h3>
+<p><span lang="en">Computing a full-network Hessian for billion-parameter VLAs is intractable. Recent flow VLAs ($\pi_{0.5}$, GR00T, SmolVLA) all end in a <strong>linear velocity head</strong> $u_\theta(x, t) = \theta\,\phi(x, t)$: Kronecker-factored curvature (KFAC) fits $\Sigma_\theta$ in one pass over $\mathcal{D}_{\mathrm{fit}}$, and the weight Jacobian $J^\theta = \partial u/\partial\theta$ is <strong>exact and analytic</strong>.</span><span lang="zh-CN">对十亿级主干求全网 Hessian 不可行。主流流匹配 VLA（$\pi_{0.5}$、GR00T、SmolVLA）均采用<strong>线性速度末层</strong> $u_\theta(x, t) = \theta\,\phi(x, t)$：仅需在拟合集 $\mathcal{D}_{\mathrm{fit}}$ 上单遍计算 KFAC 曲率即可得到 $\Sigma_\theta$，且权重雅可比 $J^\theta = \partial u/\partial\theta$ <strong>解析可得</strong>。</span></p>
+</div>
+<div class="paper-panel">
+<h3><span lang="en">Physical law of a true posterior rollout</span><span lang="zh-CN">真实后验采样轨迹的物理约束</span></h3>
+<p><span lang="en">Write $\delta\theta \triangleq \theta - \theta_{\mathrm{MAP}} \sim \mathcal{N}(0, \Sigma_\theta)$ for one posterior draw. To sample a true action chunk from the Bayesian posterior, you <strong>draw one $\delta\theta$ before $t = 0$ and hold that exact same $\delta\theta$ fixed across all $T$ Euler steps</strong>.</span><span lang="zh-CN">记单次后验抽样的权重偏离为 $\delta\theta \triangleq \theta - \theta_{\mathrm{MAP}} \sim \mathcal{N}(0, \Sigma_\theta)$。按贝叶斯后验生成一条真实动作轨迹时，应当<strong>在 $t=0$ 之前抽定一组 $\delta\theta$，并在全部 $T$ 步欧拉积分中保持同一组权重不变</strong>。</span></p>
+</div>
+</div>
+<aside class="paper-highlight paper-highlight-blue"><p><span lang="en"><strong>Crucial observation:</strong> Because the same $\delta\theta$ acts at every step, intermediate states $x_i$ accumulate a systematic dependence on $\delta\theta$—precisely the link that BayesDiff severs next.</span><span lang="zh-CN"><strong>关键伏笔：</strong>同一组 $\delta\theta$ 在每一步持续施加同向偏置，使中间状态 $x_i$ 与权重 $\delta\theta$ 高度相关——这正是下一页 BayesDiff 隐式切断的环节。</span></p></aside>
+</div>
+</section>

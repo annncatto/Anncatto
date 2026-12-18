@@ -1,0 +1,45 @@
+<section aria-labelledby="c-validation-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-q1-calib c-q1-ranking c-q2-lang c-q3-fiper c-q4-save" id="c-validation">
+<header class="slide-header">
+<h2 id="c-validation-title"><span lang="en">Experimental Validation: Four Core Findings</span><span lang="zh-CN">实验验证：四项核心结论一览</span></h2>
+<nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心验证</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-takeaways"><span lang="en">Boundaries</span><span lang="zh-CN">边界与总结</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="12 · §4 · Evaluation Q1–Q4">12 · §4 · Q1–Q4 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<p><span lang="en">Evaluated across three flow policies (Diffusion Policy on robomimic, $\pi_{0.5}$ on RoboLab &amp; LIBERO-90, SmolVLA on LIBERO-10) around the paper’s four questions; original plots remain one click away.</span><span lang="zh-CN">围绕论文四项核心问题，在三类流匹配策略（robomimic Diffusion Policy、$\pi_{0.5}$、SmolVLA）上完成系统验证；各实验完整原图均可点击查看。</span></p>
+<div class="comp-validation-grid">
+<div class="paper-panel comp-val-card">
+<div class="comp-val-head">
+<h3><span lang="en">Q1 · Posterior calibration &amp; ranking</span><span lang="zh-CN">Q1 · 后验校准与跨步排序稳定性</span></h3>
+<span class="comp-val-links"><a data-open-figure="c-original-2" href="/assets/content/comp/figure-02.webp"><span lang="en">Fig. 2 ↗</span><span lang="zh-CN">原图 2 ↗</span></a> · <a data-open-figure="c-original-7" href="/assets/content/comp/figure-07.webp"><span lang="en">Fig. 7 ↗</span><span lang="zh-CN">原图 7 ↗</span></a></span>
+</div>
+<p class="comp-val-setup"><span lang="en"><strong>Setting (robomimic):</strong> Match propagated covariance against a large posterior-sampling reference across integration step counts $T$.</span><span lang="zh-CN"><strong>设置（robomimic）：</strong>以大规模后验抽样为真值，在不同积分步数 $T$ 下检验协方差还原度与样本风险排序。</span></p>
+<p><span lang="en"><strong>Finding:</strong> BayesDiff severely underestimates spread and <strong>scrambles sample rankings as $T$ increases</strong> (even with full $\Sigma$), proving quantile rescaling cannot rescue it. Both CoMP-EKF and CoMP-UKF accurately recover total spread, cross-step correlation, and step-invariant ordering.</span><span lang="zh-CN"><strong>结论：</strong>BayesDiff 不仅严重低估方差，还会<strong>随 $T$ 增大不断打乱高低风险样本排序</strong>（保留满协方差亦然），说明简单分位重标定无法补救；CoMP-EKF 与 UKF 在尺度、跨步结构与排序上均高度稳定。</span></p>
+</div>
+<div class="paper-panel comp-val-card">
+<div class="comp-val-head">
+<h3><span lang="en">Q2 · Sensitivity to vague language</span><span lang="zh-CN">Q2 · 语义模糊指令的零样本响应</span></h3>
+<span class="comp-val-links"><a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a> · <a data-open-figure="c-original-10" href="/assets/content/comp/figure-10.webp"><span lang="en">Fig. 10 ↗</span><span lang="zh-CN">原图 10 ↗</span></a></span>
+</div>
+<p class="comp-val-setup"><span lang="en"><strong>Setting (RoboLab · $\pi_{0.5}$):</strong> Hold image and robot state fixed; vary only instruction wording from <em>Specific → Default → Vague</em>.</span><span lang="zh-CN"><strong>设置（RoboLab · $\pi_{0.5}$）：</strong>固定首帧图像与本体状态，仅将语言指令由<em>具体 → 默认 → 模糊</em>逐步改写。</span></p>
+<p><span lang="en"><strong>Finding:</strong> With the plain head, uncertainty stays nearly flat as success drops. <strong>Adding the augmented head $+c(o)$ makes uncertainty rise monotonically with ambiguity</strong> across estimators—and when steps increase, BayesDiff flattens again while CoMP stays responsive.</span><span lang="zh-CN"><strong>结论：</strong>朴素头下不确定性随成功率下跌几乎走平；<strong>换用增强头 $+c(o)$ 后，各类估计器均随指令模糊单调上升</strong>。进一步增加积分步数时，BayesDiff 响应再次钝化，唯独 CoMP 保持稳定。</span></p>
+</div>
+<div class="paper-panel comp-val-card">
+<div class="comp-val-head">
+<h3><span lang="en">Q3 · Runtime failure prediction</span><span lang="zh-CN">Q3 · 运行期闭环故障提前预警</span></h3>
+<span class="comp-val-links"><a data-open-figure="c-original-4" href="/assets/content/comp/figure-04.webp"><span lang="en">Fig. 4 ↗</span><span lang="zh-CN">原图 4 ↗</span></a></span>
+</div>
+<p class="comp-val-setup"><span lang="en"><strong>Setting (robomimic &amp; LIBERO-90):</strong> Flag risky rollouts online using FIPER conformal thresholds calibrated on successful demos.</span><span lang="zh-CN"><strong>设置（robomimic 与 LIBERO-90）：</strong>基于 FIPER 保形阈值，在扰动任务与留出任务上在线提前预警失败轨迹。</span></p>
+<p><span lang="en"><strong>Finding:</strong> On LIBERO-90 ($\pi_{0.5}$), <strong>CoMP-UKF ranks first among post-hoc estimators</strong> on accuracy, early detection, and time-weighted score—even beating an equal-compute posterior ensemble—while CoMP-EKF lags on deep VLAs due to local linearization error.</span><span lang="zh-CN"><strong>结论：</strong>在 LIBERO-90（$\pi_{0.5}$）上，<strong>CoMP-UKF 在准确率、提前报警时间与时间加权指标上全面领先</strong>事后基线，并优于同算力的后验采样集成；而 CoMP-EKF 在深层 VLA 上受一阶线性化误差拖累明显落后。</span></p>
+</div>
+<div class="paper-panel comp-val-card">
+<div class="comp-val-head">
+<h3><span lang="en">Q4 · Guided fine-tuning selection</span><span lang="zh-CN">Q4 · 不确定性引导的微调数据筛选</span></h3>
+<span class="comp-val-links"><a data-open-figure="c-original-5" href="/assets/content/comp/figure-05.webp"><span lang="en">Fig. 5 ↗</span><span lang="zh-CN">原图 5 ↗</span></a> · <a data-open-figure="c-original-14" href="/assets/content/comp/figure-14.webp"><span lang="en">Fig. 14 ↗</span><span lang="zh-CN">原图 14 ↗</span></a></span>
+</div>
+<p class="comp-val-setup"><span lang="en"><strong>Setting (LIBERO-10 · SmolVLA):</strong> Score candidate demos at their first frame to select budgeted subsets for fine-tuning.</span><span lang="zh-CN"><strong>设置（LIBERO-10 · SmolVLA）：</strong>按首帧不确定性对候选示教排序采样，在有限预算下微调策略。</span></p>
+<p><span lang="en"><strong>Finding:</strong> Augmented <strong>CoMP-UKF reaches target performance with substantially fewer demos and outperforms a trained two-model ensemble (VFD)</strong> using only a compact single-policy posterior. Refining integration steps turns BayesDiff worse than random, while CoMP-UKF remains consistently helpful.</span><span lang="zh-CN"><strong>结论：</strong>增强头 <strong>CoMP-UKF 仅凭单模型 + 轻量后验就显著减少所需示教量，表现超过训练双模型集成（VFD）</strong>；加密积分步数时 BayesDiff 选数退化至劣于随机采样，而 CoMP-UKF 始终稳健有效。</span></p>
+</div>
+</div>
+<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>Empirical takeaway:</strong> Both mechanisms earn their keep—carrying $C_i$ via <strong>CoMP-UKF</strong> preserves accuracy across step counts and deep VLA nonlinearities, while <strong>reusing $c(o)$</strong> unlocks input-shift sensitivity.</span><span lang="zh-CN"><strong>验证小结：</strong>两项理论设计在下游任务中彼此互补——<strong>CoMP-UKF 携带 $C_i$</strong> 保证了步数不变性与深层非线性精度，<strong>复用观测嵌入 $c(o)$</strong> 则真正打通了模型对视觉与语义歧义的感知。</span></p></aside>
+</div>
+</section>

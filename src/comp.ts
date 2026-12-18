@@ -3,127 +3,102 @@ import { language, onLanguageChange, setLanguage } from './language.js';
 const requested = new URLSearchParams(location.search).get('lang');
 if (requested === 'en' || requested === 'zh') setLanguage(requested);
 
-// 1. Slide 2: Measured Figure 1 step-count variance explorer (BayesDiff vs CoMP-UKF).
-interface DecayPoint {
+// 1. Slide 7 (Theorem 1): Step-count marker synced with Figure 1(d)
+interface StepPoint {
   t: number;
   markerX: number;
-  bdPct: number;
-  ukfPct: number;
-  empNoteEn: string;
-  empNoteZh: string;
+  noteEn: string;
+  noteZh: string;
 }
 
-const DECAY_POINTS: DecayPoint[] = [
+const STEP_POINTS: StepPoint[] = [
   {
     t: 10,
     markerX: 1180,
-    bdPct: 21.72,
-    ukfPct: 100.33,
-    empNoteEn: 'Coarse grid (π₀.₅ / SmolVLA default): BayesDiff already loses 78% of posterior variance (3.90×10⁻³ vs 1.80×10⁻²), while CoMP-UKF matches reference.',
-    empNoteZh: '粗网格（π₀.₅ / SmolVLA 默认步数）：BayesDiff 已丢失 78% 后验方差（3.90×10⁻³ 对 1.80×10⁻²），CoMP-UKF 完整还原。',
+    noteEn: 'Coarse grid (typical VLA default): even at T = 10, BayesDiff already sits far below the true posterior spread while CoMP matches the reference.',
+    noteZh: '粗网格（常见 VLA 默认步数）：即便只有 T = 10 步，BayesDiff 也已明显低估真实后验方差，而 CoMP 与参考真值重合。',
   },
   {
     t: 25,
     markerX: 1278.5,
-    bdPct: 8.68,
-    ukfPct: 99.81,
-    empNoteEn: 'Refining 10 → 25 shrinks BayesDiff 2.5× further; on LIBERO-10 data selection (Table 6), BayesDiff gain drops from +2.7 to +0.5 pp.',
-    empNoteZh: '从 10 加密到 25 步，BayesDiff 再缩 2.5 倍；LIBERO-10 微调选数增益（表 6）从 +2.7 跌至 +0.5 pp。',
+    noteEn: 'Refining 10 → 25 shrinks Δt and drops BayesDiff’s bound proportionally as 1/T, while CoMP stays invariant.',
+    noteZh: '从 10 加密到 25 步：步长 Δt 缩小，BayesDiff 按 1/T 直线下坠，CoMP 仍稳定贴合真值。',
   },
   {
     t: 50,
     markerX: 1353,
-    bdPct: 4.34,
-    ukfPct: 99.64,
-    empNoteEn: 'Robomimic default grid: BayesDiff drops to 4.34% on 2D flow (6%–23% on robomimic) and turns negative (−2.9 pp) on LIBERO-10 selection.',
-    empNoteZh: 'robomimic 默认网格：二维流上仅剩真值的 4.34%（robomimic 仅 6%–23%），LIBERO-10 选数增益跌穿至 −2.9 pp。',
+    noteEn: 'Mid-resolution grid: ODE discretization error improves, yet BayesDiff discards another half of its remaining spread.',
+    noteZh: '中等步数网格：ODE 轨迹精度继续提高，但 BayesDiff 报出的方差又腰斩一半。',
   },
   {
     t: 100,
     markerX: 1427.5,
-    bdPct: 2.16,
-    ukfPct: 99.55,
-    empNoteEn: 'Fig. 1(a–c) slice: BayesDiff collapses to 3.95×10⁻⁴ (1/46 of reference 1.83×10⁻²); CoMP-EKF and CoMP-UKF recover 99.4%–99.6%.',
-    empNoteZh: '图 1(a–c) 对应切片：BayesDiff 缩至 3.95×10⁻⁴（仅真值 1.83×10⁻² 的 1/46）；CoMP-EKF 与 UKF 稳定还原 99.4%–99.6%。',
+    noteEn: 'Slice shown in Fig. 1(a–c): BayesDiff collapses to a tiny dot inside the true 2σ ellipse, whereas CoMP-EKF and CoMP-UKF trace the reference.',
+    noteZh: '对应图 1(a–c) 切片：BayesDiff 坍缩为真实 2σ 椭圆内的一个小点，而 CoMP-EKF 与 CoMP-UKF 完整还原真值椭圆。',
   },
   {
     t: 200,
     markerX: 1502,
-    bdPct: 1.08,
-    ukfPct: 99.51,
-    empNoteEn: 'Doubling T halves BayesDiff again as ODE integration error shrinks; robomimic ranking accuracy drops to 37% (Fig. 7).',
-    empNoteZh: '步数再翻倍，ODE 轨迹更准但 BayesDiff 方差再减半；robomimic 高风险样本排序准确率跌至 37%（图 7）。',
+    noteEn: 'Fine grid: every doubling of T halves BayesDiff’s total variance along the −1 log–log slope predicted by Theorem 1.',
+    noteZh: '细网格：步数每翻倍，BayesDiff 总方差就沿定理 1 预言的 −1 对数斜率再减半。',
   },
   {
     t: 400,
     markerX: 1577,
-    bdPct: 0.54,
-    ukfPct: 99.49,
-    empNoteEn: 'Finest grid: BayesDiff retains 0.54% (1/185 of reference; ranking accuracy 23%), while CoMP remains step-invariant at O(1).',
-    empNoteZh: '最细网格：BayesDiff 仅剩真值的 0.54%（1/185，图 7 排序准确率仅 23%），CoMP 保持 O(1) 步长无关。',
+    noteEn: 'Finest grid: the ODE trajectory is most accurate, yet BayesDiff’s epistemic variance approaches zero while CoMP stays O(1).',
+    noteZh: '最细网格：此时 ODE 数值积分最精确，BayesDiff 的认知方差却趋向零，而 CoMP 始终保持 O(1) 不变。',
   },
 ];
 
-const decayBox = document.querySelector<HTMLElement>('[data-comp-decay]');
-if (decayBox) {
+const stepBox = document.querySelector<HTMLElement>('[data-comp-steps]');
+if (stepBox) {
   let activeT = 100;
-  const pills = [...decayBox.querySelectorAll<HTMLButtonElement>('[data-decay-t]')];
-  const bdFill = decayBox.querySelector<HTMLElement>('[data-decay-bd-fill]');
-  const bdVal = decayBox.querySelector<HTMLElement>('[data-decay-bd-val]');
-  const compFill = decayBox.querySelector<HTMLElement>('[data-decay-comp-fill]');
-  const compVal = decayBox.querySelector<HTMLElement>('[data-decay-comp-val]');
-  const summary = decayBox.querySelector<HTMLElement>('[data-decay-summary]');
-  const marker = document.querySelector<SVGLineElement>('[data-decay-marker]');
+  const pills = [...stepBox.querySelectorAll<HTMLButtonElement>('[data-step-t]')];
+  const note = stepBox.querySelector<HTMLElement>('[data-step-note]');
+  const marker = document.querySelector<SVGLineElement>('[data-step-marker]');
 
-  const updateDecay = () => {
-    const pt = DECAY_POINTS.find(p => p.t === activeT) || DECAY_POINTS[3];
-    for (const b of pills) b.setAttribute('aria-pressed', String(Number(b.dataset.decayT) === activeT));
-    if (bdFill) bdFill.style.width = `${Math.max(1.0, Math.min(100, pt.bdPct)).toFixed(2)}%`;
-    if (compFill) compFill.style.width = `${Math.min(100, pt.ukfPct).toFixed(2)}%`;
-    const invRatio = Math.round(100 / pt.bdPct);
-    if (bdVal) bdVal.textContent = `${pt.bdPct.toFixed(2)}% (1 / ${invRatio})`;
-    if (compVal) compVal.textContent = `${pt.ukfPct.toFixed(2)}%`;
-    if (summary) {
-      const dtStr = (1 / pt.t).toFixed(pt.t >= 200 ? 4 : 3);
-      summary.textContent = language === 'zh'
-        ? `T = ${pt.t}（Δt = ${dtStr}）：${pt.empNoteZh}`
-        : `T = ${pt.t} (Δt = ${dtStr}): ${pt.empNoteEn}`;
-    }
+  const updateStep = () => {
+    const pt = STEP_POINTS.find(p => p.t === activeT) || STEP_POINTS[3];
+    for (const b of pills) b.setAttribute('aria-pressed', String(Number(b.dataset.stepT) === activeT));
     if (marker) {
       marker.setAttribute('x1', String(pt.markerX));
       marker.setAttribute('x2', String(pt.markerX));
     }
+    if (note) note.textContent = language === 'zh' ? pt.noteZh : pt.noteEn;
   };
 
   for (const b of pills) {
     b.addEventListener('click', () => {
-      activeT = Number(b.dataset.decayT);
-      updateDecay();
+      activeT = Number(b.dataset.stepT);
+      updateStep();
     });
   }
-  onLanguageChange(updateDecay);
-  updateDecay();
+  onLanguageChange(updateStep);
+  updateStep();
 }
 
-// 2. Slide 4: CoMP-EKF vs CoMP-UKF mechanism & VLA scaling comparison
+// 2. Slide 10 (EKF vs UKF): Interactive branch focus on SVG + panels
 const modeBox = document.querySelector<HTMLElement>('[data-comp-mode]');
 if (modeBox) {
   let activeMode: 'ekf' | 'ukf' = 'ukf';
   const buttons = [...modeBox.querySelectorAll<HTMLButtonElement>('[data-mode-choice]')];
-  const cards = [...document.querySelectorAll<HTMLElement>('[data-mode-panel]')];
+  const branches = [...document.querySelectorAll<SVGGElement>('[data-comp-branch]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-mode-panel]')];
   const readout = modeBox.querySelector<HTMLElement>('[data-mode-readout]');
 
   const updateMode = () => {
     for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.modeChoice === activeMode));
-    for (const c of cards) c.setAttribute('data-active', String(c.dataset.modePanel === activeMode));
+    for (const g of branches) g.setAttribute('data-active', String(g.dataset.compBranch === activeMode));
+    for (const p of panels) p.setAttribute('data-active', String(p.dataset.modePanel === activeMode));
     if (readout) {
-      readout.textContent = activeMode === 'ekf'
-        ? (language === 'zh'
-          ? 'CoMP-EKF：在均值轨迹 mᵢ 处经 D 次反向传播求状态雅可比 Jᵢˣ。二维流与 robomimic 校准精确（误差 < 0.2%），但在深层非线性 VLA 上局部线性化误差累积（LIBERO-90 TWA 0.575；SmolVLA 单次决策 10.98 s）。'
-          : 'CoMP-EKF: computes state Jacobian Jᵢˣ via D backward passes at mᵢ per Euler step. Calibrated on 2D/robomimic (<0.2% error), but accumulates linearization error on deep VLAs (LIBERO-90 TWA 0.575; SmolVLA 10.98 s/decision).')
-        : (language === 'zh'
-          ? 'CoMP-UKF：以 2D+1 个确定性 sigma 点单批前向穿过非线性欧拉步 hᵢ，保留二阶曲率 Σᵢʸʸ 并由最小二乘反解 Aᵢ。LIBERO-90 三项指标全拿第一（TWA 0.643 / Acc 0.794 / DT 0.474），SmolVLA 仅需 3.38 s（快于 EKF 3.2 倍）。'
-          : 'CoMP-UKF: batches 2D+1 deterministic sigma points through nonlinear hᵢ, keeping curvature Σᵢʸʸ and surrogate Aᵢ. Leads all LIBERO-90 metrics (TWA 0.643 / Acc 0.794 / DT 0.474) and runs 3.2× faster than EKF on SmolVLA (3.38 s).');
+      readout.textContent =
+        activeMode === 'ekf'
+          ? language === 'zh'
+            ? 'CoMP-EKF：在均值处反传求精确雅可比 Jᵢˣ。光滑小模型上表现精准，但在深层非线性 VLA 上局部线性化误差累积且反传成本高。'
+            : 'CoMP-EKF: differentiates at the mean mᵢ to obtain exact Jᵢˣ. Accurate on smooth small models, but accumulates linearization error and backward cost on deep VLAs.'
+          : language === 'zh'
+            ? 'CoMP-UKF：单批前向传播 2D+1 个确定性 sigma 点，无需反向传播即可保留非线性曲率 Σᵢʸʸ，并借助线性末层解析计算 Bᵢ——是深层 VLA 的首选。'
+            : 'CoMP-UKF: batches 2D+1 deterministic sigma points through a single forward pass—no backward passes, preserves nonlinear curvature Σᵢʸʸ, and keeps Bᵢ analytic. Preferred on deep VLAs.';
     }
   };
 

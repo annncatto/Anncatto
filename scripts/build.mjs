@@ -14,6 +14,7 @@ import { articleSourceEdit, markSlideSources, addSlideEditLink } from './source-
 import { renderSmolFigure, renderSmolMedia } from '../.build/smolvla-figures.js';
 import { renderPickupFigure } from '../.build/smolvla-pickup-figures.js';
 import { renderOpenwamDiagram } from '../.build/openwam-slide-diagrams.js';
+import { renderCompDiagram } from '../.build/comp-diagrams.js';
 import { build as bundle } from 'esbuild';
 await bundle({entryPoints:['src/lightweight-lab.ts'],outfile:'.build/lightweight-lab.js',bundle:true,format:'esm',target:'es2022',minify:true,external:['./language.js'],legalComments:'eof',banner:{js:'/*! Includes Three.js (MIT). License: assets/licenses/three-LICENSE.txt */'}});
 await bundle({entryPoints:['src/concept-worker.ts'],outfile:'.build/concept-worker.js',bundle:true,format:'esm',target:'es2022',minify:true,plugins:[{name:'mujoco-runtime',setup(build){build.onResolve({filter:/^@mujoco\/mujoco$/},()=>({path:'./vendor/mujoco/mujoco.js',external:true}));}}]});
@@ -219,7 +220,8 @@ for (const p of posts) {
       ? '<link rel="stylesheet" href="/assets/comp.css">'
       : '';
     const slides = extraCss + math(addSlideEditLink(slideSource, p.presentation)
-      .replace(/\{\{openwam:([\w-]+)\}\}/g, (_, id) => renderOpenwamDiagram(id)));
+      .replace(/\{\{openwam:([\w-]+)\}\}/g, (_, id) => renderOpenwamDiagram(id))
+      .replace(/\{\{comp:([\w-]+)\}\}/g, (_, id) => renderCompDiagram(id)));
     await write(`notes/${p.slug}/slides/index.html`, shell(p.title, p.descriptionEn, slides, true, 'slides', true));
   }
 }

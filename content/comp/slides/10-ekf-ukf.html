@@ -1,0 +1,30 @@
+<section aria-labelledby="c-ekf-ukf-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-ekf-ukf">
+<header class="slide-header">
+<h2 id="c-ekf-ukf-title"><span lang="en">CoMP-EKF and CoMP-UKF</span><span lang="zh-CN">非线性落地：CoMP-EKF 与 CoMP-UKF</span></h2>
+<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="10 · §3 · Algorithms 1–2 &amp; Uncertainty Scores">10 · §3 · Alg. 1–2 · App. A.4–A.5 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:ekf-vs-ukf}}<figcaption><span lang="en">Two realizations of CoMP state transport: EKF linearizes via Jacobians at mᵢ; UKF propagates 2D+1 deterministic sigma points through the true nonlinear Euler map.</span><span lang="zh-CN">两种非线性状态传播实现：EKF 在均值处反传求局部雅可比；UKF 以单批前向将 2D+1 个确定性 sigma 点穿过真实非线性映射。</span></figcaption></figure>
+<div class="comp-mode-bar" data-comp-mode="">
+<div aria-label="Highlight CoMP variant" class="comp-pills" role="group">
+<button aria-pressed="false" data-mode-choice="ekf" type="button">CoMP-EKF</button>
+<button aria-pressed="true" data-mode-choice="ukf" type="button">CoMP-UKF</button>
+</div>
+<p data-mode-readout=""></p>
+</div>
+<div class="paper-columns">
+<div class="paper-panel comp-mode-panel is-blue" data-active="false" data-mode-panel="ekf">
+<h3><span lang="en">CoMP-EKF · Local Jacobian linearization</span><span lang="zh-CN">CoMP-EKF · 局部雅可比线性化</span></h3>
+<div class="formula">$$\begin{aligned}A_i &amp;= I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i}\\ P_{i+1} &amp;= A_i P_i A_i^\top + A_i C_i B_i^\top + B_i C_i^\top A_i^\top + B_i\Sigma_\theta B_i^\top\end{aligned}$$</div>
+<p><span lang="en">Computes $J_i^x$ via $D$ reverse-mode backward passes per step. Works well on compact smooth networks, but <strong>accumulates first-order linearization error and backward cost</strong> on deep nonlinear VLAs.</span><span lang="zh-CN">每步经 $D$ 次反向自动微分求精确雅可比 $J_i^x$。在小模型上准确，但在深层非线性 VLA 上<strong>一阶线性化误差会逐步累积且反传开销随 $D$ 飙升</strong>。</span></p>
+</div>
+<div class="paper-panel comp-mode-panel" data-active="true" data-mode-panel="ukf">
+<h3><span lang="en">CoMP-UKF · Deterministic unscented transform</span><span lang="zh-CN">CoMP-UKF · 确定性无迹变换传播</span></h3>
+<div class="formula">$$\begin{aligned}y_j &amp;= h_i(\chi_j), \qquad (P_i+\varepsilon_i I)A_i^\top = \Sigma_i^{xy}\\ P_{i+1} &amp;= \Sigma_i^{yy} + A_i C_i B_i^\top + B_i C_i^\top A_i^\top + B_i\Sigma_\theta B_i^\top\end{aligned}$$</div>
+<p><span lang="en">Pushes $2D+1$ sigma points in <strong>one batched forward pass</strong>, retaining nonlinear curvature $\Sigma_i^{yy}$ and solving for the least-squares surrogate $A_i$. Analytic linear-head $B_i$ means <strong>no weight sigma points are needed</strong>.</span><span lang="zh-CN">将 $2D+1$ 个 sigma 点<strong>单批前向</strong>穿过非线性步 $h_i$，直接保留二阶曲率 $\Sigma_i^{yy}$ 并反解最小二乘算子 $A_i$；线性末层使 $B_i$ 仍解析可得，<strong>完全无需对权重采样</strong>。</span></p>
+</div>
+</div>
+<aside class="paper-highlight paper-highlight-blue"><p><span lang="en"><strong>Action-chunk uncertainty score ($U_{\mathrm{endpoint}}$):</strong> Rather than summing only per-step diagonal variances ($U_{\mathrm{chunk}} = \operatorname{tr} P_T$), manipulation tasks score the accumulated displacement covariance $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$, capturing cross-step correlations across the full horizon.</span><span lang="zh-CN"><strong>动作块末端不确定性指标（$U_{\mathrm{endpoint}}$）：</strong>操作任务不只看对角单步方差和（$U_{\mathrm{chunk}} = \operatorname{tr} P_T$），而是计算整段动作块累积位移的协方差迹 $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$，将跨时间步的非对角相关性一并计入。</span></p></aside>
+</div>
+</section>

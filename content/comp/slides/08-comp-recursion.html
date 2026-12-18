@@ -1,0 +1,24 @@
+<section aria-labelledby="c-comp-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-approach" id="c-comp">
+<header class="slide-header">
+<h2 id="c-comp-title"><span lang="en">CoMP: Propagating State–Weight Cross-Covariance</span><span lang="zh-CN">核心思路：联合传播状态—权重互协方差</span></h2>
+<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="08 · §3 · Joint linearization &amp; CoMP recursion">08 · §3 · Eq. 11–14 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:comp-block-step}}<figcaption><span lang="en">Instead of marginalizing weights out at each step, CoMP tracks the joint state–weight belief (mᵢ, Pᵢ, Cᵢ) from (x₀, 0, 0).</span><span lang="zh-CN">不再在每步边缘化权重，而是从 (x₀, 0, 0) 出发联合递推状态均值 mᵢ、协方差 Pᵢ 与状态—权重互协方差 Cᵢ。</span></figcaption></figure>
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
+<h3><span lang="en">Joint linearization in $(x_i, \theta)$ (Eq. 11)</span><span lang="zh-CN">对状态与恒定权重联合线性化（Eq. 11）</span></h3>
+<div class="formula">$$\begin{pmatrix}\delta x_{i+1}\\ \delta\theta\end{pmatrix} = \begin{pmatrix}A_i &amp; B_i\\ 0 &amp; I\end{pmatrix}\begin{pmatrix}\delta x_i\\ \delta\theta\end{pmatrix}, \quad A_i = I + \Delta t J_i^x,\; B_i = \Delta t J_i^\theta$$</div>
+<p><span lang="en">Expanding the Euler step around $(m_i, \theta_{\mathrm{MAP}})$ and stacking $z_i = (\delta x_i, \delta\theta)$ puts an <strong>identity block $I$</strong> on the weight row—mathematically enforcing that the exact same $\delta\theta$ persists across all $T$ steps.</span><span lang="zh-CN">在 $(m_i, \theta_{\mathrm{MAP}})$ 处对欧拉步做一阶联合展开并拼接 $z_i = (\delta x_i, \delta\theta)$，右下角<strong>单位矩阵 $I$</strong> 显式保证同一组 $\delta\theta$ 贯穿整条积分链。</span></p>
+</div>
+<div class="paper-panel">
+<h3><span lang="en">Closed-form CoMP moment recursion (Eq. 12–14)</span><span lang="zh-CN">CoMP 闭式矩递推方程（Eq. 12–14）</span></h3>
+<div class="formula">$$C_{i+1} = A_i C_i + B_i \Sigma_\theta$$</div>
+<div class="formula" lang="en">$$P_{i+1} = A_i P_i A_i^\top + \underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{state–weight cross terms}} + B_i \Sigma_\theta B_i^\top$$</div>
+<div class="formula" lang="zh-CN">$$P_{i+1} = A_i P_i A_i^\top + \underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{状态—权重交叉项}} + B_i \Sigma_\theta B_i^\top$$</div>
+<p><span lang="en">Here $C_i \triangleq \operatorname{Cov}(\delta x_i, \delta\theta)$ tracks how much state drift is explained by the weights; for a linear final layer, $J_i^\theta$ and $B_i$ are analytic from $\phi$.</span><span lang="zh-CN">$C_i \triangleq \operatorname{Cov}(\delta x_i, \delta\theta)$ 记录截至第 $i$ 步的状态偏移有多少来自权重偏离；在线性末层下，$J_i^\theta$ 与 $B_i$ 均可由特征 $\phi$ 解析写出。</span></p>
+</div>
+</div>
+</div>
+</section>

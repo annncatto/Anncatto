@@ -1,0 +1,26 @@
+<section aria-labelledby="c-aughead-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-aughead">
+<header class="slide-header">
+<h2 id="c-aughead-title"><span lang="en">Second Bottleneck: Zero-Retraining Augmented Head</span><span lang="zh-CN">第二瓶颈：特征坍缩与零重训观测增强头</span></h2>
+<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="11 · §§2–3 &amp; App. A.3 · Augmented last-layer Laplace">11 · §§2–3 · Eq. 5 · App. A.3 ↗</a>
+</header>
+<div class="brief-body paper-body comp-theory-body">
+<figure class="brief-figure paper-main paper-explainer" data-enlarge-svg="true">{{comp:augmented-head}}<figcaption><span lang="en">Reusing pre-computed VLM embeddings c(o) widens the last-layer Laplace posterior without retraining or altering policy actions.</span><span lang="zh-CN">直接拼接策略本已算好的 VLM 观测嵌入 c(o)，在不重训、不改变动作输出的前提下拓宽末层后验表达力。</span></figcaption></figure>
+<div class="paper-columns paper-divided">
+<div class="paper-panel">
+<h3><span lang="en">Why fixing ODE propagation alone is not enough</span><span lang="zh-CN">为何仅修好 ODE 传播仍然不够？</span></h3>
+<ul>
+<li><span lang="en"><strong>Feature collapse:</strong> Last-layer features $\phi(x, t)$ are trained purely to regress velocity, compressing away visual or language cues unnecessary in-distribution—making ambiguous inputs look falsely familiar.</span><span lang="zh-CN"><strong>末层特征坍缩：</strong>末层特征 $\phi(x, t)$ 只受速度回归监督，会把训练分布内用不到的视觉和语义线索压缩掉，使模糊指令在末层看起来依然“很熟悉”。</span></li>
+<li><span lang="en"><strong>Gap in LULA:</strong> Prior work (LULA) appends zero-weighted units to widen curvature, but <em>requires an external OOD dataset</em> to train those added units—unavailable for frozen foundation policies.</span><span lang="zh-CN"><strong>LULA 的局限：</strong>已有方法 LULA 通过添加零权重辅助单元来拓宽曲率，但需要额外 OOD 数据集去训练这些单元，预训练策略并不具备这一前提。</span></li>
+</ul>
+</div>
+<div class="paper-panel">
+<h3><span lang="en">Reuse $c(o)$ with provable variance guarantee</span><span lang="zh-CN">复用现成观测嵌入 $c(o)$ 及理论保证</span></h3>
+<div class="formula">$$\psi(x, t) = [\phi(x, t),\, c(o)], \quad \bar\theta_{\mathrm{MAP}} = [\theta_{\mathrm{MAP}},\, 0]$$</div>
+<div class="formula">$$\psi^\top \Sigma_d \psi \;\ge\; \phi^\top \big(\Lambda_d^{\phi\phi}\big)^{-1} \phi \qquad (\text{App. A.3})$$</div>
+<p><span lang="en">VLAs already compute rich image–language–state embeddings $c(o)$. Appending $c(o)$ keeps MAP actions <strong>bit-identical</strong>, requires only one lightweight KFAC curvature pass, and by the law of total variance <strong>never decreases predictive variance</strong> at any input.</span><span lang="zh-CN">VLA 主干原本就已算出视觉—语言—本体嵌入 $c(o)$。零权重拼接后原动作<strong>逐位不变</strong>，仅需重算一次轻量 KFAC 曲率；由全方差公式保证，任意输入下的预测方差均<strong>严格不减</strong>。</span></p>
+</div>
+</div>
+<aside class="paper-highlight paper-highlight-green"><p><span lang="en"><strong>General post-hoc upgrade:</strong> Because widening $\phi \to \psi$ changes only the shared last-layer Laplace posterior, it improves sensitivity to observation and language shifts for <strong>CoMP and all Laplace baselines alike</strong>.</span><span lang="zh-CN"><strong>通用即插即用增益：</strong>将特征从 $\phi$ 拓宽到 $\psi$ 只改变共享的末层 Laplace 后验，因此无需重训即可同时增强 <strong>CoMP 与所有末层 Laplace 基线</strong>对输入歧义的敏感度。</span></p></aside>
+</div>
+</section>
