@@ -5,28 +5,37 @@
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=9" rel="noopener" target="_blank" title="12 · §§6–7 · Limitations, Compute &amp; Conclusion">12 · §§6–7 · Table 1 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="infra-module-grid comp-limits-grid">
+<div class="comp-limits-grid">
+<article class="comp-pillar-card">
 <div>
-<h3><span lang="en">1 · Linear action-head scope</span><span lang="zh-CN">1 · 依赖线性速度末层</span></h3>
-<p><span lang="en">Analytic weight Jacobians $B_i$ assume a linear output projection—satisfied by $\pi_{0.5}$, GR00T and SmolVLA, while deeper posteriors remain substantially costlier.</span><span lang="zh-CN">解析 $B_i$ 依赖线性输出头；$\pi_{0.5}$、GR00T 与 SmolVLA 均天然满足，但向更深层扩展成本显著上升。</span></p>
+<h3><span class="comp-pillar-num">1</span><span lang="en">Linear action-head scope</span><span lang="zh-CN">依赖线性速度末层</span></h3>
+<p><span lang="en">Analytic weight Jacobians $B_i$ rely on a linear last layer—satisfied by $\pi_{0.5}$, GR00T and SmolVLA, while extending Laplace posteriors to deeper layers becomes substantially costlier.</span><span lang="zh-CN">解析计算权重雅可比 $B_i$ 依赖线性输出头；$\pi_{0.5}$、GR00T 与 SmolVLA 均天然满足，但将 Laplace 后验扩展至更深层会显著增加开销。</span></p>
 </div>
+<p class="comp-card-foot"><span lang="en">Paper §6 · Analytic $B_i$ assumes linear velocity head</span><span lang="zh-CN">论文 §6 · 解析 $B_i$ 依赖线性末层投影</span></p>
+</article>
+<article class="comp-pillar-card is-blue">
 <div>
-<h3><span lang="en">2 · Scaling with chunk dim $D = H d_a$</span><span lang="zh-CN">2 · 随动作块维数 $D$ 增长</span></h3>
-<p><span lang="en">Full covariance costs $O(D^2)$ memory and $2D+1$ batched UKF passes—far faster than EKF backprop on deep VLAs, yet heavier for very long horizons.</span><span lang="zh-CN">满协方差需 $O(D^2)$ 存储与 $2D+1$ 个 UKF 前向点；在深层 VLA 上远快于 EKF 反传，但超长视野仍具计算开销。</span></p>
+<h3><span class="comp-pillar-num">2</span><span lang="en">Scaling with chunk dim $D = H d_a$</span><span lang="zh-CN">随动作块维数 $D$ 增长</span></h3>
+<p><span lang="en">State covariance storage scales as $O(D^2)$, UKF evaluates $2D+1$ sigma points per step, and EKF needs $D$ backward passes. On short chunks ($\pi_{0.5}$), CoMP-UKF matches VFD; on 5× longer chunks (SmolVLA), batching grows heavier.</span><span lang="zh-CN">状态协方差存储按 $O(D^2)$ 增长，UKF 每步前向 $2D+1$ 个 sigma 点，EKF 需 $D$ 次反传。短动作块（$\pi_{0.5}$）与 VFD 接近，5 倍长块（SmolVLA）批计算开销上升。</span></p>
 </div>
+<p class="comp-card-foot"><span lang="en">Paper §6, Table 1 · CoMP-UKF stays much faster than EKF</span><span lang="zh-CN">论文 §6 表 1 · 深层 VLA 上 UKF 显著快于 EKF</span></p>
+</article>
+<article class="comp-pillar-card is-green">
 <div>
-<h3><span lang="en">3 · High-frequency real-time gap</span><span lang="zh-CN">3 · 高频实时控制仍待加速</span></h3>
-<p><span lang="en">All evaluated post-hoc estimators remain too slow for high-rate closed-loop control, motivating <strong>low-rank covariance propagation</strong> as the clear next step.</span><span lang="zh-CN">所有现有事后估计器均未满足高频闭环延迟，下一步关键方向是<strong>低秩协方差传播</strong>与向视频/世界模型扩展。</span></p>
+<h3><span class="comp-pillar-num">3</span><span lang="en">Real-time control remains open</span><span lang="zh-CN">高频实时控制仍待突破</span></h3>
+<p><span lang="en">Every post-hoc estimator evaluated in Table 1 needs at least 0.5 s per decision, leaving real-time closed-loop UQ open—motivating <strong>low-rank covariance propagation</strong> and scalable deeper posteriors.</span><span lang="zh-CN">表 1 中所有事后估计器单次决策均需至少 0.5 秒，实时闭环估计仍是开放问题，指向<strong>低秩协方差传播</strong>与向世界动作模型扩展。</span></p>
 </div>
+<p class="comp-card-foot"><span lang="en">Future work · Low-rank CoMP &amp; world-action models</span><span lang="zh-CN">展望 · 低秩协方差传播与世界动作模型</span></p>
+</article>
 </div>
 <div class="paper-columns paper-divided comp-dashed-top">
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Offline demonstration curation</span><span lang="zh-CN">当前即插即用 · 离线微调数据筛选</span></h3>
-<p><span lang="en">Score candidate demonstrations once before fine-tuning—latency-insensitive, replacing multi-model ensembles with one lightweight posterior.</span><span lang="zh-CN">微调前离线打分对实时延迟不敏感，单个预训练策略 + 轻量末层后验即可替代多模型集成。</span></p>
+<h3><span lang="en">Offline settings · Demonstration selection (§4.4, §6)</span><span lang="zh-CN">离线场景 · 微调前挑选示教数据（§4.4、§6）</span></h3>
+<p><span lang="en">Candidate demonstrations are scored offline before fine-tuning begins, where slower per-decision runtime is acceptable and one policy with a compact posterior replaces a multi-model ensemble.</span><span lang="zh-CN">在微调开始前离线对候选示教打分，额外计算耗时可接受，且单个预训练策略加轻量后验即可替代多模型集成。</span></p>
 </div>
 <div class="paper-panel">
-<h3><span lang="en">Ready today · Safety-critical monitoring</span><span lang="zh-CN">当前即插即用 · 安全关键低频监控</span></h3>
-<p><span lang="en">Pair <strong>CoMP-UKF + augmented head $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with calibrated conformal thresholds whenever missed failures outweigh extra compute.</span><span lang="zh-CN">采用 <strong>CoMP-UKF + 观测增强头 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 搭配保形阈值，适用于漏报代价高于算力成本的场景。</span></p>
+<h3><span lang="en">Safety-critical deployments · Runtime warning (§4.3, §6)</span><span lang="zh-CN">安全关键部署 · 运行期失败预警（§4.3、§6）</span></h3>
+<p><span lang="en">When the cost of a missed failure outweighs a slower decision, <strong>CoMP-UKF + augmented head $c(o)$ + $U_{\mathrm{endpoint}}$</strong> with calibrated conformal thresholds warns before failure occurs.</span><span lang="zh-CN">当漏报失败的代价高于较慢决策的开销时，用 <strong>CoMP-UKF + 增强末层 $c(o)$ + $U_{\mathrm{endpoint}}$</strong> 配合保形阈值提前预警。</span></p>
 </div>
 </div>
 <aside class="paper-highlight">

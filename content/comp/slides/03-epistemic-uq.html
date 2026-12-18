@@ -26,17 +26,17 @@
 </div>
 <p class="comp-caption"><span lang="en">Conceptual illustration adapted from the CoMP project page (Saavedra-Ruiz et al.).</span><span lang="zh-CN">机理示意图，改编自 CoMP 官方项目页（Saavedra-Ruiz 等）。</span></p>
 </div>
-<div class="comp-prose-stack">
+<div class="comp-prose-stack is-spread">
 <div class="comp-section-block">
 <h3><span lang="en">Flow-matching VLA setup (Eq. 2–3)</span><span lang="zh-CN">流匹配策略设定（Eq. 2–3）</span></h3>
 <p><span lang="en">A VLM backbone encodes observation $o=(s, I, \ell)$ once into $c(o)$, held fixed while an action expert integrates $T$ Euler steps ($\Delta t = 1/T$) from noise $x_0$ to action chunk $x_T = a_{1:H} \in \mathbb{R}^D$:</span><span lang="zh-CN">视觉语言主干先将观测 $o=(s, I, \ell)$ 一次编码为固定条件 $c(o)$，动作专家再从初始噪声 $x_0$ 经 $T$ 步欧拉积分（$\Delta t = 1/T$）生成动作块 $x_T = a_{1:H} \in \mathbb{R}^D$：</span></p>
 <div class="formula">$$x_{i+1} = x_i + \Delta t\,u_\theta\big(x_i, t_i, c(o)\big)$$</div>
 </div>
 <div class="comp-section-block comp-dashed-top">
-<h3><span lang="en">Varying $x_0$ vs. varying $\theta \mid \mathcal{D}$</span><span lang="zh-CN">改变 $x_0$ 与改变 $\theta \mid \mathcal{D}$ 的区别</span></h3>
+<h3><span lang="en">What epistemic uncertainty measures (§1–§2)</span><span lang="zh-CN">认知不确定性度量什么（§1–§2）</span></h3>
 <ul>
-<li><span lang="en"><strong>Varying $x_0$ (fixed $\theta$):</strong> reflects inherent multimodality in the learned action distribution, persisting even on familiar scenes.</span><span lang="zh-CN"><strong>改变 $x_0$（固定 $\theta$）：</strong>反映所学动作分布固有的多模态性，在完全熟悉的场景下同样存在。</span></li>
-<li><span lang="en"><strong>Fixing $x_0$, varying $\theta \mid \mathcal{D}$:</strong> measures <strong>epistemic uncertainty</strong>—how much predictions vary across parameter settings consistent with training data $\mathcal{D}$, propagated through all $T$ ODE steps.</span><span lang="zh-CN"><strong>固定 $x_0$、改变 $\theta \mid \mathcal{D}$：</strong>衡量<strong>认知不确定性</strong>——在训练数据 $\mathcal{D}$ 约束下不同合理权重引起的预测分歧，必须沿全部 $T$ 步 ODE 求解链传播。</span></li>
+<li><span lang="en"><strong>Fixed input, varying weights $\theta \mid \mathcal{D}$:</strong> For the same observation $c(o)$ and the same initial noise $x_0$, epistemic uncertainty measures how much predicted actions vary across parameter settings consistent with training data $\mathcal{D}$.</span><span lang="zh-CN"><strong>固定输入、改变权重 $\theta \mid \mathcal{D}$：</strong>在相同观测 $c(o)$ 与同一初始噪声 $x_0$ 下，认知不确定性度量与训练数据 $\mathcal{D}$ 一致的不同参数设置会带来多大的预测分歧。</span></li>
+<li><span lang="en"><strong>Must pass through the ODE solver:</strong> Because robot commands $x_T$ are generated iteratively over $T$ steps, parameter uncertainty cannot be read off one step—it must propagate through the entire integration chain.</span><span lang="zh-CN"><strong>必须沿 ODE 求解器传播：</strong>机器人动作块 $x_T$ 由 $T$ 步欧拉积分生成，因此权重不确定性必须穿过整条求解链传播至终点。</span></li>
 </ul>
 </div>
 <aside class="paper-highlight paper-highlight-blue">

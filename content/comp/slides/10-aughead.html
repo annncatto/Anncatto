@@ -6,7 +6,7 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-aug-split">
-<div class="comp-prose-stack">
+<div class="comp-prose-stack is-spread">
 <div class="comp-section-block">
 <h3><span lang="en">Why propagation alone is not enough: feature collapse</span><span lang="zh-CN">仅修传播为何仍不够：特征坍缩</span></h3>
 <p><span lang="en">A last-layer posterior can only see what its input features $\phi(x,t)$ retain. Trained solely to regress velocities, $\phi$ can over-compress observations—discarding visual or language cues needed to detect ambiguity.</span><span lang="zh-CN">末层后验只能感知输入特征 $\phi(x,t)$ 保留下来的信息。仅受速度回归监督的末层容易过度压缩观测，将识别陌生视觉与语言歧义所需的线索丢弃。</span></p>
@@ -19,6 +19,9 @@
 <li><span lang="en"><strong>Exact MAP actions &amp; non-decreasing variance (App. A.3):</strong> Zero output weights keep $u = \bar\theta_{\mathrm{MAP}}\psi$ bit-identical while strictly widening predictive variance ($\psi^\top\Sigma_d\psi \ge \phi^\top(\Lambda_d^{\phi\phi})^{-1}\phi$) for <strong>CoMP and all Laplace baselines</strong>.</span><span lang="zh-CN"><strong>动作逐位不变且方差严格不减（App. A.3）：</strong>补零权重保证输出完全一致，同时按全方差公式严格不降方差，惠及 <strong>CoMP 与所有末层 Laplace 基线</strong>。</span></li>
 </ul>
 </div>
+<aside class="paper-highlight">
+<p><span lang="en"><strong>Two complementary fixes:</strong> CoMP eliminates step-count collapse; reusing $c(o)$ eliminates feature collapse—together restoring calibrated, input-sensitive uncertainty without retraining.</span><span lang="zh-CN"><strong>两项修复互补：</strong>CoMP 消除步数坍缩，复用 $c(o)$ 消除特征坍缩；两者无需重训即可共同恢复准确且对输入敏感的认知不确定性。</span></p>
+</aside>
 </div>
 <div class="comp-inspector-box comp-lang-lab" data-comp-language="">
 <h3><span lang="en">Same scene · Different levels of language ambiguity (RoboLab §4.2)</span><span lang="zh-CN">同一场景 · 不同程度的语言指令模糊（RoboLab §4.2）</span></h3>
@@ -33,11 +36,11 @@
 <p class="comp-original-line comp-lang-quote" data-lang-instruction="">“Put the big pumpkin away”</p>
 <div class="comp-spark-block">
 <div class="comp-spark-row">
-<span class="comp-spark-lbl"><span lang="en">Plain head (CoMP-UKF)</span><span lang="zh-CN">朴素末层头（CoMP-UKF）</span></span>
+<span class="comp-spark-lbl"><span lang="en">Plain head · features $\phi$ only (CoMP-UKF)</span><span lang="zh-CN">原末层 · 仅用特征 $\phi$（CoMP-UKF）</span></span>
 <svg aria-label="Plain-head uncertainty across Specific, Default, and Vague instructions" class="comp-spark" data-plain-spark="" role="img" viewBox="0 0 540 72"></svg>
 </div>
 <div class="comp-spark-row is-aug">
-<span class="comp-spark-lbl"><span lang="en">Augmented head $+c(o)$ (CoMP-UKF)</span><span lang="zh-CN">观测增强头 $+c(o)$（CoMP-UKF）</span></span>
+<span class="comp-spark-lbl"><span lang="en">Augmented head · $[\phi, c(o)]$ (CoMP-UKF)</span><span lang="zh-CN">增强末层 · 拼接 $c(o)$（CoMP-UKF）</span></span>
 <svg aria-label="Augmented-head uncertainty across Specific, Default, and Vague instructions" class="comp-spark" data-aug-spark="" role="img" viewBox="0 0 540 72"></svg>
 </div>
 </div>

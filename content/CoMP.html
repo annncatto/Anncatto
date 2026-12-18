@@ -1,62 +1,77 @@
-<p><span lang="en">Saavedra-Ruiz et al. (NVIDIA, UdeM / Mila, Utah, Sydney) · November 2026 · <a href="https://arxiv.org/abs/2611.26855">arXiv:2611.26855v1</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">Project page</a></span><span lang="zh-CN">Saavedra-Ruiz 等（NVIDIA、蒙特利尔大学 / Mila、犹他大学、悉尼大学）· 2026 年 11 月 · <a href="https://arxiv.org/abs/2611.26855">arXiv:2611.26855v1</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">官方项目页</a></span></p>
-<p><span lang="en">Reading-group presentation faithful to the CoMP paper and official technical report: interactive epistemic intuition, last-layer Laplace &amp; BayesDiff’s independence flaw, live measured 2D variance collapse ($T=10\to 400$), Theorem 1, the 4-step CoMP workflow, Theorem 2’s coherent sum, interactive EKF vs. UKF nonlinear transport, live RoboLab language-shift augmented head, and concise validation takeaways.</span><span lang="zh-CN">忠实还原 CoMP 原论文与官方技术报告表达和动态演示的 12 页组会论文分享：交互式认知不确定性直觉、末层 Laplace 与 BayesDiff 漏洞、论文图 1 实测二维方差坍缩动态模拟、定理 1 证明、官方四步方法流程、定理 2 相干叠加、EKF/UKF 非线性传播交互对比、RoboLab 实测语言模糊增强头响应与精简实验结论。</span></p>
+<p><span lang="en">Saavedra-Ruiz et al. (NVIDIA, UdeM / Mila, Utah, Sydney) · November 2026 · <a href="https://arxiv.org/abs/2611.26855">arXiv:2611.26855v1</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">Project page</a></span><span lang="zh-CN">Saavedra-Ruiz 等（NVIDIA、蒙特利尔大学 / Mila、犹他大学、悉尼大学）· 2026 年 11 月 · <a href="https://arxiv.org/abs/2611.26855">arXiv:2611.26855v1</a> · <a href="https://arxiv.org/pdf/2611.26855">PDF</a> · <a href="https://comp-uq.github.io/comp-uq/">项目页</a></span></p>
+<p><span lang="en">A reading guide to Coherent Moment Propagation (CoMP): how epistemic uncertainty is extracted from a single pre-trained flow matching policy without retraining or changing actions.</span><span lang="zh-CN">Coherent Moment Propagation（CoMP）论文阅读：如何在不重训、不改变动作预测的前提下，从单个预训练流匹配机器人策略中可靠估计认知不确定性。</span></p>
 <p><a href="/notes/comp/slides/?lang=zh"><span lang="en">Open presentation ↗</span><span lang="zh-CN">打开网页 PPT ↗</span></a></p>
 
 <h2 id="speaker-notes"><span lang="en">Speaker notes</span><span lang="zh-CN">演讲提示稿</span></h2>
 
 <section><h3 id="note-01"><a href="/notes/comp/slides/#c-title">01 · Coherent Moment Propagation ↗</a></h3>
-<p>开场直接采用论文与技术报告的定位：CoMP 从单个预训练流匹配机器人策略中提取认知不确定性，基于联合线性化 ODE 求解器的矩递推，无需重训策略、不改变动作预测。封面图 1 直接给出全篇视觉锚点：积分步数加密时 BayesDiff 按 $O(1/T)$ 坍缩，而 CoMP-EKF / UKF 始终贴合真实后验。</p>
+<p>这篇工作解决的核心问题是：主流流匹配机器人策略（如 $\pi_{0.5}$、GR00T、SmolVLA）遇到训练分布外场景或含糊指令时，依然会输出平滑动作，但模型本身不提供“这个动作是否可信”的度量。</p>
+<p>图 1 展示了全篇的关键现象：在一个二维流匹配模型上，把欧拉积分步数 $T$ 从 10 加密到 400，已有单模型传播方法 BayesDiff 报出的总方差 $\operatorname{tr} P_T$ 按 $O(1/T)$ 持续衰减（$T=100$ 时仅为参考后验的 1/46），而 CoMP-EKF 与 CoMP-UKF 始终贴合参考后验的 $2\sigma$ 椭圆。</p>
 </section>
 
-<section><h3 id="note-02"><a href="/notes/comp/slides/#c-overview">02 · CoMP 概览与核心脉络 ↗</a></h3>
-<p>不前置任何数学符号，直接用技术报告 “CoMP at a glance” 的四根支柱建立全局地图：只用单个预训练策略、揭示现有矩传播的步数坍缩、提出 CoMP-EKF/UKF 两种跨步相干估计器、零重训复用观测嵌入。底部三段路标指明接下来的讲述顺序：提出问题 → 提出方法 → 实验验证。</p>
+<section><h3 id="note-02"><a href="/notes/comp/slides/#c-overview">02 · 研究问题与核心脉络 ↗</a></h3>
+<p>为什么不直接训练多模型集成（deep ensemble）？在基础机器人策略的规模下，独立训练并保存多份完整模型副本的算力与显存成本过高，因此需要面向单个预训练模型的事后（post-hoc）贝叶斯估计。</p>
+<p>论文的工作可以拆成三条主线：先定位已有矩传播方法（BayesDiff）在流匹配与扩散 ODE 上按 $O(1/T)$ 坍缩的根因；再提出携带状态—权重互协方差的 CoMP-EKF 与 CoMP-UKF，使方差上界不再依赖步数 $T$；最后复用策略已算好的观测嵌入拓宽末层后验，在不改变动作的前提下提升对语言与视觉歧义的敏感度。</p>
 </section>
 
 <section><h3 id="note-03"><a href="/notes/comp/slides/#c-epistemic">03 · 流匹配策略中的认知不确定性 ↗</a></h3>
-<p>重点演示左侧改编自官方项目页的动态画布：<strong>同一初始噪声 $x_0$、不同后验权重产生不同动作轨迹</strong>。拖动下方“训练数据覆盖充分 ↔ 稀缺”滑块，听众能直观看到陌生场景下轨迹扇面张开、$2\sigma$ 轮廓扩大。</p>
-<p>右侧用两行带过默认熟悉的流匹配欧拉积分设定，随即厘清改变 $x_0$（动作分布多模态性）与固定 $x_0$、改变 $\theta \mid \mathcal{D}$（认知不确定性）的本质区别，并说明为何基础策略规模下无法用深度集成，从而自然引出事后贝叶斯推断。</p>
+<p>在流匹配 VLA 策略（Eq. 2–3）中，视觉语言主干将观测 $o=(s, I, \ell)$ 一次编码为固定条件 $c(o)$，动作专家再从初始噪声 $x_0$ 经 $T$ 步欧拉积分生成动作块 $x_T = a_{1:H} \in \mathbb{R}^D$。</p>
+<p>原论文 §1–§2 定义的认知不确定性衡量的是：在<strong>相同输入</strong>（同一观测 $c(o)$ 且固定同一初始噪声 $x_0$）下，与训练数据 $\mathcal{D}$ 一致的不同参数设置 $\theta \mid \mathcal{D}$ 会带来多大的动作预测变化。拖动滑块可以看到，场景的训练数据覆盖越稀缺，同一 $x_0$ 出发的后验权重轨迹扇面越宽。由于动作由 ODE 求解器迭代生成，参数不确定性必须沿全部 $T$ 步传播到终点 $x_T$。</p>
 </section>
 
 <section><h3 id="note-04"><a href="/notes/comp/slides/#c-laplace">04 · 末层 Laplace 与 BayesDiff ↗</a></h3>
-<p>上方的几何对比图串联起两个关键环节：左侧，冻结主干并在主流 VLA 普遍采用的线性速度末层 $u_\theta = \theta\phi(x,t)$ 上拟合 KFAC Laplace 后验 $\mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta)$，由此权重雅可比 $J^\theta$ 解析可得；右侧，将真实后验轨迹（单组固定 $\delta\theta$ 贯穿全部 $T$ 步）与 BayesDiff 逐阶矩递推并列对照——BayesDiff 在每步推进前先把 $\theta$ 积分消去，在乘积分布 $p(u\mid x_i, t_i, \mathcal{D})p(x_i)$ 下算期望，等价于把权重当成与状态彼此独立，丢弃了 $\operatorname{Cov}(x_i, \delta\theta)$。</p>
+<p>如何在不重训策略的前提下得到权重后验？论文冻结除最后一层以外的全部网络参数，仅在速度输出头 $u_\theta(x, t) = \theta\phi(x, t)$ 上用一小批数据拟合 Kronecker 因子化（KFAC）高斯 Laplace 近似 $p(\theta \mid \mathcal{D}) \approx \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta)$。主流 VLA（$\pi_{0.5}$、GR00T、SmolVLA）的动作头末层都是线性投影，因此速度对权重的雅可比 $J^\theta$ 可直接由特征 $\phi$ 解析写出，无需反向传播。</p>
+<p>BayesDiff 的问题出在哪一步？一条真正的后验轨迹是在 $t=0$ 之前抽出一组权重偏离 $\delta\theta \sim \mathcal{N}(0, \Sigma_\theta)$，然后带着这<strong>同一组固定权重</strong>走完所有 $T$ 步，所以第 $i$ 步的状态 $x_i$ 与 $\delta\theta$ 天然相关。而 BayesDiff 在每一步推进前先把权重积分边缘化得到 $p(u \mid x_i, t_i, \mathcal{D})$，再用乘积分布 $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ 计算矩递推——这隐含假设权重与它所生成的状态彼此独立，即令 $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$。</p>
 </section>
 
 <section><h3 id="note-05"><a href="/notes/comp/slides/#c-collapse-demo">05 · 求解器越细，方差越坍缩 ↗</a></h3>
-<p>本页嵌入官方项目页核心交互演示的忠实复现（使用论文图 1 seed 0、$M=4000$ 后验抽样的实测 2D 数据）。点击“演示加密步数”或手动在 $T = 10, 25, 50, 100, 200, 400$ 之间切换，左右同尺度对比极为震撼：左侧 BayesDiff 的实线 $2\sigma$ 椭圆一路萎缩（从真值的 21.7% 跌至 0.5%），右侧 CoMP-UKF 始终严丝合缝贴合虚线后验真值（99.5%–100.3%）。最后用原文核心观察收束：同一组采样权重在每步积分中都在影响状态，这种依赖必须沿 ODE 求解器一并传播。</p>
+<p>把欧拉步数 $T$ 从 10 依次切细到 25、50、100、200、400，可以看到一个反直觉的结果：网格越细，ODE 数值积分本身越精确，但左图 BayesDiff 估计出的 $2\sigma$ 椭圆却步步萎缩，总方差从参考后验的 21.7% 一路跌到 0.5%；右图 CoMP-UKF 在完全相同的尺度和同一组初始噪声下，始终与虚线参考椭圆重合（保持在 99.5%–100.3%）。</p>
+<p>这一现象背后只有一条物理事实：同一组采样权重在每一步积分中都在持续推动状态。只要忽略跨步状态—权重依赖，单步注入的方差就会随步长缩小而不断衰减。</p>
 </section>
 
 <section><h3 id="note-06"><a href="/notes/comp/slides/#c-collapse">06 · 定理 1：$O(1/T)$ 方差坍缩 ↗</a></h3>
-<p>紧接上一页的现象给出严格证明：对 BayesDiff 递推取迹（Eq. 9），每步拆成“已有信念经欧拉步拉伸”与“$\Delta t^2\bar\sigma_i^2$ 单步认知注入”。在速度场 $L$-Lipschitz（A1）与预测方差有界（A2）下，$T$ 次 $\Delta t^2$ 注入的总方差满足 $\operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2 / T = O(1/T)$，造成“求解器越精细、不确定性越趋零”的人为矛盾。右侧配论文图 1(d) 双对数斜率，并补充推论 1（满协方差仍坍缩）与推论 2（扩散 SDE 中布朗噪声按 $\sqrt{\Delta t}$ 提供 $O(1)$ 偶然项，而权重漂移对应的认知项仍按 $O(1/T)$ 衰减）。</p>
+<p>对 BayesDiff 的协方差递推取迹（Eq. 9），每一步总方差分成两项：已有信念经过确定性 MAP 欧拉步 $h_i(x_i)$ 后的拉伸，加上单步认知方差注入 $\Delta t^2 \bar\sigma_i^2$。在两个常规条件——速度场关于状态 $L$-Lipschitz 连续（A1）和单步预测方差有界（A2）下，每步最多拉伸 $(1+\Delta t L)^2$ 倍；全链累加 $T = 1/\Delta t$ 次 $\Delta t^2$ 量级的注入，总方差严格被压在 $e^{2L}\bar\sigma_{\max}^2 / T = O(1/T)$ 以内。右图 1(d) 在双对数坐标下给出了严格斜率为 $-1$ 的验证：步数每翻倍，BayesDiff 减半。</p>
+<p>两个推论进一步排除了常见误解：推论 1 表明，即使把 BayesDiff 从对角方差改成完整的 $D\times D$ 满状态协方差矩阵 $P_i$，迹递推完全不变，仍按 $O(1/T)$ 坍缩——可见对角近似不是主因；推论 2 将结论推广到扩散 SDE：布朗运动噪声按 $\sqrt{\Delta t}$ 进入，其方差按 $\Delta t$ 累加，因此贡献 $O(1)$ 的偶然项，但权重漂移仍按 $\Delta t$ 进入，对应的认知项依旧按 $O(1/T)$ 衰减。</p>
 </section>
 
 <section><h3 id="note-07"><a href="/notes/comp/slides/#c-comp">07 · CoMP 的四步工作流程 ↗</a></h3>
-<p>还原官方技术报告 “HOW CoMP WORKS” 交互四步图：上方统一列出四个核心符号（$m_i, P_i, C_i = \operatorname{Cov}(x_i,\theta), \Sigma_\theta$），依次点击 <strong>1. 拟合 Laplace 后验 → 2. 固定初始噪声 → 3. 联合传播矩 → 4. 输出终点不确定性</strong>，重点停留在第 3 步的 $2\times 2$ 块协方差矩阵 $\begin{bmatrix}P &amp; C\\ C^\top &amp; \Sigma_\theta\end{bmatrix}$ 与联合线性化转移矩阵右下角的单位块 $I$——正是它把同一组 $\delta\theta$ 锁定贯穿全程，并给出 $C_{i+1} = A_i C_i + B_i\Sigma_\theta$。</p>
+<p>CoMP 的核心修改是不再在每步边缘化 $\theta$，而是维护四个量：状态均值 $m_i$、满状态协方差 $P_i$、状态—权重互协方差 $C_i = \operatorname{Cov}(x_i, \theta)$ 以及固定的权重协方差 $\Sigma_\theta$。</p>
+<p>具体分为四步：第一步围绕 $\theta_{\mathrm{MAP}}$ 拟合末层 Laplace 后验；第二步固定单次初始噪声 $x_0$ 与观测条件 $c(o)$，从 $m_0 = x_0, P_0 = 0, C_0 = 0$ 出发；第三步将状态偏离与权重偏离拼成联合向量 $z_i = (\delta x_i, \delta\theta)$，对欧拉步联合线性化得到块转移矩阵 $\begin{pmatrix}A_i &amp; B_i\\ 0 &amp; I\end{pmatrix}$——右下角单位块 $I$ 显式保持 $\delta\theta$ 全程不变，由此同步更新 $C_{i+1} = A_i C_i + B_i\Sigma_\theta$ 与 $P_{i+1}$；第四步在积分终点由 $P_T$ 计算总方差 $\operatorname{tr}(P_T)$，机器人动作块任务则采用计入跨步相关性的累积位移协方差迹 $U_{\mathrm{endpoint}} = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$。</p>
 </section>
 
 <section><h3 id="note-08"><a href="/notes/comp/slides/#c-coherent">08 · 定理 2：相干叠加恢复 $O(1)$ ↗</a></h3>
-<p>顶部大公式高亮展示 $P_{i+1}$ 中的绿色状态—权重交叉项 $A_i C_i B_i^\top + B_i C_i^\top A_i^\top$；中间用一维几何直觉图一语道破：丢弃 $C_i$ 是先平方再累加 $T$ 个方差（$T\Delta t^2\sigma^2 = \sigma^2/T$），保留 $C_i$ 则是先沿同向叠加 $T$ 步振幅再平方（$(T\Delta t)^2\sigma^2 = \sigma^2 = O(1)$）。下方矩阵闭式展开对照 Prop. 2 与 Theorem 2：两条上界共用完全相同的假设和常数 $e^{2L}\bar\sigma_{\max}^2$，仅差因子 $1/T$，彻底锁定 $C_i$ 即唯一根因。</p>
+<p>为什么仅仅补回互协方差 $C_i$ 就能消掉 $1/T$ 因子？先看一维情形：假设每步速度误差的方差为 $\sigma^2$、步长 $\Delta t = 1/T$。如果不带 $C_i$，每步误差彼此独立，总方差是把 $T$ 个 $\Delta t^2\sigma^2$ 直接相加（先平方再求和），得到 $\sigma^2/T \to 0$；如果带回 $C_i$，同一组权重偏置让 $T$ 步朝一致方向叠加，先对振幅求和得 $T\Delta t = 1$ 再平方，方差恒为 $\sigma^2 = O(1)$。</p>
+<p>在矩阵展开中，Proposition 2 与 Theorem 2 给出精确对照：记 $\Phi_i = A_{T-1}\cdots A_{i+1}$，在同一个联合线性化递推里强行置 $C_i \equiv 0$ 会立即回到 $e^{2L}\bar\sigma_{\max}^2 / T$；保留 $C_i$ 时 $P_T = M_T\Sigma_\theta M_T^\top$（$M_T = \Delta t\sum_i \Phi_i J_i^\theta$），在完全相同的假设 (A1)–(A2) 下得到上界 $e^{2L}\bar\sigma_{\max}^2 = O(1)$。两条界常数完全相同、仅差 $1/T$，说明丢失 $C_i$ 就是坍缩的唯一根因。</p>
 </section>
 
 <section><h3 id="note-09"><a href="/notes/comp/slides/#c-ekf-ukf">09 · CoMP-EKF 与 CoMP-UKF ↗</a></h3>
-<p>用顶部的二维非线性传播交互画布现场对比两种实现：拖动“流场非线性弯曲度”滑块，在线性极限下 EKF 切线椭圆与 UKF 完全重合；当弯曲度增强（对应深层 VLA 动作头）时，灰点组成的真实变换分布偏移变弯——<strong>CoMP-EKF</strong> 停留在均值切线处失真且需自动微分反传，而 <strong>CoMP-UKF</strong> 用 $2D+1$ 个确定性 sigma 点做单批前向即可捕获曲率 $\Sigma_i^{yy}$ 并反解 $A_i$，同时依靠线性末层继续解析计算 $B_i = \Delta t J_i^\theta$，无需对权重采样。</p>
+<p>将上述递推落到真实非线性网络上，需要计算状态转移 $A_i$ 与传播后的状态协方差。论文给出两种实现：<strong>CoMP-EKF</strong>（算法 1）在均值 $m_i$ 处用自动微分求状态雅可比 $J_i^x$，在浅层网络上准确，但深层 VLA 速度场弯曲程度高，一阶切线误差会沿多步积分累积，且逐维求雅可比的反向传播成本高。</p>
+<p><strong>CoMP-UKF</strong>（算法 2）利用无迹变换构造 $2D+1$ 个确定性 sigma 点 $\chi_j$，通过<strong>单批前向传播</strong>送入真实非线性欧拉步 $y_j = h_i(\chi_j)$，直接得到保留非线性曲率的 $\Sigma_i^{yy}$ 以及输入输出互协方差 $\Sigma_i^{xy}$，再由 $(P_i + \varepsilon_i I)A_i^\top = \Sigma_i^{xy}$ 反解出用于更新 $C_{i+1}$ 的等效线性映射 $A_i$（$\varepsilon_i &gt; 0$ 保证 $P_0=0$ 时数值正则）。同时因为末层关于权重是线性的，权重敏感度 $B_i = \Delta t J_i^\theta$ 依然解析可得，不需要对高维权重采任何 sigma 点。</p>
 </section>
 
 <section><h3 id="note-10"><a href="/notes/comp/slides/#c-aughead">10 · 零重训观测增强末层 ↗</a></h3>
-<p>左侧交代第二项瓶颈——特征坍缩：只受速度回归监督的末层特征 $\phi(x,t)$ 会滤掉陌生视觉或语言线索。CoMP 借鉴 LULA 的补零权重思路但无需外部 OOD 集，直接拼接 VLA 主干本已算好的观测嵌入 $\zeta = c(o)$，保证动作输出逐位不变、预测方差严格不减，且惠及 CoMP 与全部末层 Laplace 基线。</p>
-<p>右侧嵌入官方项目页的 RoboLab 实测语言模糊交互面板：固定图像与本体状态，切换任务并在“具体 / 默认 / 模糊”表述间点击，一眼可见朴素头曲线几乎走平，而观测增强头随语言模糊度清晰攀升。</p>
+<p>只修好 ODE 跨步传播是否就足够？在大型 VLA 上还会遇到第二项瓶颈——特征坍缩：最后一层特征 $\phi(x, t)$ 只受速度回归损失监督，训练时容易把回归训练分布内速度用不到的视觉与语言信息压缩掉，导致末层后验对模糊或分布外指令缺乏响应。</p>
+<p>LULA 曾通过拼接补零权重的隐藏单元来缓解这一问题，但它依赖外部 OOD 数据集来训练新增单元，而冻结的预训练策略并不提供这样的数据集。CoMP 的做法是直接令 $\zeta = c(o)$，把 VLA 主干原本就已算好的图像、语言与本体状态嵌入拼接到末层输入 $\psi = [\phi, c(o)]$，并在新增维度上补零权重 $\bar\theta_{\mathrm{MAP}} = [\theta_{\mathrm{MAP}}, 0]$。这样一方面策略输出 $u = \bar\theta_{\mathrm{MAP}}\psi$ 与原模型逐位一致、无需任何重训；另一方面只需单遍重算 KFAC 曲率，由附录 A.3 全方差不等式保证预测方差在任意输入下不小于原末层（仅用特征 $\phi$）。RoboLab 实测曲线表明，固定同一帧图像与本体状态、仅改变指令具体程度时，仅用 $\phi$ 的原末层（plain head）几乎不变，而拼接 $c(o)$ 的增强末层（augmented head）随模糊度清晰上升；而且这一改进同样惠及所有基于末层 Laplace 的基线。</p>
 </section>
 
 <section><h3 id="note-11"><a href="/notes/comp/slides/#c-validation">11 · 实验验证：四项核心结论 ↗</a></h3>
-<p>不放冗长柱状图与密集表格，直接按论文四个研究问题（Q1–Q4）给出一目了然的结论：校准与跨步排序（排位同样受坍缩破坏，分位数救不了 BayesDiff）、语言模糊响应（加密步数后仅 CoMP 不钝化）、运行期故障预警（深层 VLA 上 CoMP-UKF 领先基线与同算力后验集成，EKF 受线性化误差拖累）、微调示教筛选（单模型增强头 CoMP-UKF 超越训练双模型集成）。听众需要查阅具体曲线时，点击每条结论右上角即可弹出论文原图。</p>
+<p>实验覆盖三类策略（基于流匹配的 Diffusion Policy、$\pi_{0.5}$、SmolVLA）和三个操作基准（robomimic、RoboLab、LIBERO），对比五种事后估计器（BayesDiff、DEUA、GU、DECU、VFD）及独立训练集成参考。</p>
+<ul>
+<li><strong>Q1 校准与排序（robomimic，图 2、图 7）：</strong>论文 §4.1 在 robomimic 上将传播协方差与 6000 次后验抽样参考对比。BayesDiff 仅恢复参考方差的 6%–23%，动作块相关性指标（variogram）偏离参考 13–16 倍，即使保留满协方差仍严重低估；图 7 进一步表明，改变欧拉步数 $T$ 不仅改变 BayesDiff 的方差尺度，还会持续打乱最不确定与最确定观测的排序（准确率最高仅 40%）。CoMP-EKF/UKF 恢复参考方差至 0.2% 以内、排序准确率达 77%–93% 且跨步数稳定。</li>
+<li><strong>Q2 语言模糊响应（RoboLab，图 3、图 10）：</strong>固定首帧图像与状态、改变语言具体程度，仅用 $\phi$ 的原末层几乎保持不变；拼接 $c(o)$ 的增强末层让除达到互信息上界 $\ln M$ 饱和的 DECU 外所有方法随模糊度上升。把欧拉步数从 10 增至 50 时，增强末层无法阻止 BayesDiff 响应减弱，只有 CoMP 保持不受影响。</li>
+<li><strong>Q3 运行期故障预警（robomimic 与 LIBERO-90，图 4）：</strong>接入 FIPER 保形阈值在执行期间提前报警。在深层 VLA（$\pi_{0.5}$ / LIBERO-90）上，CoMP-UKF 明显优于 BayesDiff 及全部事后基线，甚至超过同算力下的后验抽样集成；而 CoMP-EKF 因深层非线性导致的一阶误差而表现落后。</li>
+<li><strong>Q4 微调示教筛选（LIBERO-10，图 5、图 14）：</strong>用预训练 SmolVLA 在首帧按不确定性挑选微调示教。单模型增强头 CoMP-UKF 用更少示教即达到目标成功率，相对随机采样的平均增益居首，并超过需要训练两份模型的集成基线 VFD；增大积分步数时 BayesDiff 退化至劣于随机，CoMP-UKF 保持稳定。</li>
+</ul>
 </section>
 
 <section><h3 id="note-12"><a href="/notes/comp/slides/#c-takeaways">12 · 适用边界与全篇总结 ↗</a></h3>
-<p>以三条工程边界（线性速度头前提、$O(D^2)$ 与 $2D+1$ 随块维数增长、高频闭环延迟指向低秩协方差传播）与两类当前即可落地的场景（离线微调数据筛选、安全关键低频监控）收尾，回到全篇中心论点：<strong>沿 ODE 保留状态—权重互协方差（CoMP-UKF）+ 零重训复用观测嵌入（$c(o)$）</strong>。</p>
+<p>最后明确方法的前提与局限：解析计算权重雅可比 $B_i$ 依赖线性输出头，当前主流流匹配 VLA 均满足，但若扩展到更深层后验计算量会大幅上升；满协方差存储随动作块总维数 $D = H d_a$ 按 $O(D^2)$ 增长，UKF 需要 $2D+1$ 个前向点，在深层 VLA 上虽远快于 EKF 反向传播，但对超长动作视野仍有显著开销；论文表 1 同时指出，所有现有事后方法在高频闭环控制上都还不够快，因此低秩协方差传播是下一步的核心加速方向。</p>
+<p>就现阶段落地而言，微调前的候选示教筛选完全离线进行，不受实时控制频率限制，最适合直接采用单模型 CoMP-UKF 替代集成；在安全敏感、漏报代价高于额外算力开销的任务中，则可结合观测增强头、$U_{\mathrm{endpoint}}$ 与校准阈值提前预警失效。回顾全篇，从单个预训练流匹配策略中获得可靠认知不确定性，关键在于两条机制缺一不可：沿 ODE 携带状态—权重互协方差以消除步数坍缩，以及零重训复用观测嵌入 $c(o)$ 以消除特征坍缩。</p>
 </section>
 
 <details class="references" id="references"><summary><span lang="en">References</span><span lang="zh-CN">参考资料</span></summary><ol class="sources">
 <li><a href="https://arxiv.org/abs/2611.26855">Miguel Saavedra-Ruiz, Anqi Li, Claudia D’Arpino, Alperen Degirmenci, Tucker Hermans, Fabio Ramos. Coherent Moment Propagation: Epistemic Uncertainty for Pre-trained Robot Policies. arXiv:2611.26855v1, Nov 2026.</a></li>
-<li><a href="https://comp-uq.github.io/comp-uq/">Official CoMP project page &amp; interactive technical report (website design under CC BY-SA 4.0).</a></li>
+<li><a href="https://comp-uq.github.io/comp-uq/">Official CoMP project page (website design under CC BY-SA 4.0).</a></li>
 <li><a href="https://arxiv.org/abs/2308.05396">Siqi Kou et al. BayesDiff: Estimating Pixel-wise Uncertainty in Diffusion via Bayesian Inference. ICLR 2024.</a></li>
 <li><a href="https://arxiv.org/abs/2106.10035">Agustinus Kristiadi, Matthias Hein, Philipp Hennig. Learnable Uncertainty under Laplace Approximations (LULA). UAI 2021.</a></li>
 <li><a href="https://arxiv.org/abs/2503.05958">Ralf Römer et al. Failure Prediction at Runtime for Generative Robot Policies (FIPER). NeurIPS 2025.</a></li>

@@ -12,8 +12,9 @@
 <h3><span lang="en">Q1 · Faithfulness of propagated covariance</span><span lang="zh-CN">Q1 · 传播协方差的忠实度与跨步排序</span></h3>
 <span class="comp-val-links"><a data-open-figure="c-original-2" href="/assets/content/comp/figure-02.webp"><span lang="en">Fig. 2 ↗</span><span lang="zh-CN">原图 2 ↗</span></a> · <a data-open-figure="c-original-7" href="/assets/content/comp/figure-07.webp"><span lang="en">Fig. 7 ↗</span><span lang="zh-CN">原图 7 ↗</span></a></span>
 </div>
-<p class="comp-val-meta"><span lang="en">robomimic · vs. posterior ensemble reference across Euler steps $T$</span><span lang="zh-CN">robomimic · 跨欧拉步数 $T$ 对照后验集成真值</span></p>
+<p class="comp-val-meta"><span lang="en">robomimic · Diffusion Policy · vs. posterior ensemble reference across $T$</span><span lang="zh-CN">robomimic · Diffusion Policy · 跨欧拉步数 $T$ 对照后验集成真值</span></p>
 <p class="comp-val-verdict"><span lang="en">BayesDiff collapses scale <strong>and</strong> scrambles observation rankings as $T$ changes (even with full $\Sigma$); both CoMP variants recover posterior spread, cross-step correlation, and stable ranking.</span><span lang="zh-CN">BayesDiff 随步数增大不仅坍缩方差尺度，还会打乱观测的不确定性排位（保留满协方差亦然）；CoMP 准确还原方差、动作块相关性及稳定排序。</span></p>
+<p class="comp-card-foot"><span lang="en">Paper §4.1 · BayesDiff reorders observations at every tested step count $T$</span><span lang="zh-CN">论文 §4.1 · 步数 $T$ 变化时，BayesDiff 会持续打乱观测的不确定性排序</span></p>
 </article>
 <article class="comp-val-item">
 <div class="comp-val-head">
@@ -21,7 +22,8 @@
 <span class="comp-val-links"><a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a> · <a data-open-figure="c-original-10" href="/assets/content/comp/figure-10.webp"><span lang="en">Fig. 10 ↗</span><span lang="zh-CN">原图 10 ↗</span></a></span>
 </div>
 <p class="comp-val-meta"><span lang="en">RoboLab · $\pi_{0.5}$ · fixed image &amp; state, Specific → Default → Vague</span><span lang="zh-CN">RoboLab · $\pi_{0.5}$ · 固定图像与本体，指令具体 → 默认 → 模糊</span></p>
-<p class="comp-val-verdict"><span lang="en">The plain head stays nearly flat as success drops; the augmented head makes every estimator (except saturated DECU) rise with ambiguity—while finer Euler steps flatten BayesDiff again, leaving CoMP unaffected.</span><span lang="zh-CN">朴素头在成功率下降时几乎无响应；增强头让各估计器（除饱和的 DECU 外）均随模糊度上升，但步数加密后 BayesDiff 再次变平，唯独 CoMP 不受影响。</span></p>
+<p class="comp-val-verdict"><span lang="en">The plain head (features $\phi$ only) stays near-constant as success drops; the augmented head ($[\phi, c(o)]$) makes every estimator except saturated DECU rise with ambiguity—while finer steps weaken BayesDiff’s response again, leaving CoMP unaffected.</span><span lang="zh-CN">仅用 $\phi$ 的原末层在成功率下降时几乎不变；拼接 $c(o)$ 的增强末层让除饱和的 DECU 外所有方法随模糊度上升，但增加步数后 BayesDiff 响应再次减弱，CoMP 不受影响。</span></p>
+<p class="comp-card-foot"><span lang="en">Paper §4.2 · Augmented head alone does not prevent BayesDiff’s step collapse</span><span lang="zh-CN">论文 §4.2 · 仅增强末层无法阻止 BayesDiff 随步数增加而响应减弱</span></p>
 </article>
 <article class="comp-val-item">
 <div class="comp-val-head">
@@ -30,6 +32,7 @@
 </div>
 <p class="comp-val-meta"><span lang="en">robomimic &amp; LIBERO-90 ($\pi_{0.5}$) · calibrated FIPER runtime alarms</span><span lang="zh-CN">robomimic 与 LIBERO-90（$\pi_{0.5}$）· FIPER 保形阈值预警</span></p>
 <p class="comp-val-verdict"><span lang="en">CoMP-UKF consistently outperforms BayesDiff and matches or exceeds all post-hoc baselines—and surpasses an equal-compute posterior ensemble on deep VLA tasks, where CoMP-EKF lags due to linearization error.</span><span lang="zh-CN">CoMP-UKF 显著优于 BayesDiff 并持平或领先全部事后基线；在深层 VLA 上超越同算力后验集成，而 CoMP-EKF 因局部线性化误差表现落后。</span></p>
+<p class="comp-card-foot"><span lang="en">Paper §4.3 · CoMP-EKF lags on LIBERO-90 due to linearization errors</span><span lang="zh-CN">论文 §4.3 · 深层 VLA（LIBERO-90）上 CoMP-EKF 受线性化误差拖累</span></p>
 </article>
 <article class="comp-val-item">
 <div class="comp-val-head">
@@ -38,7 +41,11 @@
 </div>
 <p class="comp-val-meta"><span lang="en">LIBERO-10 · SmolVLA · rank candidate demos at frame 0 for fine-tuning</span><span lang="zh-CN">LIBERO-10 · SmolVLA · 按首帧不确定性挑选微调示教</span></p>
 <p class="comp-val-verdict"><span lang="en">Single-policy augmented CoMP-UKF reaches target performance with fewer demos, achieving the largest mean gain over random selection—beating even a trained two-model ensemble while staying robust as steps refine.</span><span lang="zh-CN">单模型增强头 CoMP-UKF 用更少示教即达目标成功率，相对随机采样的平均增益居首且超越训练双模型集成；步数加密时 BayesDiff 退化至劣于随机，CoMP-UKF 始终稳健。</span></p>
+<p class="comp-card-foot"><span lang="en">Paper §4.4 · Single policy + compact posterior vs. a second full policy copy</span><span lang="zh-CN">论文 §4.4 · 单策略 + 轻量后验替代第二份完整策略，步数加密仍稳健</span></p>
 </article>
 </div>
+<aside class="paper-highlight">
+<p><span lang="en"><strong>Overall validation takeaway:</strong> Across calibration, ambiguity detection, runtime failure alarms, and data curation, <strong>CoMP-UKF + augmented head $c(o)$</strong> consistently resolves BayesDiff’s collapse while matching or outperforming post-hoc baselines.</span><span lang="zh-CN"><strong>验证总结：</strong>贯穿校准、语义模糊响应、运行期故障预警与微调选数四项评测，<strong>CoMP-UKF + 观测增强头 $c(o)$</strong> 彻底修复了 BayesDiff 的步数坍缩，并在事后估计器中保持领先。</span></p>
+</aside>
 </div>
 </section>

@@ -6,7 +6,7 @@
 </header>
 <div class="brief-body paper-body comp-body">
 <div class="comp-thm-split">
-<div class="comp-prose-stack">
+<div class="comp-prose-stack is-spread">
 <div class="comp-section-block">
 <h3><span lang="en">BayesDiff total-variance recursion (Eq. 9)</span><span lang="zh-CN">BayesDiff 单步总方差递推（Eq. 9）</span></h3>
 <div class="formula" lang="en">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x\!\big[x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i, t_i)\big]}_{\text{transport of belief } \le (1 + \Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\text{epistemic injection}}$$</div>
@@ -22,6 +22,9 @@
 <li><span lang="en"><strong>Cor. 2 (Diffusion SDEs):</strong> Brownian noise contributes an $O(1)$ aleatoric term ($\propto\sqrt{\Delta t}$), while the epistemic term still decays as $O(1/T)$.</span><span lang="zh-CN"><strong>推论 2（扩散 SDE）：</strong>布朗噪声按 $\sqrt{\Delta t}$ 注入并贡献 $O(1)$ 偶然项，而权重对应的认知项仍按 $O(1/T)$ 衰减。</span></li>
 </ul>
 </div>
+<aside class="paper-highlight paper-highlight-blue">
+<p><span lang="en"><strong>Root cause isolated:</strong> Diagonal approximation is not the culprit—per-step marginalization of $\theta$ is. Fixing it requires carrying state–weight cross-covariance $C_i$ through the solver.</span><span lang="zh-CN"><strong>症结定位：</strong>对角近似并非根因，每步边缘化消去 $\theta$ 才是根因；要消除 $O(1/T)$ 坍缩，必须沿求解器携带状态—权重互协方差 $C_i$。</span></p>
+</aside>
 </div>
 <figure class="brief-figure paper-main comp-fig1d-card" data-enlarge-svg="true">
 <svg aria-label="Paper Figure 1(d): BayesDiff O(1/T) decay versus CoMP O(1) invariance across Euler step counts T=10 to 400" role="img" viewBox="1136 0 624 525" xmlns="http://www.w3.org/2000/svg">

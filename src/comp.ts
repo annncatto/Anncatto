@@ -965,13 +965,13 @@ if (langRoot) {
       if (isZh()) {
         trendEl.textContent =
           drop > 15
-            ? '指令变模糊后任务成功率显著下降：朴素头几乎走平，增强头明显上升。'
-            : '固定图像与本体状态，仅放宽指令表述：增强头对语言歧义的敏感度显著高于朴素头。';
+            ? '指令变模糊后任务成功率显著下降：仅用 φ 的原末层几乎不变，拼接 c(o) 的增强末层明显上升。'
+            : '固定图像与本体状态，仅改变指令表述：拼接 c(o) 的增强末层比仅用 φ 的原末层响应更清晰。';
       } else {
         trendEl.textContent =
           drop > 15
-            ? 'As wording becomes vague, success drops sharply: plain head stays nearly flat while the augmented head rises clearly.'
-            : 'With images and proprioception fixed, the augmented head responds far more clearly to vague wording than the plain head.';
+            ? 'As wording becomes vague, success drops sharply: the plain head (φ only) stays nearly flat while the augmented head rises clearly.'
+            : 'With images and proprioception fixed, the augmented head [φ, c(o)] responds far more clearly to vague wording than the plain head.';
       }
 
       wordingBtns.forEach((b) => {
