@@ -6,8 +6,23 @@
     "pdf": "https://arxiv.org/pdf/2611.26855",
     "project": "https://comp-uq.github.io/comp-uq/",
     "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "project_website_license": "https://creativecommons.org/licenses/by-sa/4.0/",
     "submitted": "2026-11-19"
   },
+  "interactive_datasets": [
+    {
+      "module": "src/comp-data.ts",
+      "export": "COMP_SOLVER",
+      "source": "https://comp-uq.github.io/comp-uq/static/js/solver-data.js",
+      "description": "Measured 2D flow covariance grids (T = 10, 25, 50, 100, 200, 400; seed 0; M = 4000 posterior reference draws) reproducing Paper Figure 1"
+    },
+    {
+      "module": "src/comp-data.ts",
+      "export": "COMP_LANGUAGE",
+      "source": "https://comp-uq.github.io/comp-uq/static/js/data.js",
+      "description": "Measured RoboLab first-decision normalized CoMP-UKF uncertainty medians across 10 tasks and three instruction wordings (Specific, Default, Vague) from Paper Section 4.2"
+    }
+  ],
   "figures": [
     {
       "figure": 1,

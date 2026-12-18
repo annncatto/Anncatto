@@ -1,24 +1,21 @@
-<section aria-labelledby="c-laplace-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-laplace">
+<section aria-labelledby="c-laplace-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-bayesdiff" id="c-laplace">
 <header class="slide-header">
-<h2 id="c-laplace-title"><span lang="en">Last-Layer Laplace Posterior</span><span lang="zh-CN">末层 Laplace 后验</span></h2>
-<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-epistemic"><span lang="en">Problem setup</span><span lang="zh-CN">问题设定</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=3" rel="noopener" target="_blank" title="04 · §2 · Last-layer Laplace approximation">04 · §2 · Eq. 4 ↗</a>
+<h2 id="c-laplace-title"><span lang="en">Laplace &amp; BayesDiff</span><span lang="zh-CN">末层 Laplace 与 BayesDiff</span></h2>
+<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">The Problem</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">认知不确定性</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-laplace"><span lang="en">Laplace &amp; BayesDiff</span><span lang="zh-CN">Laplace 与 BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse-demo"><span lang="en">Collapse demo</span><span lang="zh-CN">坍缩演示</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Theorem 1</span><span lang="zh-CN">定理 1</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=3" rel="noopener" target="_blank" title="04 · §2 · Last-layer Laplace posterior &amp; BayesDiff recursion">04 · §2 · Eq. 4, 6–8 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="comp-left-right">
-<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:last-layer-laplace}}<figcaption><span lang="en">Freeze the entire backbone; fit KFAC curvature only on the linear velocity head.</span><span lang="zh-CN">冻结全部主干，仅在线性速度输出头上经单遍 KFAC 拟合高斯后验。</span></figcaption></figure>
-<div class="comp-right-stack">
-<div class="formula is-primary">$$p(\theta \mid \mathcal{D}) \approx \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta), \quad \Sigma_\theta = \left(\nabla^2_\theta \mathcal{L}\big|_{\theta_{\mathrm{MAP}}}\right)^{-1}$$</div>
-<div class="paper-panel">
-<h3><span lang="en">Why last-layer linear head?</span><span lang="zh-CN">为什么只做线性末层？</span></h3>
-<ul>
-<li><span lang="en"><strong>Tractable on VLAs:</strong> Full Hessian is impossible; $\pi_{0.5}$, GR00T, SmolVLA all end in a linear head $u_\theta = \theta\phi(x, t)$.</span><span lang="zh-CN"><strong>大模型可算：</strong>全网 Hessian 不可行，主流 VLA 末层均是线性投影 $u_\theta = \theta\phi(x, t)$。</span></li>
-<li><span lang="en"><strong>Analytic $J^\theta$:</strong> Velocity is affine in $\theta$, so weight Jacobian $J^\theta$ comes straight from $\phi$ with zero backprop.</span><span lang="zh-CN"><strong>$J^\theta$ 解析可得：</strong>速度对 $\theta$ 线性，权重雅可比直接由特征 $\phi$ 写出，免反传。</span></li>
-</ul>
+<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:laplace-bayesdiff}}<figcaption><span lang="en">Left: fit a Gaussian Laplace posterior only on the linear velocity head. Right: a true posterior trajectory holds one $\delta\theta$ fixed across all steps, whereas BayesDiff marginalizes $\theta$ out at every step.</span><span lang="zh-CN">左：仅在线性速度输出头上拟合高斯 Laplace 后验。右：真实后验轨迹全程共享同一组 $\delta\theta$，而 BayesDiff 在每一步先把 $\theta$ 边缘化积分。</span></figcaption></figure>
+<div class="comp-editorial-two">
+<div class="comp-rule-block">
+<h3><span lang="en">Last-layer Laplace posterior (Eq. 4)</span><span lang="zh-CN">末层 Laplace 近似（Eq. 4）</span></h3>
+<div class="formula">$$p(\theta \mid \mathcal{D}) \approx \mathcal{N}(\theta_{\mathrm{MAP}}, \Sigma_\theta), \quad \Sigma_\theta = \big(\nabla^2_\theta \mathcal{L}\big|_{\theta_{\mathrm{MAP}}}\big)^{-1}$$</div>
+<p><span lang="en">Freeze the backbone and fit KFAC curvature on the linear head $u_\theta = \theta\phi(x,t)$ (standard in $\pi_{0.5}$, GR00T, SmolVLA). Because $u_\theta$ is affine in $\theta$, the weight Jacobian $J^\theta$ is available analytically.</span><span lang="zh-CN">冻结整个主干，仅在线性末层 $u_\theta = \theta\phi(x,t)$（$\pi_{0.5}$、GR00T、SmolVLA 均采用）上拟合 KFAC 曲率；速度对权重线性，故权重雅可比 $J^\theta$ 解析可得。</span></p>
 </div>
-<div class="comp-hook is-green">
-<p><span lang="en"><strong>Key physical rule:</strong> One true posterior rollout draws <strong>one fixed $\delta\theta \sim \mathcal{N}(0, \Sigma_\theta)$ before $t=0$</strong> and keeps it unchanged across all $T$ Euler steps.</span><span lang="zh-CN"><strong>最关键的物理约束：</strong>一条真实后验轨迹是在 $t=0$ 前<strong>只抽一次 $\delta\theta \sim \mathcal{N}(0,\Sigma_\theta)$，并贯穿全部 $T$ 步保持不变</strong>。</span></p>
-</div>
+<div class="comp-rule-block is-coral">
+<h3><span lang="en">BayesDiff’s key limitation (Eq. 6–8)</span><span lang="zh-CN">BayesDiff 的核心局限（Eq. 6–8）</span></h3>
+<div class="formula">$$P_{i+1} = P_i + 2\Delta t\,\operatorname{diag}\operatorname{Cov}(x_i, u_i) + \Delta t^2\,\operatorname{diag}\operatorname{Cov}(u_i)$$</div>
+<p><span lang="en">Every expectation is taken under $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ with $\theta$ integrated out first. This marginalization <strong>treats the weights as independent of the state they generate</strong>—discarding $\operatorname{Cov}(x_i, \delta\theta)$.</span><span lang="zh-CN">递推中所有期望均在乘积分布 $p(u \mid x_i, t_i, \mathcal{D})\,p(x_i)$ 下计算（先积分消去 $\theta$）。这种边缘化<strong>把权重当成与其生成的状态彼此独立</strong>，丢失了 $\operatorname{Cov}(x_i, \delta\theta)$。</span></p>
 </div>
 </div>
 </div>

@@ -1,33 +1,39 @@
 <section aria-labelledby="c-ekf-ukf-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-ekf-ukf">
 <header class="slide-header">
 <h2 id="c-ekf-ukf-title"><span lang="en">CoMP-EKF and CoMP-UKF</span><span lang="zh-CN">CoMP-EKF 与 CoMP-UKF</span></h2>
-<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="09 · §3 · Algorithms 1–2 &amp; Uncertainty Scores">09 · §3 · Alg. 1–2 · App. A.4–A.5 ↗</a>
+<nav aria-label="The Method" class="paper-section-path"><strong><span lang="en">The Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">4-step flow</span><span lang="zh-CN">四步流程</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Theorem 2</span><span lang="zh-CN">定理 2</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF / UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="09 · §3 · Algorithms 1–2 &amp; Appendices A.4–A.5">09 · §3 · Alg. 1–2 · App. A.4 ↗</a>
 </header>
-<div class="brief-body paper-body comp-body">
-<div class="comp-mode-head" data-comp-mode="">
-<span><span lang="en">Two ways to propagate state uncertainty through nonlinear $h_i$:</span><span lang="zh-CN">穿过非线性欧拉步 $h_i$ 的两种状态传播实现：</span></span>
-<div aria-label="Focus CoMP variant" class="comp-pills" role="group">
-<button aria-pressed="true" data-mode-choice="both" type="button"><span lang="en">Compare</span><span lang="zh-CN">并列对照</span></button>
-<button aria-pressed="false" data-mode-choice="ekf" type="button">CoMP-EKF</button>
-<button aria-pressed="false" data-mode-choice="ukf" type="button">CoMP-UKF</button>
+<div class="brief-body paper-body comp-body" data-comp-ukf-demo="">
+<div class="comp-ukf-lab">
+<div class="comp-ukf-toolbar">
+<div class="comp-ukf-title">
+<span class="comp-lab-eyebrow"><span lang="en">CONCEPTUAL 2D ILLUSTRATION · NONLINEAR EULER STEP $h_i(x)$</span><span lang="zh-CN">二维机理示意图 · 穿过非线性欧拉步 $h_i(x)$ 的状态传播</span></span>
+<div class="comp-ukf-modes" role="group" aria-label="Select CoMP estimator">
+<button aria-pressed="true" data-ukf-mode="both" type="button"><span lang="en">Compare</span><span lang="zh-CN">并列对照</span></button>
+<button aria-pressed="false" data-ukf-mode="ekf" type="button">CoMP-EKF</button>
+<button aria-pressed="false" data-ukf-mode="ukf" type="button">CoMP-UKF</button>
 </div>
 </div>
-<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:ekf-vs-ukf}}<figcaption><span lang="en">Left: EKF linearizes via $D$ backward passes at $m_i$. Right: UKF batches $2D+1$ sigma points forward—keeping $B_i$ analytic.</span><span lang="zh-CN">左：EKF 在均值处经 $D$ 次反传线性化；右：UKF 以 $2D+1$ 个 sigma 点单批前向并保持 $B_i$ 解析可得。</span></figcaption></figure>
-<div class="paper-columns">
-<div class="paper-panel comp-mode-panel is-blue" data-active="neutral" data-mode-panel="ekf">
-<h3><span lang="en">CoMP-EKF · Local Jacobian</span><span lang="zh-CN">CoMP-EKF · 局部雅可比</span></h3>
-<div class="formula">$$\begin{aligned}A_i &amp;= I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i}\\ P_{i+1} &amp;= A_i P_i A_i^\top + A_i C_i B_i^\top + B_i C_i^\top A_i^\top + B_i\Sigma_\theta B_i^\top\end{aligned}$$</div>
-<p><span lang="en"><strong>Tradeoff:</strong> Accurate on small networks, but 1st-order error &amp; backward cost grow sharply on deep VLAs.</span><span lang="zh-CN"><strong>特点：</strong>小模型精确；深层 VLA 上一阶误差累积且反传开销大。</span></p>
-</div>
-<div class="paper-panel comp-mode-panel" data-active="neutral" data-mode-panel="ukf">
-<h3><span lang="en">CoMP-UKF · Unscented Transform (Preferred)</span><span lang="zh-CN">CoMP-UKF · 无迹变换（深层 VLA 首选）</span></h3>
-<div class="formula">$$\begin{aligned}y_j &amp;= h_i(\chi_j), \qquad (P_i+\varepsilon_i I)A_i^\top = \Sigma_i^{xy}\\ P_{i+1} &amp;= \Sigma_i^{yy} + A_i C_i B_i^\top + B_i C_i^\top A_i^\top + B_i\Sigma_\theta B_i^\top\end{aligned}$$</div>
-<p><span lang="en"><strong>Tradeoff:</strong> Preserves nonlinear curvature $\Sigma_i^{yy}$ in one batched forward pass; zero weight sigma points.</span><span lang="zh-CN"><strong>特点：</strong>单批前向直接保留曲率 $\Sigma_i^{yy}$，免反传、免权重采样。</span></p>
+<div class="comp-curve-control">
+<label for="comp-curve-slider"><span lang="en">Flow curvature</span><span lang="zh-CN">流场非线性弯曲度</span></label>
+<input data-curve-slider="" id="comp-curve-slider" max="100" min="0" type="range" value="78"/>
+<output data-curve-label="" for="comp-curve-slider">Strong nonlinearity</output>
 </div>
 </div>
-<div class="comp-hook">
-<p><span lang="en"><strong>Chunk score ($U_{\mathrm{endpoint}}$):</strong> Score accumulated displacement $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$ rather than only diagonal $\operatorname{tr} P_T$, capturing cross-step covariance across the horizon.</span><span lang="zh-CN"><strong>末端不确定性指标（$U_{\mathrm{endpoint}}$）：</strong>操作任务采用累积位移协方差迹 $U_{\mathrm{endpoint}} = \operatorname{tr}\operatorname{Cov}(\sum_{k=1}^H a_k) = \operatorname{tr}(\sum_{k,k'} [P_T]_{kk'})$，把动作块内跨时间步的非对角相关性一并计入。</span></p>
+<canvas aria-label="Conceptual 2D comparison of CoMP-EKF local tangent linearization versus CoMP-UKF deterministic sigma-point propagation through a curved Euler step" data-ukf-canvas="" role="img"></canvas>
+</div>
+<div class="comp-editorial-two">
+<div class="comp-rule-block is-blue comp-mode-panel" data-active="neutral" data-mode-panel="ekf">
+<h3><span lang="en">CoMP-EKF · Local linearization (Alg. 1)</span><span lang="zh-CN">CoMP-EKF · 局部雅可比线性化（Alg. 1）</span></h3>
+<div class="formula">$$A_i = I + \Delta t\,\frac{\partial u_{\theta_{\mathrm{MAP}}}}{\partial x_i}\Big|_{m_i}, \quad P_{i+1} = A_i P_i A_i^\top + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
+<p><span lang="en">Uses batched autodiff for $J_i^x$ at $m_i$. Accurate on shallow networks, but local tangent error and backward cost grow on deep VLAs.</span><span lang="zh-CN">在均值 $m_i$ 处经自动微分求状态雅可比 $J_i^x$。小模型上精确，但在深层 VLA 上局部切线误差累积且反传开销大。</span></p>
+</div>
+<div class="comp-rule-block comp-mode-panel" data-active="neutral" data-mode-panel="ukf">
+<h3><span lang="en">CoMP-UKF · Deterministic sigma points (Alg. 2 · Preferred)</span><span lang="zh-CN">CoMP-UKF · 无迹变换 $2D+1$ 个 sigma 点（Alg. 2 · 首选）</span></h3>
+<div class="formula">$$y_j = h_i(\chi_j),\quad (P_i + \varepsilon_i I)A_i^\top = \Sigma_i^{xy},\quad P_{i+1} = \Sigma_i^{yy} + \text{cross} + B_i\Sigma_\theta B_i^\top$$</div>
+<p><span lang="en">Passes $2D+1$ sigma points through nonlinear $h_i$ in <strong>one batched forward pass</strong>—capturing curvature $\Sigma_i^{yy}$ without backprop, while $B_i = \Delta t J_i^\theta$ stays analytic (no weight sigma points).</span><span lang="zh-CN">将 $2D+1$ 个确定性 sigma 点经<strong>单批前向</strong>送入非线性欧拉步 $h_i$，免反传即可捕获曲率 $\Sigma_i^{yy}$ 并求得 $A_i$；线性末层使 $B_i = \Delta t J_i^\theta$ 依然解析可得，无需对权重采样。</span></p>
+</div>
 </div>
 </div>
 </section>

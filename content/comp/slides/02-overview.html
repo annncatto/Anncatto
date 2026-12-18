@@ -1,61 +1,38 @@
 <section aria-labelledby="c-overview-title" class="slide brief-slide paper-slide paper-overview" data-slide="" id="c-overview">
-<header class="slide-header"><h2 id="c-overview-title"><span lang="en">Problem and Three Contributions</span><span lang="zh-CN">研究问题与三项贡献</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
-<div class="brief-body paper-body">
-<div class="overview-question-box">
-<p><span lang="en"><strong>Core question:</strong> Flow-matching policies ($\pi_{0.5}$, GR00T, SmolVLA) still output smooth actions on unfamiliar scenes or vague instructions. Without retraining or deep ensembles, <strong>how can a single pre-trained policy quantify its epistemic uncertainty?</strong></span><span lang="zh-CN"><strong>研究问题：</strong>流匹配机器人策略（$\pi_{0.5}$、GR00T、SmolVLA）在陌生场景或模糊指令下仍会输出平滑动作。在不重训策略、不构建多模型集成的前提下，<strong>如何从单个预训练策略中可靠估计其认知不确定性？</strong></span></p>
+<header class="slide-header"><h2 id="c-overview-title"><span lang="en">CoMP at a Glance</span><span lang="zh-CN">CoMP 概览与核心脉络</span></h2><a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=1" rel="noopener" target="_blank">02 · §1 · Introduction</a></header>
+<div class="brief-body paper-body comp-body comp-overview-body">
+<div class="comp-editorial-intro">
+<h3 class="comp-display-lead"><span lang="en">Flow matching policies produce smooth commands—even when they should not be trusted.</span><span lang="zh-CN">流匹配策略在陌生场景下依然会输出平滑动作——却无法告知动作是否可信。</span></h3>
+<p><span lang="en">Flow matching underpins state-of-the-art robot policies ($\pi_{0.5}$, GR00T, SmolVLA), yet provides no built-in reliability indicator on novel situations. Training ensembles is prohibitively expensive at foundation-policy scale, motivating <strong>epistemic uncertainty estimators that work from a single pre-trained policy</strong>.</span><span lang="zh-CN">流匹配已成为主流机器人基础策略（$\pi_{0.5}$、GR00T、SmolVLA）的核心动作头，但这类策略缺乏内置的可靠性度量。在大模型规模下训练多份独立集成代价过高，因此需要<strong>直接面向单个预训练策略的事后认知不确定性估计方法</strong>。</span></p>
 </div>
-<div class="overview-research-grid">
-<div class="overview-stack">
-<div class="overview-contributions">
-<div class="overview-contribution">
-<h3><span lang="en">1 · Why It Fails</span><span lang="zh-CN">1 · 揭示失真根源</span></h3>
-<ul>
-<li><span lang="en">Finds a flaw in existing single-model propagation (BayesDiff)</span><span lang="zh-CN">发现现有单模型传播方法（BayesDiff）的理论漏洞</span></li>
-<li><span lang="en">Finer integration steps shrink reported uncertainty to zero</span><span lang="zh-CN">积分步数切得越细，报告的不确定性反而趋近于零</span></li>
-<li><span lang="en">Creates a paradox: better solver accuracy, worse confidence</span><span lang="zh-CN">形成“轨迹越准、估计越假”的人为矛盾</span></li>
-</ul>
-<p class="overview-deliverable"><span lang="en">Diagnose collapse</span><span lang="zh-CN">定位方差坍缩</span></p>
+<div class="comp-facts-strip" role="list">
+<article class="comp-fact-col" role="listitem">
+<span class="comp-fact-index">01</span>
+<h3><span lang="en">One pre-trained policy</span><span lang="zh-CN">单个预训练策略</span></h3>
+<p><span lang="en">Estimate epistemic uncertainty from a policy you already have, without training or storing independent model copies.</span><span lang="zh-CN">直接基于已有预训练策略估计不确定性，无需训练和保存多份集成模型。</span></p>
+</article>
+<article class="comp-fact-col" role="listitem">
+<span class="comp-fact-index">02</span>
+<h3><span lang="en">Expose variance collapse</span><span lang="zh-CN">揭示方差坍缩</span></h3>
+<p><span lang="en">Existing moment propagation (BayesDiff) shrinks reported uncertainty toward zero as the ODE solver takes finer integration steps.</span><span lang="zh-CN">揭示已有矩传播方法（BayesDiff）的根本漏洞：ODE 求解器切分越细，报告的方差反而趋近于零。</span></p>
+</article>
+<article class="comp-fact-col" role="listitem">
+<span class="comp-fact-index">03</span>
+<h3><span lang="en">Two CoMP estimators</span><span lang="zh-CN">两种 CoMP 估计器</span></h3>
+<p><span lang="en">CoMP-EKF and CoMP-UKF propagate state–weight dependence through the ODE solver, making uncertainty invariant to step count.</span><span lang="zh-CN">提出 CoMP-EKF 与 CoMP-UKF，沿 ODE 求解链保留状态与权重的联动关系，消除步数依赖。</span></p>
+</article>
+<article class="comp-fact-col" role="listitem">
+<span class="comp-fact-index">04</span>
+<h3><span lang="en">No policy retraining</span><span lang="zh-CN">零重训感知增强</span></h3>
+<p><span lang="en">Reuse observation embeddings the policy already computes to sharpen sensitivity to vague instructions—while preserving exact MAP actions.</span><span lang="zh-CN">复用策略本已算好的视觉与语言观测嵌入，在不改变原动作的前提下补齐对陌生输入的敏感度。</span></p>
+</article>
 </div>
-<div class="overview-contribution">
-<h3><span lang="en">2 · CoMP Method</span><span lang="zh-CN">2 · 跨步一致传播</span></h3>
-<ul>
-<li><span lang="en">Keeps state–weight coupling across every integration step</span><span lang="zh-CN">在多步积分中保留状态与权重之间的联动关系</span></li>
-<li><span lang="en">Uncertainty stays stable no matter how many steps are used</span><span lang="zh-CN">让不确定性不再随积分步数增多而衰减消失</span></li>
-<li><span lang="en">Provides two estimators scaling from small nets to large VLAs</span><span lang="zh-CN">给出适配小模型与大型 VLA 的两种传播实现</span></li>
-</ul>
-<p class="overview-deliverable"><span lang="en">Step-invariant UQ</span><span lang="zh-CN">修好跨步传播</span></p>
-</div>
-<div class="overview-contribution">
-<h3><span lang="en">3 · Input Boost</span><span lang="zh-CN">3 · 零重训感知增强</span></h3>
-<ul>
-<li><span lang="en">Action-head features alone can miss visual or language shifts</span><span lang="zh-CN">仅靠动作头末层特征容易忽略视觉与语言歧义</span></li>
-<li><span lang="en">Reuses observation features the policy already computes</span><span lang="zh-CN">直接复用策略原本算好的观测表征，不改变原动作</span></li>
-<li><span lang="en">Needs no policy retraining and no external OOD dataset</span><span lang="zh-CN">无需重训策略，也不依赖额外的分布外数据</span></li>
-</ul>
-<p class="overview-deliverable"><span lang="en">Restore awareness</span><span lang="zh-CN">补齐输入敏感度</span></p>
-</div>
-</div>
-<div aria-label="Problem to method workflow" class="overview-workflow">
-<p><span lang="en">Find why it fails</span><span lang="zh-CN">揭示为何失真</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Fix propagation</span><span lang="zh-CN">修好跨步传播</span></p><span aria-hidden="true">→</span>
-<p><span lang="en">Boost perception</span><span lang="zh-CN">补强输入感知</span></p>
-</div>
-</div>
-<div aria-hidden="true" class="overview-discovery-arrow"><svg focusable="false" viewBox="0 0 100 140"><path d="M8 48H44V20L94 70L44 120V92H8Z" fill="#eef7f3" stroke="#87afa0" stroke-linejoin="round" stroke-width="1.4"></path></svg></div>
-<div class="overview-findings">
-<div class="overview-finding">
-<h3><span lang="en">Why did uncertainty vanish?</span><span lang="zh-CN">为什么不确定性会消失？</span></h3>
-<p><span lang="en">One fixed set of model weights drives the entire action rollout. Treating it as <strong>independent noise at each step</strong> makes uncertainty average away as steps increase.</span><span lang="zh-CN">同一份模型参数贯穿整个动作生成过程；若错当成<strong>每一步彼此独立的随机噪声</strong>，不确定性就会随步数加密不断抵消。</span></p>
-</div>
-<div class="overview-finding">
-<h3><span lang="en">How does CoMP fix it?</span><span lang="zh-CN">CoMP 的核心思路是什么？</span></h3>
-<p><span lang="en">By carrying how the evolving state depends on the shared weights, deviations <strong>accumulate coherently across steps</strong>—recovering true spread at any step count.</span><span lang="zh-CN">在多步积分中持续追踪状态与共享参数的联动，让各步偏差<strong>沿一致方向相干累积</strong>，无论切分多少步都能还原真实不确定性。</span></p>
-</div>
-<div class="overview-finding">
-<h3><span lang="en">What else do large VLAs need?</span><span lang="zh-CN">落地到大型 VLA 还需要什么？</span></h3>
-<p><span lang="en">Even accurate propagation fails if final-layer features discard novel cues. <strong>Reusing the backbone’s own observation features</strong> restores sensitivity without altering actions.</span><span lang="zh-CN">传播再准，若末层特征把分布外视觉和语言线索滤掉了也无济于事；<strong>复用主干现成的观测特征</strong>，不改原动作就能补回敏感度。</span></p>
-</div>
-</div>
+<div class="comp-roadmap" aria-label="Presentation roadmap">
+<a class="comp-roadmap-step" href="#c-epistemic"><span class="comp-roadmap-tag"><span lang="en">Part 1 · The Problem</span><span lang="zh-CN">第一部分 · 提出问题</span></span><strong><span lang="en">Why a more accurate solver reports less uncertainty</span><span lang="zh-CN">为何求解器越精细，报告的不确定性反而越小</span></strong></a>
+<span aria-hidden="true" class="comp-roadmap-arrow">→</span>
+<a class="comp-roadmap-step" href="#c-comp"><span class="comp-roadmap-tag"><span lang="en">Part 2 · The Method</span><span lang="zh-CN">第二部分 · 提出方法</span></span><strong><span lang="en">Propagate state–weight cross-covariance &amp; augment the head</span><span lang="zh-CN">携带状态—权重互协方差 + 观测增强末层</span></strong></a>
+<span aria-hidden="true" class="comp-roadmap-arrow">→</span>
+<a class="comp-roadmap-step" href="#c-validation"><span class="comp-roadmap-tag"><span lang="en">Part 3 · Evaluation</span><span lang="zh-CN">第三部分 · 实验验证</span></span><strong><span lang="en">Calibration, language shift, failure alarms &amp; data selection</span><span lang="zh-CN">robomimic、LIBERO 与 RoboLab 四项验证结论</span></strong></a>
 </div>
 </div>
 </section>

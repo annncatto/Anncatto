@@ -1,33 +1,26 @@
 <section aria-labelledby="c-coherent-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-coherent">
 <header class="slide-header">
-<h2 id="c-coherent-title"><span lang="en">Theorem 2: Coherent Sum Restores $O(1)$</span><span lang="zh-CN">定理 2：相干叠加恢复 $O(1)$</span></h2>
-<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="08 · §3 · Proposition 2 &amp; Theorem 2">08 · §3 · Prop. 2 · Thm. 2 ↗</a>
+<h2 id="c-coherent-title"><span lang="en">Theorem 2: Coherent Sum</span><span lang="zh-CN">定理 2：相干叠加恢复 $O(1)$</span></h2>
+<nav aria-label="The Method" class="paper-section-path"><strong><span lang="en">The Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">4-step flow</span><span lang="zh-CN">四步流程</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-coherent"><span lang="en">Theorem 2</span><span lang="zh-CN">定理 2</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF / UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=5" rel="noopener" target="_blank" title="08 · §3 · Eq. 14–15, Proposition 2 &amp; Theorem 2">08 · §3 · Prop. 2 · Thm. 2 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="comp-proof-top">
-<div class="paper-panel comp-proof-card is-scalar">
-<h3><span lang="en">1D scalar intuition ($\Delta t = 1/T$, velocity variance $\sigma^2$)</span><span lang="zh-CN">一维标量直觉（步长 $\Delta t = 1/T$，速度误差方差 $\sigma^2$）</span></h3>
-<div class="formula" lang="en">$$\begin{aligned}\text{Indep. }\delta u_i:\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{Same }\delta u:\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
-<div class="formula" lang="zh-CN">$$\begin{aligned}\text{独立噪声 } \delta u_i:\;\; &amp;\operatorname{Var}\!\Big(\sum_{i=1}^{T}\Delta t\,\delta u_i\Big) = T\Delta t^2\sigma^2 = \frac{\sigma^2}{T} \to 0\\[4pt] \text{同一偏置 } \delta u:\;\; &amp;\operatorname{Var}\!\Big(\Big(\sum_{i=1}^{T}\Delta t\Big)\delta u\Big) = (T\Delta t)^2\sigma^2 = \sigma^2 = O(1)\end{aligned}$$</div>
-<p><span lang="en"><strong>Essence:</strong> Square-then-sum gives $1/T$; coherent sum-then-square stays $O(1)$.</span><span lang="zh-CN"><strong>本质：</strong>先平方再求和必缩成 $1/T$；先叠加振幅再平方恒为 $O(1)$。</span></p>
+<div class="comp-hero-equation">
+<div class="formula is-primary" lang="en">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{transported spread}} \;+\; \textcolor{#007a69}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{state–weight cross terms}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{weight step}}$$</div>
+<div class="formula is-primary" lang="zh-CN">$$P_{i+1} \;=\; \underbrace{A_i P_i A_i^\top}_{\text{已有状态传播}} \;+\; \textcolor{#007a69}{\underbrace{A_i C_i B_i^\top + B_i C_i^\top A_i^\top}_{\text{状态—权重交叉项（关键修复）}}} \;+\; \underbrace{B_i \Sigma_\theta B_i^\top}_{\text{当前步权重注入}}$$</div>
+<p><span lang="en">The highlighted cross terms couple uncertainty already accumulated in the state $x_i$ to the <em>same</em> weights acting again at step $i$.</span><span lang="zh-CN">绿色交叉项将状态 $x_i$ 已累积的偏离与第 $i$ 步再次作用的<strong>同一组权重</strong>显式耦合起来。</span></p>
 </div>
-<div class="paper-panel comp-proof-card">
-<h3><span lang="en">Exact matrix unrolling (Prop. 2 &amp; Thm. 2, $\Phi_i = A_{T-1}\cdots A_{i+1}$)</span><span lang="zh-CN">矩阵闭式展开对照（Prop. 2 &amp; Thm. 2，$\Phi_i = A_{T-1}\cdots A_{i+1}$）</span></h3>
-<div class="formula">$$\begin{aligned}C_i \equiv 0:\;\; &amp;P_T = \Delta t^2 \sum_{i=0}^{T-1} \Phi_i J_i^\theta \Sigma_\theta (J_i^\theta)^\top \Phi_i^\top \;\implies\; \operatorname{tr} P_T \le \frac{e^{2L}\bar\sigma_{\max}^2}{T}\\[4pt] \text{CoMP}:\;\; &amp;M_T = \Delta t \sum_{i=0}^{T-1} \Phi_i J_i^\theta,\; P_T = M_T\Sigma_\theta M_T^\top \;\implies\; \operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2\end{aligned}$$</div>
-<p><span lang="en"><strong>Exact same assumptions and constant $e^{2L}\bar\sigma_{\max}^2$</strong>—differing solely by $1/T$.</span><span lang="zh-CN"><strong>假设与常数 $e^{2L}\bar\sigma_{\max}^2$ 完全一致</strong>，仅差一个 $1/T$ 因子，锁定 $C_i$ 即唯一根因。</span></p>
+<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:coherent-1d}}<figcaption><span lang="en">Why the $1/T$ factor vanishes: holding $C_i \equiv 0$ adds $T$ squared variances ($1/T$); carrying $C_i$ adds $T$ coherent amplitudes before squaring ($O(1)$).</span><span lang="zh-CN">为何 $1/T$ 因子消失：令 $C_i \equiv 0$ 是先平方再累加方差（$1/T$）；保留 $C_i$ 则是先沿同向叠加振幅再平方（$O(1)$）。</span></figcaption></figure>
+<div class="comp-editorial-two">
+<div class="comp-rule-block is-coral">
+<h3><span lang="en">Unrolling with $C_i \equiv 0$ (Prop. 2)</span><span lang="zh-CN">丢弃 $C_i \equiv 0$ 的展开（Prop. 2）</span></h3>
+<div class="formula">$$P_T = \Delta t^2 \sum_{i=0}^{T-1} \Phi_i J_i^\theta \Sigma_\theta (J_i^\theta)^\top \Phi_i^\top \;\implies\; \operatorname{tr} P_T \le \frac{e^{2L}\bar\sigma_{\max}^2}{T}$$</div>
+<p><span lang="en">With $\Phi_i = A_{T-1}\cdots A_{i+1}$, setting $C_i \equiv 0$ in the exact same linearized recursion recovers Theorem 1’s $O(1/T)$ bound.</span><span lang="zh-CN">记状态转移链 $\Phi_i = A_{T-1}\cdots A_{i+1}$；在同一线性化递推中只要令 $C_i \equiv 0$，立即退回定理 1 的 $O(1/T)$ 坍缩上界。</span></p>
 </div>
-</div>
-<div class="comp-proof-bottom">
-<figure class="brief-figure paper-main" data-enlarge-svg="true">
-<svg aria-label="Figure 1(a-c): Ground truth, collapsed BayesDiff dot, and recovered CoMP-EKF/UKF ellipse on 2D flow" role="img" viewBox="0 0 1136 525" xmlns="http://www.w3.org/2000/svg">
-<defs><clipPath id="c-s9-clip"><rect height="525" width="1136" x="0" y="0"/></clipPath></defs>
-<image clip-path="url(#c-s9-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
-</svg>
-<figcaption><span lang="en">Fig. 1(a–c) · 2D flow ($T=100$): restoring $C_i$ recovers the ground-truth $2\sigma$ ellipse.</span><span lang="zh-CN">图 1(a–c) · 二维流验证（$T=100$）：补回 $C_i$ 完整还原真实 $2\sigma$ 椭圆。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
-</figure>
-<div class="comp-hook is-green">
-<p><span lang="en"><strong>From theory to real VLAs:</strong> To run $(m_i, P_i, C_i)$ on deep nonlinear policies, we still need a scalable way to compute $A_i$ and $A_i P_i A_i^\top$ → <strong>CoMP-EKF &amp; CoMP-UKF</strong>.</span><span lang="zh-CN"><strong>走向深层 VLA 的下一步：</strong>理论闭环已完成，实际落地还需高效计算非线性状态传播 $A_i$ 与 $A_i P_i A_i^\top$ → 引出 <strong>CoMP-EKF 与 CoMP-UKF</strong>。</span></p>
+<div class="comp-rule-block">
+<h3><span lang="en">Theorem 2 · Carrying $C_i$ (Eq. 15)</span><span lang="zh-CN">定理 2 · 携带 $C_i$ 的步数无关上界（Eq. 15）</span></h3>
+<div class="formula">$$M_T = \Delta t \sum_{i=0}^{T-1} \Phi_i J_i^\theta,\; P_T = M_T\Sigma_\theta M_T^\top \;\implies\; \operatorname{tr} P_T \le e^{2L}\bar\sigma_{\max}^2 = O(1)$$</div>
+<p><span lang="en"><strong>Exact same assumptions (A1)–(A2) and constant $e^{2L}\bar\sigma_{\max}^2$</strong>—differing solely by $\Delta t = 1/T$, isolating $C_i$ as the root cause.</span><span lang="zh-CN"><strong>与定理 1 共用完全相同的假设和常数 $e^{2L}\bar\sigma_{\max}^2$</strong>，仅差因子 $\Delta t = 1/T$，彻底锁定丢失 $C_i$ 即坍缩唯一根因。</span></p>
 </div>
 </div>
 </div>

@@ -1,47 +1,44 @@
 <section aria-labelledby="c-validation-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-q1-calib c-q1-ranking c-q2-lang c-q3-fiper c-q4-save" id="c-validation">
 <header class="slide-header">
-<h2 id="c-validation-title"><span lang="en">Validation: Four Core Findings</span><span lang="zh-CN">实验验证：四项核心结论</span></h2>
-<nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心验证</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-takeaways"><span lang="en">Boundaries</span><span lang="zh-CN">边界与总结</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="11 · §4 · Evaluation Q1–Q4">11 · §4 · Q1–Q4 ↗</a>
+<h2 id="c-validation-title"><span lang="en">Evaluation Findings</span><span lang="zh-CN">实验验证：四项核心结论</span></h2>
+<nav aria-label="Validation and Conclusions" class="paper-section-path"><strong><span lang="en">Validation</span><span lang="zh-CN">验证与总结</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-validation"><span lang="en">Findings</span><span lang="zh-CN">核心结论</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-takeaways"><span lang="en">Takeaways</span><span lang="zh-CN">边界与总结</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="11 · §4 · Evaluation Q1–Q4 across robomimic, RoboLab, and LIBERO">11 · §4 · Q1–Q4 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
+<p class="comp-val-intro"><span lang="en">Evaluated across <strong>three robot policies</strong> (Diffusion Policy, $\pi_{0.5}$, SmolVLA) and <strong>three manipulation benchmarks</strong> (robomimic, LIBERO, RoboLab) against five post-hoc baselines and trained-ensemble references.</span><span lang="zh-CN">在<strong>三类策略</strong>（Diffusion Policy、$\pi_{0.5}$、SmolVLA）与<strong>三大操作基准</strong>（robomimic、LIBERO、RoboLab）上，对照五种事后基线与独立训练集成，回答论文四个研究问题：</span></p>
 <div class="comp-val-grid">
-<div class="paper-panel comp-val-card">
+<article class="comp-val-item">
 <div class="comp-val-head">
-<h3><span lang="en">Q1 · Calibration &amp; ranking</span><span lang="zh-CN">Q1 · 校准与跨步排序</span></h3>
+<h3><span lang="en">Q1 · Faithfulness of propagated covariance</span><span lang="zh-CN">Q1 · 传播协方差的忠实度与跨步排序</span></h3>
 <span class="comp-val-links"><a data-open-figure="c-original-2" href="/assets/content/comp/figure-02.webp"><span lang="en">Fig. 2 ↗</span><span lang="zh-CN">原图 2 ↗</span></a> · <a data-open-figure="c-original-7" href="/assets/content/comp/figure-07.webp"><span lang="en">Fig. 7 ↗</span><span lang="zh-CN">原图 7 ↗</span></a></span>
 </div>
-<p class="comp-val-setup"><span lang="en">robomimic · Diffusion Policy · vs. posterior reference across $T$</span><span lang="zh-CN">robomimic · 跨步数 $T$ 对照后验抽样真值</span></p>
-<p class="comp-val-verdict"><span lang="en">BayesDiff collapses spread AND scrambles sample rankings as $T$ grows; CoMP matches both scale and ordering across all $T$.</span><span lang="zh-CN">BayesDiff 不只缩尺度，还随 $T$ 打乱样本排位；CoMP 尺度与排序全程步数无关。</span></p>
-<p class="comp-val-why"><span lang="en">→ Simple quantile or rank rescaling cannot rescue BayesDiff (full $\Sigma$ still fails).</span><span lang="zh-CN">→ 单靠分位数或排名阈值无法补救 BayesDiff（保留满协方差亦然）。</span></p>
-</div>
-<div class="paper-panel comp-val-card">
+<p class="comp-val-meta"><span lang="en">robomimic · vs. posterior ensemble reference across Euler steps $T$</span><span lang="zh-CN">robomimic · 跨欧拉步数 $T$ 对照后验集成真值</span></p>
+<p class="comp-val-verdict"><span lang="en">BayesDiff collapses scale <strong>and</strong> scrambles observation rankings as $T$ changes (even with full $\Sigma$); both CoMP variants recover posterior spread, cross-step correlation, and stable ranking.</span><span lang="zh-CN">BayesDiff 随步数增大不仅坍缩方差尺度，还会打乱观测的不确定性排位（保留满协方差亦然）；CoMP 准确还原方差、动作块相关性及稳定排序。</span></p>
+</article>
+<article class="comp-val-item">
 <div class="comp-val-head">
-<h3><span lang="en">Q2 · Vague language sensitivity</span><span lang="zh-CN">Q2 · 语义模糊指令响应</span></h3>
+<h3><span lang="en">Q2 · Response to language ambiguity</span><span lang="zh-CN">Q2 · 对语义模糊指令的响应</span></h3>
 <span class="comp-val-links"><a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a> · <a data-open-figure="c-original-10" href="/assets/content/comp/figure-10.webp"><span lang="en">Fig. 10 ↗</span><span lang="zh-CN">原图 10 ↗</span></a></span>
 </div>
-<p class="comp-val-setup"><span lang="en">RoboLab · $\pi_{0.5}$ · fixed image/state, wording Specific → Vague</span><span lang="zh-CN">RoboLab · $\pi_{0.5}$ · 固定图像状态，指令具体 → 模糊</span></p>
-<p class="comp-val-verdict"><span lang="en">Plain head stays flat as success drops; augmented head $+c(o)$ rises monotonically with ambiguity across estimators.</span><span lang="zh-CN">朴素头几乎走平；加增强头 $+c(o)$ 后，各类估计器均随语言模糊单调上升。</span></p>
-<p class="comp-val-why"><span lang="en">→ Under finer steps, BayesDiff flattens again while CoMP stays responsive.</span><span lang="zh-CN">→ 增加积分步数后 BayesDiff 响应再次变平，唯独 CoMP 保持稳定。</span></p>
-</div>
-<div class="paper-panel comp-val-card">
+<p class="comp-val-meta"><span lang="en">RoboLab · $\pi_{0.5}$ · fixed image &amp; state, Specific → Default → Vague</span><span lang="zh-CN">RoboLab · $\pi_{0.5}$ · 固定图像与本体，指令具体 → 默认 → 模糊</span></p>
+<p class="comp-val-verdict"><span lang="en">The plain head stays nearly flat as success drops; the augmented head makes every estimator (except saturated DECU) rise with ambiguity—while finer Euler steps flatten BayesDiff again, leaving CoMP unaffected.</span><span lang="zh-CN">朴素头在成功率下降时几乎无响应；增强头让各估计器（除饱和的 DECU 外）均随模糊度上升，但步数加密后 BayesDiff 再次变平，唯独 CoMP 不受影响。</span></p>
+</article>
+<article class="comp-val-item">
 <div class="comp-val-head">
-<h3><span lang="en">Q3 · Runtime failure alarms</span><span lang="zh-CN">Q3 · 运行期闭环故障预警</span></h3>
+<h3><span lang="en">Q3 · Predicting failures before they occur</span><span lang="zh-CN">Q3 · 运行期提前预警策略失效</span></h3>
 <span class="comp-val-links"><a data-open-figure="c-original-4" href="/assets/content/comp/figure-04.webp"><span lang="en">Fig. 4 ↗</span><span lang="zh-CN">原图 4 ↗</span></a></span>
 </div>
-<p class="comp-val-setup"><span lang="en">robomimic &amp; LIBERO-90 ($\pi_{0.5}$) · FIPER conformal alarms</span><span lang="zh-CN">robomimic &amp; LIBERO-90（$\pi_{0.5}$）· FIPER 保形预警</span></p>
-<p class="comp-val-verdict"><span lang="en">CoMP-UKF leads all post-hoc baselines on LIBERO-90—outperforming even an equal-compute posterior ensemble.</span><span lang="zh-CN">在深层 VLA（LIBERO-90）上，CoMP-UKF 全面领先事后基线及同算力后验集成。</span></p>
-<p class="comp-val-why"><span lang="en">→ CoMP-EKF lags on deep VLAs due to accumulated linearization error.</span><span lang="zh-CN">→ CoMP-EKF 受深层一阶线性化误差拖累，印证非线性场景首选 UKF。</span></p>
-</div>
-<div class="paper-panel comp-val-card">
+<p class="comp-val-meta"><span lang="en">robomimic &amp; LIBERO-90 ($\pi_{0.5}$) · calibrated FIPER runtime alarms</span><span lang="zh-CN">robomimic 与 LIBERO-90（$\pi_{0.5}$）· FIPER 保形阈值预警</span></p>
+<p class="comp-val-verdict"><span lang="en">CoMP-UKF consistently outperforms BayesDiff and matches or exceeds all post-hoc baselines—and surpasses an equal-compute posterior ensemble on deep VLA tasks, where CoMP-EKF lags due to linearization error.</span><span lang="zh-CN">CoMP-UKF 显著优于 BayesDiff 并持平或领先全部事后基线；在深层 VLA 上超越同算力后验集成，而 CoMP-EKF 因局部线性化误差表现落后。</span></p>
+</article>
+<article class="comp-val-item">
 <div class="comp-val-head">
-<h3><span lang="en">Q4 · Guided fine-tuning selection</span><span lang="zh-CN">Q4 · 微调示教数据筛选</span></h3>
+<h3><span lang="en">Q4 · Learning from fewer demonstrations</span><span lang="zh-CN">Q4 · 不确定性引导微调数据筛选</span></h3>
 <span class="comp-val-links"><a data-open-figure="c-original-5" href="/assets/content/comp/figure-05.webp"><span lang="en">Fig. 5 ↗</span><span lang="zh-CN">原图 5 ↗</span></a> · <a data-open-figure="c-original-14" href="/assets/content/comp/figure-14.webp"><span lang="en">Fig. 14 ↗</span><span lang="zh-CN">原图 14 ↗</span></a></span>
 </div>
-<p class="comp-val-setup"><span lang="en">LIBERO-10 · SmolVLA · rank candidate demos at frame 0</span><span lang="zh-CN">LIBERO-10 · SmolVLA · 按首帧不确定性筛选微调示教</span></p>
-<p class="comp-val-verdict"><span lang="en">Single-policy augmented CoMP-UKF cuts needed demos and beats a trained two-model ensemble (VFD).</span><span lang="zh-CN">单模型增强头 CoMP-UKF 显著省数据，表现超越训练双模型集成（VFD）。</span></p>
-<p class="comp-val-why"><span lang="en">→ Refining steps degrades BayesDiff below random; CoMP-UKF stays steadily positive.</span><span lang="zh-CN">→ 步数加密时 BayesDiff 退化至劣于随机采样，CoMP-UKF 始终稳健。</span></p>
-</div>
+<p class="comp-val-meta"><span lang="en">LIBERO-10 · SmolVLA · rank candidate demos at frame 0 for fine-tuning</span><span lang="zh-CN">LIBERO-10 · SmolVLA · 按首帧不确定性挑选微调示教</span></p>
+<p class="comp-val-verdict"><span lang="en">Single-policy augmented CoMP-UKF reaches target performance with fewer demos, achieving the largest mean gain over random selection—beating even a trained two-model ensemble while staying robust as steps refine.</span><span lang="zh-CN">单模型增强头 CoMP-UKF 用更少示教即达目标成功率，相对随机采样的平均增益居首且超越训练双模型集成；步数加密时 BayesDiff 退化至劣于随机，CoMP-UKF 始终稳健。</span></p>
+</article>
 </div>
 </div>
 </section>

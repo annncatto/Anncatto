@@ -1,50 +1,35 @@
-<section aria-labelledby="c-collapse-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-problem" id="c-collapse">
+<section aria-labelledby="c-collapse-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-collapse">
 <header class="slide-header">
-<h2 id="c-collapse-title"><span lang="en">Theorem 1: $O(1/T)$ Variance Collapse</span><span lang="zh-CN">定理 1：$O(1/T)$ 方差坍缩</span></h2>
-<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-epistemic"><span lang="en">Problem setup</span><span lang="zh-CN">问题设定</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
+<h2 id="c-collapse-title"><span lang="en">Theorem 1: $O(1/T)$ Collapse</span><span lang="zh-CN">定理 1：$O(1/T)$ 方差坍缩</span></h2>
+<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">The Problem</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">认知不确定性</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace &amp; BayesDiff</span><span lang="zh-CN">Laplace 与 BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse-demo"><span lang="en">Collapse demo</span><span lang="zh-CN">坍缩演示</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-collapse"><span lang="en">Theorem 1</span><span lang="zh-CN">定理 1</span></a></div></nav>
 <a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=4" rel="noopener" target="_blank" title="06 · §3 · Theorem 1 &amp; Corollaries 1–2">06 · §3 · Thm. 1 · App. A.1 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="comp-collapse-split">
-<div class="paper-copy">
-<div class="paper-panel">
-<h3><span lang="en">One-step trace split → $T$-step bound (Thm. 1)</span><span lang="zh-CN">单步迹分解 → $T$ 步坍缩上界（Thm. 1）</span></h3>
-<div class="formula">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x[h_i(x_i)]}_{\le (1+\Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\le \Delta t^2 \bar\sigma_{\max}^2}$$</div>
-<div class="formula is-primary">$$\operatorname{tr} P_T \;\le\; T \cdot \Delta t^2 \cdot e^{2L}\bar\sigma_{\max}^2 \;=\; e^{2L}\frac{\bar\sigma_{\max}^2}{T} \;=\; O\!\left(\frac{1}{T}\right)$$</div>
-<p><span lang="en"><strong>Artificial tradeoff:</strong> Refining the ODE grid improves trajectory accuracy yet drives reported epistemic variance toward zero.</span><span lang="zh-CN"><strong>人为矛盾：</strong>加密欧拉网格能提高轨迹数值精度，却将报告的认知方差压向零。</span></p>
+<div class="comp-thm-split">
+<div class="comp-editorial-stack">
+<div class="comp-rule-block">
+<h3><span lang="en">BayesDiff total-variance recursion (Eq. 9)</span><span lang="zh-CN">BayesDiff 单步总方差递推（Eq. 9）</span></h3>
+<div class="formula" lang="en">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x\!\big[x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i, t_i)\big]}_{\text{transport of belief } \le (1 + \Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\text{epistemic injection}}$$</div>
+<div class="formula" lang="zh-CN">$$\operatorname{tr} P_{i+1} = \underbrace{\operatorname{tr}\operatorname{Cov}_x\!\big[x_i + \Delta t\,u_{\theta_{\mathrm{MAP}}}(x_i, t_i)\big]}_{\text{已有信念经欧拉步拉伸 } \le (1 + \Delta t L)^2 \operatorname{tr} P_i} + \underbrace{\Delta t^2 \bar\sigma_i^2}_{\text{单步认知方差注入}}$$</div>
+<p><span lang="en">Under <strong>(A1)</strong> $L$-Lipschitz velocity $u_{\theta_{\mathrm{MAP}}}$ and <strong>(A2)</strong> bounded predictive variance $\sum_d \gamma_d^2 \le \bar\sigma_{\max}^2$, the chain accumulates $T = 1/\Delta t$ independent injections of size $\Delta t^2$:</span><span lang="zh-CN">在常规假设 <strong>(A1)</strong> 速度场 $L$-Lipschitz 连续与 <strong>(A2)</strong> 单步预测方差有界 $\sum_d \gamma_d^2 \le \bar\sigma_{\max}^2$ 下，整条链仅累积 $T=1/\Delta t$ 次 $\Delta t^2$ 量级的注入：</span></p>
+<div class="formula is-primary">$$\operatorname{tr} P_T \;\le\; e^{2L}\frac{\bar\sigma_{\max}^2}{T} \;=\; O\!\left(\frac{1}{T}\right)$$</div>
 </div>
-<div class="paper-panel">
-<h3><span lang="en">Scope of the collapse (Corollaries 1–2)</span><span lang="zh-CN">推广边界（推论 1–2）</span></h3>
+<div class="comp-rule-block is-coral">
+<h3><span lang="en">Artificial tradeoff &amp; scope (Corollaries 1–2)</span><span lang="zh-CN">人为矛盾与适用范围（推论 1–2）</span></h3>
 <ul>
-<li><span lang="en"><strong>Cor. 1 (Full covariance):</strong> Carrying the full $D\times D$ state covariance $P_i$ leaves the trace recursion identical—collapse still occurs.</span><span lang="zh-CN"><strong>推论 1（满状态协方差）：</strong>即使保留完整 $D\times D$ 协方差矩阵 $P_i$，迹递推完全不变，仍按 $O(1/T)$ 坍缩。</span></li>
-<li><span lang="en"><strong>Cor. 2 (Diffusion SDEs, Eq. 23):</strong> Brownian increments scale as $\sqrt{\Delta t}$ ($O(1)$ aleatoric term), whereas weight drift scales as $\Delta t$—so the epistemic term still decays as $O(1/T)$.</span><span lang="zh-CN"><strong>推论 2（扩散 SDE，Eq. 23）：</strong>布朗运动项按 $\sqrt{\Delta t}$ 注入（贡献 $O(1)$ 偶然项），而权重漂移按 $\Delta t$ 注入，其认知项仍按 $O(1/T)$ 衰减。</span></li>
+<li><span lang="en"><strong>Tradeoff:</strong> Finer integration better approximates the ODE solution, yet drives reported epistemic uncertainty toward zero.</span><span lang="zh-CN"><strong>人为矛盾：</strong>网格越细、ODE 求解越准确，报告的认知不确定性反而趋近于零。</span></li>
+<li><span lang="en"><strong>Cor. 1 (Full covariance):</strong> Carrying the full $D\times D$ state covariance $P_i$ leaves the trace recursion unchanged—collapse still occurs.</span><span lang="zh-CN"><strong>推论 1（满状态协方差）：</strong>即使保留完整 $D\times D$ 矩阵 $P_i$，迹递推完全不变，仍按 $O(1/T)$ 坍缩。</span></li>
+<li><span lang="en"><strong>Cor. 2 (Diffusion SDEs):</strong> Brownian noise contributes an $O(1)$ aleatoric term ($\propto\sqrt{\Delta t}$), while the epistemic term still decays as $O(1/T)$.</span><span lang="zh-CN"><strong>推论 2（扩散 SDE）：</strong>布朗噪声按 $\sqrt{\Delta t}$ 注入并贡献 $O(1)$ 偶然项，而权重对应的认知项仍按 $O(1/T)$ 衰减。</span></li>
 </ul>
 </div>
 </div>
-<div class="comp-collapse-figure">
-<figure class="brief-figure paper-main" data-enlarge-svg="true">
-<svg aria-label="Figure 1(d): BayesDiff O(1/T) decay versus CoMP O(1) invariance across Euler step counts T=10 to 400" role="img" viewBox="1136 0 624 525" xmlns="http://www.w3.org/2000/svg">
-<defs><clipPath id="c-s7-clip"><rect height="525" width="624" x="1136" y="0"/></clipPath></defs>
-<image clip-path="url(#c-s7-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
-<line data-step-marker="" stroke="#237ab2" stroke-dasharray="6 4" stroke-width="3.2" x1="1427.5" x2="1427.5" y1="50" y2="430"/>
+<figure class="brief-figure paper-main comp-fig1d-card" data-enlarge-svg="true">
+<svg aria-label="Paper Figure 1(d): BayesDiff O(1/T) decay versus CoMP O(1) invariance across Euler step counts T=10 to 400" role="img" viewBox="1136 0 624 525" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="c-s6-clip"><rect height="525" width="624" x="1136" y="0"/></clipPath></defs>
+<image clip-path="url(#c-s6-clip)" height="525" href="/assets/content/comp/figure-01.webp" width="1760"/>
 </svg>
-<figcaption><span lang="en">Fig. 1(d) · Doubling $T$ halves BayesDiff; CoMP stays $O(1)$.</span><span lang="zh-CN">图 1(d) · 步数翻倍 BayesDiff 即减半，CoMP 恒定 $O(1)$。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
+<figcaption><span lang="en">Paper Fig. 1(d) · Log-log scaling of $\operatorname{tr} P_T$ from $T=10$ to $400$: BayesDiff halves with every doubling of $T$, while CoMP tracks the reference at $O(1)$.</span><span lang="zh-CN">论文图 1(d) · $T=10\to 400$ 双对数尺度：步数每翻倍 BayesDiff 即减半，CoMP 始终维持 $O(1)$。</span> <a data-open-figure="c-original-1" href="/assets/content/comp/figure-01.webp"><span lang="en">Fig. 1 ↗</span><span lang="zh-CN">原图 1 ↗</span></a></figcaption>
 </figure>
-<div class="comp-step-bar" data-comp-steps="">
-<div class="comp-step-head">
-<strong><span lang="en">Inspect grid $T$</span><span lang="zh-CN">切换步数 $T$</span></strong>
-<div aria-label="Euler steps T" class="comp-pills" role="group">
-<button aria-pressed="false" data-step-t="10" type="button">10</button>
-<button aria-pressed="false" data-step-t="25" type="button">25</button>
-<button aria-pressed="false" data-step-t="50" type="button">50</button>
-<button aria-pressed="true" data-step-t="100" type="button">100</button>
-<button aria-pressed="false" data-step-t="200" type="button">200</button>
-<button aria-pressed="false" data-step-t="400" type="button">400</button>
-</div>
-</div>
-<p class="comp-step-note" data-step-note=""></p>
-</div>
-</div>
 </div>
 </div>
 </section>

@@ -1,26 +1,51 @@
 <section aria-labelledby="c-aughead-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" id="c-aughead">
 <header class="slide-header">
-<h2 id="c-aughead-title"><span lang="en">Zero-Retraining Augmented Head</span><span lang="zh-CN">零重训观测增强末层</span></h2>
-<nav aria-label="CoMP Method" class="paper-section-path"><strong><span lang="en">CoMP Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">Cross-cov Cᵢ</span><span lang="zh-CN">互协方差 Cᵢ</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Coherent sum</span><span lang="zh-CN">相干叠加</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF 与 UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="10 · §§2–3 &amp; App. A.3 · Augmented last-layer Laplace">10 · §§2–3 · Eq. 5 · App. A.3 ↗</a>
+<h2 id="c-aughead-title"><span lang="en">Augmented Last Layer</span><span lang="zh-CN">零重训观测增强末层</span></h2>
+<nav aria-label="The Method" class="paper-section-path"><strong><span lang="en">The Method</span><span lang="zh-CN">CoMP 方法</span></strong><div class="paper-section-stages"><a class="section-path-stage" href="#c-comp"><span lang="en">4-step flow</span><span lang="zh-CN">四步流程</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-coherent"><span lang="en">Theorem 2</span><span lang="zh-CN">定理 2</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-ekf-ukf"><span lang="en">EKF / UKF</span><span lang="zh-CN">EKF / UKF</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a aria-current="step" class="section-path-stage" href="#c-aughead"><span lang="en">Augmented head</span><span lang="zh-CN">观测增强头</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=6" rel="noopener" target="_blank" title="10 · §§2–3, §4.2 &amp; App. A.3 · Observation-augmented last-layer Laplace">10 · §§2–3 · Eq. 5 · §4.2 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="comp-hook is-amber">
-<p><span lang="en"><strong>Second bottleneck — feature collapse:</strong> Fixing ODE propagation alone cannot detect unfamiliar inputs when last-layer features $\phi(x, t)$, trained only for velocity regression, compress away visual and language cues.</span><span lang="zh-CN"><strong>第二项瓶颈（特征坍缩）：</strong>仅修复 ODE 传播仍不足以识别分布外输入——只受速度回归监督的末层特征 $\phi(x, t)$ 会压缩掉训练分布内用不到的视觉与语言线索。</span></p>
+<div class="comp-aug-split">
+<div class="comp-editorial-stack">
+<div class="comp-rule-block is-coral">
+<h3><span lang="en">Why propagation alone is not enough: feature collapse</span><span lang="zh-CN">仅修传播为何仍不够：特征坍缩</span></h3>
+<p><span lang="en">A last-layer posterior can only see what its input features $\phi(x,t)$ retain. Trained solely to regress velocities, $\phi$ can over-compress observations—discarding visual or language cues needed to detect ambiguity.</span><span lang="zh-CN">末层后验只能感知输入特征 $\phi(x,t)$ 保留下来的信息。仅受速度回归监督的末层容易过度压缩观测，将识别陌生视觉与语言歧义所需的线索丢弃。</span></p>
 </div>
-<figure class="brief-figure paper-main comp-diagram-figure" data-enlarge-svg="true">{{comp:augmented-head}}<figcaption><span lang="en">Append pre-computed VLM embeddings $c(o)$ with zero weights: exact same actions, strictly wider posterior.</span><span lang="zh-CN">零权重拼接策略已算好的 VLM 观测嵌入 $c(o)$：动作逐位不变，后验敏感度严格拓宽。</span></figcaption></figure>
-<div class="paper-columns paper-divided">
-<div class="paper-panel">
-<h3><span lang="en">Why reuse $c(o)$ instead of LULA?</span><span lang="zh-CN">对比 LULA：为什么直接复用 $c(o)$？</span></h3>
+<div class="comp-rule-block">
+<h3><span lang="en">Reuse existing embeddings $\zeta = c(o)$ (Eq. 5)</span><span lang="zh-CN">直接复用现成观测嵌入 $\zeta = c(o)$（Eq. 5）</span></h3>
+<div class="formula">$$\psi(x,t) = \big[\phi(x,t),\, c(o)\big], \quad \bar\theta_{\mathrm{MAP}} = \big[\theta_{\mathrm{MAP}},\, 0\big]$$</div>
 <ul>
-<li><span lang="en"><strong>LULA gap:</strong> Trains auxiliary zero-weighted units on an <em>external OOD dataset</em>—unavailable for frozen foundation policies.</span><span lang="zh-CN"><strong>LULA 缺口：</strong>需要外部 OOD 数据集训练辅助单元，预训练冻结策略不具备该条件。</span></li>
-<li><span lang="en"><strong>CoMP design:</strong> VLAs already compute rich $c(o)$; one KFAC curvature pass suffices, improving <strong>CoMP and all Laplace baselines alike</strong>.</span><span lang="zh-CN"><strong>本文方案：</strong>VLA 主干本已算出 $c(o)$，单遍重算 KFAC 即可，同时惠及 <strong>CoMP 与全部末层 Laplace 基线</strong>。</span></li>
+<li><span lang="en"><strong>Beyond LULA without OOD data:</strong> LULA trains added units on an external OOD set; VLAs already compute rich image, language &amp; state embeddings $c(o)$.</span><span lang="zh-CN"><strong>免 OOD 集超越 LULA：</strong>LULA 需额外 OOD 数据训练新增单元；VLA 主干本已算出图像、语言与状态嵌入 $c(o)$，单遍重算 KFAC 即可。</span></li>
+<li><span lang="en"><strong>Exact MAP actions &amp; non-decreasing variance (App. A.3):</strong> Zero output weights keep $u = \bar\theta_{\mathrm{MAP}}\psi$ bit-identical while strictly widening predictive variance ($\psi^\top\Sigma_d\psi \ge \phi^\top(\Lambda_d^{\phi\phi})^{-1}\phi$) for <strong>CoMP and all Laplace baselines</strong>.</span><span lang="zh-CN"><strong>动作逐位不变且方差严格不减（App. A.3）：</strong>补零权重保证输出完全一致，同时按全方差公式严格不降方差，惠及 <strong>CoMP 与所有末层 Laplace 基线</strong>。</span></li>
 </ul>
 </div>
-<div class="paper-panel">
-<h3><span lang="en">Provable non-decreasing variance (App. A.3)</span><span lang="zh-CN">严格方差不减保证（App. A.3）</span></h3>
-<div class="formula">$$\psi^\top \Sigma_d \psi \;\ge\; \phi^\top \big(\Lambda_d^{\phi\phi}\big)^{-1} \phi$$</div>
-<p><span lang="en">By the law of total variance, widening $\phi \to [\phi, c(o)]$ never shrinks predictive variance at any input while keeping $u = \bar\theta_{\mathrm{MAP}}\psi$ bit-identical.</span><span lang="zh-CN">由全方差公式保证，拓宽特征在任意输入下均不降低预测方差，且策略动作 $u = \bar\theta_{\mathrm{MAP}}\psi$ 逐位不变。</span></p>
+</div>
+<div class="comp-lang-lab" data-comp-language="">
+<div class="comp-lang-head">
+<span class="comp-lab-eyebrow"><span lang="en">MEASURED DATA · ROBOLAB (§4.2, SAME IMAGE &amp; STATE)</span><span lang="zh-CN">实测数据 · ROBOLAB（§4.2，固定图像与本体状态）</span></span>
+<h3><span lang="en">Same scene · Different levels of language ambiguity</span><span lang="zh-CN">同一场景 · 不同程度的语言指令模糊</span></h3>
+</div>
+<div class="comp-lang-controls">
+<select aria-label="Choose a RoboLab task" data-lang-task=""></select>
+<div aria-label="Instruction specificity" class="comp-seg" role="group">
+<button aria-pressed="false" data-lang-wording="0" type="button"><span lang="en">Specific</span><span lang="zh-CN">具体指令</span></button>
+<button aria-pressed="false" data-lang-wording="1" type="button"><span lang="en">Default</span><span lang="zh-CN">默认指令</span></button>
+<button aria-pressed="true" data-lang-wording="2" type="button"><span lang="en">Vague</span><span lang="zh-CN">模糊指令</span></button>
+</div>
+</div>
+<blockquote class="comp-lang-quote" data-lang-instruction="">“Put the big pumpkin away”</blockquote>
+<div class="comp-spark-block">
+<div class="comp-spark-row">
+<span class="comp-spark-lbl"><span lang="en">Plain head (CoMP-UKF)</span><span lang="zh-CN">朴素末层头（CoMP-UKF）</span></span>
+<svg aria-label="Plain-head uncertainty across Specific, Default, and Vague instructions" class="comp-spark" data-plain-spark="" role="img" viewBox="0 0 540 72"></svg>
+</div>
+<div class="comp-spark-row is-aug">
+<span class="comp-spark-lbl"><span lang="en">Augmented head $+c(o)$ (CoMP-UKF)</span><span lang="zh-CN">观测增强头 $+c(o)$（CoMP-UKF）</span></span>
+<svg aria-label="Augmented-head uncertainty across Specific, Default, and Vague instructions" class="comp-spark" data-aug-spark="" role="img" viewBox="0 0 540 72"></svg>
+</div>
+</div>
+<p class="comp-lang-trend" data-lang-trend=""></p>
+<p class="comp-lang-credit"><span lang="en">Normalized first-decision medians over 80 held-out rollouts per wording (CoMP project page).</span><span lang="zh-CN">每类表述 80 次留出回合的首帧中位归一化曲线（来源：CoMP 官方项目页）。</span> <a data-open-figure="c-original-3" href="/assets/content/comp/figure-03.webp"><span lang="en">Fig. 3 ↗</span><span lang="zh-CN">原图 3 ↗</span></a></p>
 </div>
 </div>
 </div>

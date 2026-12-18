@@ -1,55 +1,55 @@
 <section aria-labelledby="c-epistemic-title" class="slide brief-slide paper-slide paper-compact-header" data-slide="" data-slide-aliases="c-flow-policy c-setup" id="c-epistemic">
 <header class="slide-header">
-<h2 id="c-epistemic-title"><span lang="en">Single-Model Epistemic Uncertainty</span><span lang="zh-CN">单模型认知不确定性</span></h2>
-<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">Background</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-epistemic"><span lang="en">Problem setup</span><span lang="zh-CN">问题设定</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace</span><span lang="zh-CN">末层 Laplace</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-bayesdiff"><span lang="en">BayesDiff</span><span lang="zh-CN">BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Collapse</span><span lang="zh-CN">方差坍缩</span></a></div></nav>
-<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=2" rel="noopener" target="_blank" title="03 · §§1–2 · Flow-policy setup &amp; epistemic UQ routes">03 · §§1–2 · Eq. 2–3 ↗</a>
+<h2 id="c-epistemic-title"><span lang="en">Epistemic Uncertainty</span><span lang="zh-CN">流匹配策略中的认知不确定性</span></h2>
+<nav aria-label="Background and Problem" class="paper-section-path"><strong><span lang="en">The Problem</span><span lang="zh-CN">背景与问题</span></strong><div class="paper-section-stages"><a aria-current="step" class="section-path-stage" href="#c-epistemic"><span lang="en">Epistemic UQ</span><span lang="zh-CN">认知不确定性</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-laplace"><span lang="en">Laplace &amp; BayesDiff</span><span lang="zh-CN">Laplace 与 BayesDiff</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse-demo"><span lang="en">Collapse demo</span><span lang="zh-CN">坍缩演示</span></a><span aria-hidden="true" class="section-path-arrow">→</span><a class="section-path-stage" href="#c-collapse"><span lang="en">Theorem 1</span><span lang="zh-CN">定理 1</span></a></div></nav>
+<a aria-label="CoMP source section" class="slide-kicker" href="https://arxiv.org/pdf/2611.26855#page=2" rel="noopener" target="_blank" title="03 · §§1–2 · Epistemic uncertainty in flow-matching policies">03 · §§1–2 · Eq. 2–3 ↗</a>
 </header>
 <div class="brief-body paper-body comp-body">
-<div class="comp-hook">
-<p><span lang="en"><strong>Flow-policy setting ($\pi_{0.5}$, GR00T, SmolVLA):</strong> Encode observation once into $c(o)$, then integrate $T$ Euler steps $x_{i+1} = x_i + \Delta t\,u_\theta(x_i, t_i, c(o))$ ($\Delta t = 1/T$) from noise $x_0$ to action chunk $x_T \in \mathbb{R}^D$ ($D = H d_a$).</span><span lang="zh-CN"><strong>背景设定（流匹配策略 $\pi_{0.5}$、GR00T、SmolVLA）：</strong>先将观测编码为条件 $c(o)$，再从噪声 $x_0$ 经 $T$ 步欧拉积分 $x_{i+1} = x_i + \Delta t\,u_\theta(x_i, t_i, c(o))$（$\Delta t=1/T$）生成动作块 $x_T \in \mathbb{R}^D$（$D = H d_a$）。</span></p>
-</div>
-<div class="paper-columns paper-divided">
-<div class="paper-panel">
-<h3><span lang="en">Aleatoric uncertainty · varying initial noise $x_0$</span><span lang="zh-CN">偶然不确定性（改变初始噪声 $x_0$）</span></h3>
-<p><span lang="en">Sampling $x_0$ under a <em>fixed</em> weight $\theta$ reflects inherent data multimodality (e.g., distinct valid grasps). It persists even on familiar scenes, whereas a single fixed policy can still be overconfident on out-of-distribution inputs.</span><span lang="zh-CN">固定参数 $\theta$、重复采样 $x_0$，反映的是策略所学分布本身的多模态性（如训练集中存在多种合法抓法）。即使场景完全熟悉该方差依然存在，而在分布外输入上单一权重也可能高度自信地输出错误动作。</span></p>
-</div>
-<div class="paper-panel">
-<h3><span lang="en">Epistemic uncertainty · fixing $x_0$, varying $\theta \mid \mathcal{D}$</span><span lang="zh-CN">认知不确定性（固定 $x_0$、改变后验参数 $\theta \mid \mathcal{D}$）</span></h3>
-<p><span lang="en">Quantifies prediction disagreement across parameter settings $\theta$ consistent with training data $\mathcal{D}$. Because flow policies generate $x_T$ via $T$ ODE steps, parameter uncertainty must propagate through the entire solver chain.</span><span lang="zh-CN">度量在训练数据 $\mathcal{D}$ 约束下，不同合理参数设置引起的预测分歧。由于动作块 $x_T$ 需经 $T$ 步 ODE 积分逐步生成，参数不确定性必须沿完整求解链向前传播。</span></p>
+<div class="comp-intuition-split">
+<div class="comp-intuition-stage" data-comp-intuition="">
+<div class="comp-stage-top">
+<span class="comp-stage-eyebrow"><span lang="en">EPISTEMIC UNCERTAINTY</span><span lang="zh-CN">认知不确定性机理</span></span>
+<div class="comp-stage-badges">
+<span class="comp-stage-tag"><span lang="en">Conceptual illustration</span><span lang="zh-CN">机理示意图</span></span>
+<button aria-pressed="false" class="comp-stage-btn" data-intuition-toggle="" type="button">❚❚ Pause</button>
 </div>
 </div>
-<div class="slide-table comp-routes-table">
-<table>
-<colgroup><col style="width:20%"/><col style="width:36%"/><col style="width:18%"/><col style="width:26%"/></colgroup>
-<thead>
-<tr>
-<th scope="col"><span lang="en">Route</span><span lang="zh-CN">估计路线</span></th>
-<th scope="col"><span lang="en">Mechanism</span><span lang="zh-CN">核心机制</span></th>
-<th scope="col"><span lang="en">Pre-trained fit</span><span lang="zh-CN">大模型适配</span></th>
-<th scope="col"><span lang="en">Core bottleneck</span><span lang="zh-CN">主要局限</span></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<th scope="row"><span lang="en">Deep ensembles</span><span lang="zh-CN">深度集成</span></th>
-<td><span lang="en">Train $M$ independent copies (VFD-ens / DECU-ens)</span><span lang="zh-CN">独立训练 $M$ 份策略并比较输出分歧</span></td>
-<td><span lang="en">Full retrain × $M$</span><span lang="zh-CN">重训 + $M$ 倍存储</span></td>
-<td><span lang="en">Prohibitive at VLA scale</span><span lang="zh-CN">基础策略训练与存储代价过高</span></td>
-</tr>
-<tr>
-<th scope="row"><span lang="en">Post-hoc sampling</span><span lang="zh-CN">事后后验采样</span></th>
-<td><span lang="en">Draw $M$ posterior weights, run multiple paths (GU / VFD / DECU)</span><span lang="zh-CN">拟合后验后抽 $M$ 组权重运行多条路径</span></td>
-<td><span lang="en">Frozen single model</span><span lang="zh-CN">单模型免重训</span></td>
-<td><span lang="en">MC variance or heuristic proxies</span><span lang="zh-CN">采样方差或依赖启发式代理指标</span></td>
-</tr>
-<tr class="is-ours">
-<th scope="row"><span lang="en">Moment propagation<br/>(BayesDiff → CoMP)</span><span lang="zh-CN">事后矩传播<br/>（BayesDiff → CoMP）</span></th>
-<td><span lang="en">Analytically propagate $(m_i, P_i)$ along one ODE chain</span><span lang="zh-CN">沿单条 ODE 链解析传播均值与协方差</span></td>
-<td><span lang="en">Frozen + compact head</span><span lang="zh-CN">单模型 + 轻量后验</span></td>
-<td><span lang="en">BayesDiff collapses at $O(1/T)$ → <strong>CoMP fixes it</strong></span><span lang="zh-CN">BayesDiff 存在 $O(1/T)$ 坍缩 → <strong>CoMP 修复</strong></span></td>
-</tr>
-</tbody>
-</table>
+<div class="comp-stage-copy">
+<h3><span lang="en">Same initial noise · Different weights, different actions</span><span lang="zh-CN">同一初始噪声 · 不同权重，不同动作</span></h3>
+<p><span lang="en">Uncertainty in the policy’s weights produces different action trajectories, even from the same initial noise. Their spread reflects epistemic uncertainty.</span><span lang="zh-CN">即使从同一初始噪声出发，策略权重的不确定性也会生成不同的动作轨迹，其离散程度即反映认知不确定性。</span></p>
+</div>
+<canvas aria-label="Conceptual illustration: different fixed posterior weight draws produce different action trajectories from one initial noise" data-intuition-canvas=""></canvas>
+<div class="comp-stage-controls">
+<div class="comp-stage-control-head">
+<label for="comp-support-slider"><span lang="en">How familiar is this situation?</span><span lang="zh-CN">当前场景有多熟悉？</span></label>
+<output data-support-label="" for="comp-support-slider">Mostly familiar</output>
+</div>
+<input data-support-slider="" id="comp-support-slider" max="100" min="0" type="range" value="30"/>
+<div class="comp-range-labels">
+<span><span lang="en">More training support</span><span lang="zh-CN">训练数据覆盖充分</span></span>
+<span><span lang="en">Less training support</span><span lang="zh-CN">训练数据覆盖稀缺</span></span>
+</div>
+</div>
+<p class="comp-stage-credit"><span lang="en">Adapted from the CoMP project page (Saavedra-Ruiz et al.).</span><span lang="zh-CN">改编自 CoMP 官方项目页动态示意（Saavedra-Ruiz 等）。</span></p>
+</div>
+<div class="comp-editorial-stack">
+<div class="comp-rule-block">
+<h3><span lang="en">Flow-matching VLA setup (Eq. 2–3)</span><span lang="zh-CN">流匹配策略设定（Eq. 2–3）</span></h3>
+<p><span lang="en">A VLM backbone encodes observation $o=(s, I, \ell)$ once into $c(o)$, held fixed while an action expert integrates $T$ Euler steps ($\Delta t = 1/T$) from noise $x_0$ to an action chunk $x_T = a_{1:H} \in \mathbb{R}^D$:</span><span lang="zh-CN">视觉语言主干先将观测 $o=(s, I, \ell)$ 一次编码为固定条件 $c(o)$，动作专家再从初始噪声 $x_0$ 经 $T$ 步欧拉积分（$\Delta t = 1/T$）生成动作块 $x_T = a_{1:H} \in \mathbb{R}^D$：</span></p>
+<div class="formula">$$x_{i+1} = x_i + \Delta t\,u_\theta\big(x_i, t_i, c(o)\big)$$</div>
+</div>
+<div class="comp-rule-block">
+<h3><span lang="en">Varying $x_0$ vs. varying $\theta \mid \mathcal{D}$</span><span lang="zh-CN">改变 $x_0$ 与改变 $\theta \mid \mathcal{D}$ 的区别</span></h3>
+<ul>
+<li><span lang="en"><strong>Varying $x_0$ (fixed $\theta$):</strong> reflects inherent multimodality in the learned action distribution, persisting even on familiar scenes.</span><span lang="zh-CN"><strong>改变 $x_0$（固定 $\theta$）：</strong>反映所学动作分布固有的多模态性，在完全熟悉的场景下同样存在。</span></li>
+<li><span lang="en"><strong>Fixing $x_0$, varying $\theta \mid \mathcal{D}$:</strong> measures <strong>epistemic uncertainty</strong>—how much predictions vary across parameter settings consistent with the training data $\mathcal{D}$, propagated through all $T$ ODE steps.</span><span lang="zh-CN"><strong>固定 $x_0$、改变 $\theta \mid \mathcal{D}$：</strong>衡量<strong>认知不确定性</strong>——在训练数据 $\mathcal{D}$ 约束下不同合理权重引起的预测分歧，必须沿全部 $T$ 步 ODE 求解链传播。</span></li>
+</ul>
+</div>
+<div class="comp-takeaway-strip">
+<span class="comp-takeaway-kicker"><span lang="en">WHY POST-HOC</span><span lang="zh-CN">为何做单模型事后估计</span></span>
+<p><span lang="en">Deep ensembles require training and storing $M$ foundation policies. <strong>Post-hoc Bayesian inference</strong> extracts epistemic spread from a single pre-trained model.</span><span lang="zh-CN">深度集成需独立训练并存储多份基础策略；<strong>事后贝叶斯推断</strong>可从单个预训练模型直接获取认知不确定性。</span></p>
+</div>
+</div>
 </div>
 </div>
 </section>
