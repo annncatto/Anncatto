@@ -2,10 +2,10 @@
 
 对应页面：[CoMP 演示文稿](/notes/comp/slides/?lang=zh)（完整双语页面与参考文献见 `content/CoMP.html`）。
 
-- **01 · Coherent Moment Propagation**：流匹配机器人策略（$\pi_{0.5}$、GR00T、SmolVLA）在陌生场景下也会输出平滑动作，但没有内置的可靠性指标。图 1 预先呈现核心现象：加密欧拉步数 $T$ 时，BayesDiff 的总方差按 $O(1/T)$ 萎缩，而 CoMP-EKF / UKF 始终贴合参考后验的 $2\sigma$ 椭圆。
-- **02 · 研究问题与核心脉络**：基础策略规模下训练独立集成成本过高，因此目标是单模型事后估计。全篇按三条主线推进：揭示 BayesDiff 的 $O(1/T)$ 方差坍缩根因 → 提出携带状态—权重互协方差的 CoMP-EKF / UKF → 复用主干已有观测嵌入增强末层后验。
-- **03 · 流匹配策略中的认知不确定性**：流匹配 VLA 将观测编码为 $c(o)$，再从初始噪声 $x_0$ 经 $T$ 步欧拉积分生成动作块 $x_T$。原论文 §1–§2 定义的认知不确定性固定观测 $c(o)$ 与初始噪声 $x_0$，度量与训练数据 $\mathcal{D}$ 一致的不同权重 $\theta \mid \mathcal{D}$ 沿整条 ODE 求解链产生的动作分歧。
-- **04 · 末层 Laplace 与 BayesDiff**：冻结主干，仅在线性速度输出头 $u_\theta = \theta\phi(x,t)$ 上拟合 KFAC Laplace 后验，权重雅可比 $J^\theta$ 解析可得。真实后验轨迹全程共享同一组固定 $\delta\theta$，状态与权重必然相关；BayesDiff 每步推进前先边缘化积分 $\theta$，隐含令 $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$。
+- **01 · Coherent Moment Propagation**：流匹配机器人策略（$\pi_{0.5}$、GR00T、SmolVLA）在陌生场景下也会输出平滑动作，但没有内置的可靠性指标。图 1 预先呈现核心现象：加密欧拉步数 $T$ 时，代表性单模型矩传播方法 BayesDiff 的总方差按 $O(1/T)$ 萎缩，而 CoMP-EKF / UKF 始终贴合参考后验的 $2\sigma$ 椭圆。
+- **02 · 研究问题与核心脉络**：多模型集成靠独立训练 $M$ 份模型的分歧估不确定性，但在基础策略规模下成本过高，因此采用单模型事后贝叶斯估计。全篇按三条主线推进：揭示单模型矩传播方法 BayesDiff 的 $O(1/T)$ 方差坍缩根因 → 提出携带状态—权重互协方差的 CoMP-EKF / UKF → 复用主干已有观测嵌入增强末层后验。
+- **03 · 流匹配策略中的认知不确定性**：流匹配 VLA 将观测编码为 $c(o)$，再从初始噪声 $x_0$ 经 $T$ 步欧拉积分生成动作块 $x_T$。原论文 §1–§2 定义的认知不确定性固定观测 $c(o)$ 与初始噪声 $x_0$，度量能拟合训练数据 $\mathcal{D}$ 的不同网络权重 $\theta \mid \mathcal{D}$（权重后验）沿整条 ODE 求解链产生的动作分歧。
+- **04 · 末层 Laplace 与 BayesDiff**：先验 $p(\theta)$ 对应未看数据前的正则偏好，后验 $p(\theta\mid\mathcal{D})$ 是看过数据后的合理权重分布；末层 Laplace 冻结主干，以 $\theta_{\mathrm{MAP}}$ 为中心、loss 曲率的逆为协方差拟合高斯后验，并用 KFAC 拆成输入/输出小矩阵以便高效求逆（线性末层下 $J^\theta$ 解析可得）。BayesDiff（ICLR 2024，源于扩散模型）沿单条采样链递推状态均值与方差，但每步先边缘化积分 $\theta$，隐含令 $\operatorname{Cov}(x_i, \delta\theta) \equiv 0$。
 - **05 · 求解器越细，方差越坍缩**：实测二维流数据直观呈现这一矛盾：把步数从 $T=10$ 加密到 $T=400$，积分本身更准确，但 BayesDiff 报告方差从真值的 21.7% 跌至 0.5%，而 CoMP-UKF 始终稳定在 99.5%–100.3%。核心观察是同一组权重在每步都影响状态，该依赖必须沿求解器传播。
 - **06 · 定理 1：$O(1/T)$ 方差坍缩**：对 BayesDiff 递推取迹（Eq. 9），在速度场 $L$-Lipschitz（A1）和单步方差有界（A2）下，$T$ 次 $\Delta t^2$ 量级的独立注入受限于 $e^{2L}\bar\sigma_{\max}^2 / T = O(1/T)$。推论 1 说明保留满协方差 $P_i$ 同样坍缩（对角近似非主因）；推论 2 说明扩散 SDE 中布朗噪声按 $\sqrt{\Delta t}$ 贡献 $O(1)$ 偶然项，而权重漂移对应的认知项仍按 $O(1/T)$ 衰减。
 - **07 · CoMP 的四步工作流程**：维护 $(m_i, P_i, C_i, \Sigma_\theta)$，按“拟合末层后验 → 固定初始噪声（$P_0=0, C_0=0$）→ 联合线性化块转移 $\begin{pmatrix}A_i & B_i\\ 0 & I\end{pmatrix}$ 同步传播 $C_{i+1}=A_i C_i + B_i\Sigma_\theta$ 与 $P_{i+1}$ → 由终点 $P_T$ 或累积位移迹 $U_{\mathrm{endpoint}}$ 评分”四步完成。

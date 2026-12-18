@@ -35,7 +35,7 @@
 <div class="comp-section-block comp-dashed-top">
 <h3><span lang="en">What epistemic uncertainty measures (§1–§2)</span><span lang="zh-CN">认知不确定性度量什么（§1–§2）</span></h3>
 <ul>
-<li><span lang="en"><strong>Fixed input, varying weights $\theta \mid \mathcal{D}$:</strong> For the same observation $c(o)$ and the same initial noise $x_0$, epistemic uncertainty measures how much predicted actions vary across parameter settings consistent with training data $\mathcal{D}$.</span><span lang="zh-CN"><strong>固定输入、改变权重 $\theta \mid \mathcal{D}$：</strong>在相同观测 $c(o)$ 与同一初始噪声 $x_0$ 下，认知不确定性度量与训练数据 $\mathcal{D}$ 一致的不同参数设置会带来多大的预测分歧。</span></li>
+<li><span lang="en"><strong>Fixed input, varying weights $\theta \mid \mathcal{D}$:</strong> For the same observation $c(o)$ and the same initial noise $x_0$, epistemic uncertainty measures how much predicted actions vary across parameter settings consistent with training data $\mathcal{D}$.</span><span lang="zh-CN"><strong>固定输入、改变权重 $\theta \mid \mathcal{D}$：</strong>在相同观测 $c(o)$ 与同一初始噪声 $x_0$ 下，认知不确定性度量与训练数据 $\mathcal{D}$ 一致的不同网络权重会带来多大的预测分歧。</span></li>
 <li><span lang="en"><strong>Must pass through the ODE solver:</strong> Because robot commands $x_T$ are generated iteratively over $T$ steps, parameter uncertainty cannot be read off one step—it must propagate through the entire integration chain.</span><span lang="zh-CN"><strong>必须沿 ODE 求解器传播：</strong>机器人动作块 $x_T$ 由 $T$ 步欧拉积分生成，因此权重不确定性必须穿过整条求解链传播至终点。</span></li>
 </ul>
 </div>
